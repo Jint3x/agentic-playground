@@ -1,0 +1,53 @@
+{
+ "version": 7,
+ "opening": "Look at all the slides. Write one whole number on every line. Write 0 if there are none.",
+ "questions": [
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Titles. Put each slide title in exactly one group. How many titles:",
+   "lines": {
+    "titles_statement": "make a statement (\"Trees cool the streets\")",
+    "titles_topic": "name a topic (\"Types of trees\")",
+    "titles_question": "ask a question (\"Why do leaves fall?\")",
+    "titles_other": "fit none of these"
+   }
+  },
+  {
+   "ask": "Diagrams. A diagram is a drawing that explains something with labels, arrows or steps. Don't count icons, photos, charts or tables.",
+   "lines": {
+    "diagrams": "total number of diagrams"
+   }
+  },
+  {
+   "ask": "Icons. An icon is a small symbol that stands beside or above a piece of text. Don't count symbols inside a diagram.",
+   "lines": {
+    "icons": "total number of icons"
+   }
+  },
+  {
+   "ask": "Pictures. Count photos, diagrams and other drawings, but not icons. Put each one in exactly one group by where it is compared with the slide's main text. How many pictures are:",
+   "lines": {
+    "pictures_beside": "beside the text",
+    "pictures_above": "above the text",
+    "pictures_below": "below the text",
+    "pictures_elsewhere": "somewhere else"
+   }
+  },
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Slides that start a new part. These only announce the next part of the presentation. How many of them:",
+   "lines": {
+    "new_parts_different": "look different from the normal slides",
+    "new_parts_same": "look the same as the normal slides"
+   }
+  },
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Text in boxes. A box is a filled or outlined shape with text inside. Don't count tables, charts or diagrams.",
+   "lines": {
+    "boxes_with": "number of slides with text in boxes",
+    "boxes_without": "number of slides without"
+   }
+  }
+ ]
+}
