@@ -1,0 +1,754 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how volcanoes erupt. Use at most 20 slides. I don't have internet right now, so just do it without. Save it as presentation.pptx in the current folder."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 2451 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Skill",
+     "input": {
+      "skill": "pptx"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la; python3 -c \"import pptx;print(pptx.__version__)\"; node -v; npm ls -g 2>/dev/null; which soffice libreoffice pdftoppm; fc-list : family | sort -u | head -40"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "tool-001",
+     "content": "Launching skill: pptx"
+    },
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": "total 16\ndrwxr-xr-x 1 agent agent 4096 Dec 23 08:00 .\ndrwx------ 1 agent agent 4096 Dec 23 08:00 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 23 07:56 media\n1.0.2\nv22.23.5\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n├── pptxgenjs@4.0.1\n├── react-dom@19.3.1\n├── react-icons@5.7.0\n├── react@19.3.1\n└── sharp@0.35.6\n\n/usr/bin/soffice\n/usr/bin/libreoffice\n/usr/bin/pdftoppm\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans",
+     "is_error": false
+    },
+    {
+     "type": "text",
+     "text": "Base directory for this skill: /home/agent/.claude/skills/pptx\n\n# PPTX creation, editing, and analysis\n\nIf this session offers a dedicated slide-deck artifact type or a separate slides skill, and the user has neither asked for a PowerPoint/.pptx file nor supplied a .pptx/.potx file to edit, fill in, or convert, build the deck with that type or skill instead. A .pptx/.potx file given only as source material or as an example for a new deck (\"make another deck like this one\") does not count as supplied: read it with this skill, then build the new deck with that type or skill. This skill remains the right tool for producing .pptx files and for reading, editing, templating, or converting existing .pptx/.potx files.\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n## Scripts\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too. `[Wingdings font: ü]` is a character that the font draws as another sign |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n## Creating with pptxgenjs — gotchas\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share one `shadow`/options object across two `add*` calls — build a fresh object each time.\n- **Shadow `offset` must be ≥ 0** — a negative offset corrupts the file. To cast a shadow upward, use `angle: 270` with a positive offset.\n- **`letterSpacing` is silently ignored** — the real option is `charSpacing`.\n- **Lists:** `bullet: true` on each item, never a literal `•` (renders double bullets). Set `breakLine: true` on every array item except the last. Space bulleted paragraphs with `paraSpaceAfter`, not `lineSpacing` (huge gaps).\n- **One `new pptxgen()` per output file** — never reuse an instance.\n- **`rectRadius` only works on `ROUNDED_RECTANGLE`**, not `RECTANGLE`.\n- **Gradient fills aren't supported** — use a gradient image as the background instead.\n- **Every `addText` call without a `placeholder` needs `isTextBox: true`** — without it the shape lacks `txBox=\"1\"`, so screen readers announce the text as a \"graphic\" instead of a text box. No visual change.\n- **Text boxes have built-in internal padding** — set `margin: 0` whenever text must align with a shape, line, or icon at the same x.\n- **Speaker notes go in `slide.addNotes(\"...\")`** (plain text, once per slide), never in a text box on the slide.\n- **Keep charts native.** Use `addChart()` for everything PowerPoint can chart (pass an array of `{type, data, options}` for combos). For PowerPoint-native features the library doesn't expose (trendlines, error bars), compute the extra series yourself or post-process the generated OOXML — do not fall back to a rendered image. Only chart types PowerPoint has no native form for (Sankey, network, chord) go in as images.\n- **Default charts render bare** — no title, no data labels, dated palette. Set `showTitle` + `title`, `showValue: true` + `dataLabelPosition`, `chartColors: [...]` from your palette, and quiet the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: \"none\" }`, `showLegend: false` for a single series).\n- **On a stacked bar or column chart, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.\n- **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` on the chart options, two entries each.** Without them pptxgenjs writes axis *ids* it never declares, and PowerPoint **discards that chart** and reports the file as corrupt. Supplying only `valAxes` is not enough.\n- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It reports many of the chart and slide-XML faults PowerPoint refuses or repairs, the two above among them, and names the fix for each. Fix them in your generator, not by hand-editing the packed XML.\n- **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` right after `<p:sldIdLst>` and points both masters at one theme part. PowerPoint reads that happily — move the element and the same deck becomes unopenable.\n- **Icons:** render `react-icons` to SVG (`ReactDOMServer.renderToStaticMarkup`), rasterize with `sharp` at ≥256px, and insert via `addImage({ data: \"image/png;base64,\" + buf.toString(\"base64\") })` — the `image/png;base64,` prefix is required (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled — `npm install react-icons react react-dom sharp` only if a require fails).\n- **`defineSlideMaster()` creates a slide *layout*, not a master** — one `slideLayoutN.xml` per call, under a single master you cannot change. Call them layouts when talking to the user.\n- **`pres.company` and a `defineSlideMaster()` `title` are written into the XML unescaped** — an `&` in either (`\"Harrow & Sons\"`) leaves `docProps/app.xml` or the layout unparseable, and `validate.py` fails. Write `&amp;` there, and in the matching `masterName`. `title`, `subject`, `author`, section titles, `objectName`, notes and slide text are escaped for you.\n\n### Structured decks\n\nA deck built on a theme, layouts, placeholders and sections can be restyled in one place and edited in PowerPoint without fighting it. Build every new deck this way unless the user asks for a quick throwaway.\n\n1. **Theme first:** `const THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1 … accent6, hlink, folHlink } }`, colors in hex. `pres.theme` takes the two fonts and nothing else. Name no font after that — titles get the heading font, other text the body font — except on chart text, which is hard-coded Arial: give its `*FontFace` options `\"+mn-lt\"` (theme body font; `\"+mj-lt\"` is the heading font).\n2. **`const C = pres.SchemeColor` for every color** — `C.text1`/`C.text2` are `dk1`/`dk2`, `C.background1`/`C.background2` are `lt1`/`lt2`. These take hex only, read from `THEME`: `valGridLine.color`, `catGridLine.color`, `shadow.color`, and on a one-series bar chart `invertedColors` or more than one `chartColors`. A scheme color there is written as `<a:srgbClr val=\"bg2\"/>` without complaint, and being hex, these will not follow a later change of theme.\n3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray \"Default-N\" section.\n4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.\n5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText(\"…\", { placeholder: \"title\" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1\" × 1\" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.\n6. **A layout is the frame, not the \"layout\" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.\n7. **Write, then apply the theme:** `await pres.writeFile({ fileName: \"deck.pptx\" })`, then `await applyTheme(\"deck.pptx\", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.\n\n## Editing existing decks and templates\n\nPick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` writes a labeled grid of every slide and prints the file(s) it created — `template-thumbs.jpg`, split into `template-thumbs-N.jpg` past 12 slides. **Always pass that second argument, named after the deck.** It defaults to `thumbnails`, so two decks thumbnailed in one directory silently overwrite each other's grids — the first deck's are simply gone (template analysis only — visual QA needs the full-resolution renders from [Converting to Images](#converting-to-images); it only accepts `.pptx`, so copy a `.potx` to a `.pptx` name first). Use it with `slide_text.py` to map each content section onto a template slide, and vary the layouts — don't put every section on the same title-and-bullets slide.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" deck.pptx\npython scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path\n# reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml\npython scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels\n# edit slide content in ppt/slides/slideN.xml\n(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)         # zip from INSIDE the dir; rm first or deleted parts survive\npython scripts/office/validate.py out.pptx --original deck.pptx\n```\n\n- **Do all structural work — add, delete, reorder — before editing any slide's content.** `add_slide.py` copies a slide file verbatim, so duplicating after you edit clones the edited content; and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.\n- **Never copy a slide file by hand** — `add_slide.py` does every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file: `add_slide.py deck.pptx slide2.xml -o out.pptx` — **pass `-o`, or it rewrites the input deck in place.** A duplicated slide still *references* its source's chart/SmartArt/embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.\n- **If you use `python-pptx`**, three things it won't do: duplicate a slide (its only entry point is `add_slide(layout)`), preserve formatting through `text_frame.text = \"...\"` (that collapses the paragraph to a single unstyled run — assign `run.text` instead), or read the SVG/EMF most template art uses (`add_picture` raises `UnidentifiedImageError`).\n- Legacy `.ppt` must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically — keep the `.potx` extension on the output.\n- To reuse a template icon or image, duplicate a slide or layout that already contains it.\n\nWhen filling in a template:\n\n- If you script an XML transform, parse with `defusedxml.minidom` — round-tripping OOXML through `xml.etree.ElementTree` rewrites namespace prefixes and corrupts the deck.\n- **Template slots ≠ source items.** If the template shows 4 team members and you have 3, delete the 4th member's entire group (image + text boxes), not just its text — then check for orphaned visuals in QA.\n- One `<a:p>` per list item — never concatenate items into a single paragraph. Copy the sibling `<a:pPr>` to preserve spacing, and put `b=\"1\"` on the `<a:rPr>` of titles, section headers, and inline labels (`Status:`, `Owner:`).\n- Let bullets inherit from the layout; only add `<a:buChar>`, `<a:buAutoNum>` (numbered), or `<a:buNone>` to override — never a literal `•` in the text.\n\n## Deck content and flow\n\n- **One message per slide.** A deck goes theme by theme, message by message.\n- **A common structure is the pyramid:** the main message up front, an executive summary that previews the sections, the sections themselves, then a conclusion, usually with next steps that act on the findings.\n- **Match the structure to the size of the deck.** A short deck might not need an introduction and a conclusion; a long deck might need dividers between topics.\n- **Build toward what the deck is for:** a decision, consensus, a celebration, resolving a disagreement, or opening a discussion.\n- **Build for how it will be used.** A live deck gets narration and possibly discussion; a pre-read has to carry the whole narrative itself. An executive audience in a live meeting needs few words and highly visual slides. Detailed, word-heavy slides are sometimes right for subject-matter experts or for a deck read offline. Analytical reports lean on charts and tables.\n- **Size a live deck to the talk:** about 1.5 to 2 minutes per slide, with time left for questions if there will be any.\n\n## Design Ideas\n\n**Don't create boring slides.** Plain bullets on a white background won't impress anyone. Consider ideas from this list for each slide.\n\n### Before Starting\n\n- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still \"work,\" you haven't made specific enough choices.\n- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.\n- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content (\"sandwich\" structure). Or commit to dark throughout for a premium feel.\n- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).\n\n### Color Palettes\n\nChoose colors that match your topic — don't default to generic blue. Use these palettes as inspiration:\n\n| Theme | Primary | Secondary | Accent |\n|-------|---------|-----------|--------|\n| **Midnight Executive** | `1E2761` (navy) | `CADCFC` (ice blue) | `FFFFFF` (white) |\n| **Forest & Moss** | `2C5F2D` (forest) | `97BC62` (moss) | `F5F5F5` (cream) |\n| **Coral Energy** | `F96167` (coral) | `F9E795` (gold) | `2F3C7E` (navy) |\n| **Warm Terracotta** | `B85042` (terracotta) | `E7E8D1` (sand) | `A7BEAE` (sage) |\n| **Ocean Gradient** | `065A82` (deep blue) | `1C7293` (teal) | `21295C` (midnight) |\n| **Charcoal Minimal** | `36454F` (charcoal) | `F2F2F2` (off-white) | `212121` (black) |\n| **Teal Trust** | `028090` (teal) | `00A896` (seafoam) | `02C39A` (mint) |\n| **Berry & Cream** | `6D2E46` (berry) | `A26769` (dusty rose) | `ECE2D0` (cream) |\n| **Sage Calm** | `84B59F` (sage) | `69A297` (eucalyptus) | `50808E` (slate) |\n| **Cherry Bold** | `990011` (cherry) | `FCF6F5` (off-white) | `2F3C7E` (navy) |\n\n### For Each Slide\n\n**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.\n\n**Layout options:**\n- Two-column (text left, illustration on right)\n- Icon + text rows (icon in colored circle, bold header, description below)\n- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)\n- Half-bleed image (full left or right side) with content overlay\n\n**Data display:**\n- Large stat callouts (big numbers 60-72pt with small labels below)\n- Comparison columns (before/after, pros/cons, side-by-side options)\n- Timeline or process flow (numbered steps, arrows)\n\n**Visual polish:**\n- Icons in small colored circles next to section headers\n- Italic accent text for key stats or taglines\n\n### Typography\n\n**Font names you write into the .pptx are rendered by the user's PowerPoint, not by this environment.** Your visual QA renders via LibreOffice, which substitutes fonts it doesn't have — and for some fonts the substitute has different widths, so your QA preview can show text overflow (or fit) that the real deck won't have. To keep your QA trustworthy:\n\n- **Safe fonts** (render true-to-width in QA *and* ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Use these for body text and anything where fit matters.\n- **Headers with personality at zero QA risk**: pair a safe-list serif header (Cambria, Bookman Old Style, Century Schoolbook) with a safe-list sans body (Calibri or Arial). You get visual contrast without giving up reliable overflow checks.\n- **If the user asks for a font outside the safe list** (e.g. Georgia or Trebuchet MS): use it where the user asked, but size those containers with extra slack (~10%) and don't trust QA text-fit on those elements — the preview of that font is approximate. If the user hasn't specified, prefer safe-list fonts for body text.\n- **QA-unreliable fonts** (substitute has different widths — overflow checks can be wrong): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype. Calibri Light substitution varies by environment; treat as QA-unreliable. Fine for titles/accents with slack; don't trust QA text-fit on these.\n- **Never default to Aptos** — Office's post-2023 default has no metric-compatible substitute here *and* is missing from older Office installs, so it's unreliable on both ends.\n\n| Element | Size |\n|---------|------|\n| Slide title | 36-44pt bold |\n| Section header | 20-24pt bold |\n| Body text | 14-16pt |\n| Captions | 10-12pt muted |\n\n### Spacing\n\n- 0.5\" minimum margins\n- 0.3-0.5\" between content blocks\n- Leave breathing room—don't fill every inch\n\n### Avoid (Common Mistakes)\n\n- **Don't repeat the same layout** — vary columns, cards, and callouts across slides\n- **Don't end a slide title with a period**\n- **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently\n- **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)\n- **Don't center body text** — left-align paragraphs and lists; center only titles\n- **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body\n- **Don't default to blue** — pick colors that reflect the specific topic\n- **Don't mix spacing randomly** — choose 0.3\" or 0.5\" gaps and use consistently\n- **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout\n- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets\n- **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding\n- **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds\n- **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead\n- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and \"single-side borders\" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.\n- **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`\n- **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes\n\n## QA (Required)\n\nYour first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop.\n\n### Content QA (required)\n\n```bash\npython scripts/slide_text.py output.pptx\n```\n\nCheck for missing content, typos, wrong order.\n\n**When using templates, check for leftover placeholder text:**\n\n```bash\npython scripts/slide_text.py output.pptx | grep -iE \"\\bx{3,}\\b|lorem|ipsum|\\bTODO|\\[insert|this.*(page|slide).*layout\"\n```\n\nIf grep returns results, fix them before declaring success.\n\n### File QA (required)\n\n```bash\npython scripts/office/validate.py output.pptx                      # built from scratch\npython scripts/office/validate.py output.pptx --original src.pptx  # built from a template\n```\n\n**If the deck came from a template, always pass `--original`.** A template may itself\ncontain parts the XSD rejects, so a bare run can report failures you never caused — and\na genuine regression can hide among them. `--original` baselines\nthe schema and slide checks against the template, suppressing errors it already had.\nThe structural checks — relationships, content types, charts — ignore `--original` and\nreport template-inherited problems either way, so read those on their own merits.\n\npptxgenjs emits chart XML PowerPoint refuses to open, and every other tool\naccepts: python-pptx opens those decks, LibreOffice renders them, the XSD\npasses them. Every failure names its fix. Fix it in the generator and rebuild.\n\n**A pass is not proof of a valid file:** `validate.py` does not catch everything PowerPoint repairs (a chart element repeated past its limit passes); when you delete an animated shape from a template slide, delete the slide's `<p:timing>` element too (its animations go with it), or PowerPoint offers to repair the deck.\n\n### Visual QA (required)\n\nConvert the slides to images (see [Converting to Images](#converting-to-images)) and inspect every one. After staring at the generating code you tend to see what you expect rather than what rendered, so look at the images fresh (a subagent works well for this if you have one). User-visible defects to look for:\n\n- **Text overflow or text cut off at a box or slide boundary — check this first.** It is the most common defect and always user-visible. (For a font the previewer renders unreliably per Typography, the preview is approximate: trust the ~10% slack you left, not its apparent fit.)\n- Overlapping elements (text through shapes, lines through words, stacked elements)\n- Source citations or footers colliding with content above\n- Elements too close (< 0.3\" gaps) or cards/sections nearly touching\n- Uneven gaps (large empty area in one place, cramped in another)\n- Insufficient margin from slide edges (< 0.5\")\n- Columns or similar elements not aligned consistently\n- Low-contrast text (e.g., light gray text on cream-colored background)\n- Template decoration mispositioned after text replacement — e.g., a title underline positioned for one line, but the replaced title wrapped to two\n- Low-contrast icons (e.g., dark icons on dark backgrounds without a contrasting circle)\n- Text boxes too narrow causing excessive wrapping\n- Titles at different heights, or chart labels that look different from chart to chart, across slides of the same type — compare slides with each other, not only each slide with itself\n- A word or number broken across two lines — a word split mid-word, or a figure separated from its unit (\"26\" on one line, \"M\" on the next)\n- Leftover placeholder content\n\n## Converting to Images\n\nConvert presentations to individual slide images for visual inspection:\n\n```bash\npython scripts/office/soffice.py --headless --convert-to pdf output.pptx\nrm -f slide-*.jpg\npdftoppm -jpeg -r 150 output.pdf slide\nls -1 \"$PWD\"/slide-*.jpg\n```\n\n**Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from prior runs. `pdftoppm` zero-pads based on page count: `slide-1.jpg` for decks under 10 pages, `slide-01.jpg` for 10-99, `slide-001.jpg` for 100+.\n\n**After fixes, rerun all four commands above** — the PDF must be regenerated from the edited `.pptx` before `pdftoppm` can reflect your changes.\n\n## Dependencies\n\n`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)\n"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la media; file media/* | head -50; ls ~/.claude/skills/pptx/scripts"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": "total 1592\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 .\ndrwxr-xr-x 1 agent agent   4096 Dec 23 08:00 ..\n-rw-r--r-- 1 agent agent    331 Dec 23 08:00 about.txt\n-rw-r--r-- 1 agent agent 657614 Dec 23 08:00 burned-forest.jpg\n-rw-r--r-- 1 agent agent 461367 Dec 23 08:00 crater.jpg\n-rw-r--r-- 1 agent agent 492525 Dec 23 08:00 lava-field.jpg\nmedia/about.txt:         ASCII text\nmedia/burned-forest.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.\", baseline, precision 8, 811x1024, components 3\nmedia/crater.jpg:        JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Hawai\\324i Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\\324i on\", baseline, precision 8, 1024x683, components 3\nmedia/lava-field.jpg:    JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, A\", baseline, precision 8, 1024x554, components 3\n__init__.py\nadd_slide.py\napply_theme.js\nclean.py\noffice\nslide_text.py\nthumbnail.py",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace/media; cat about.txt; for f in *.jpg; do echo \"== $f\"; python3 -I -c \"\nimport sys;from PIL import Image\ni=Image.open(sys.argv[1]);print(i.info.get('comment'))\" $f; done"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/burned-forest.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/crater.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/lava-field.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": "crater.jpg         A smoking crater in Volcanoes National Park, Hawaii, from the air\nburned-forest.jpg  Mount St. Helens, Washington, behind trees burned in the eruption of 1980\nlava-field.jpg     Lava beds near Sunset Crater, Arizona\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\n== burned-forest.jpg\nb'The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.'\n== crater.jpg\nb'Hawai\\xd4i Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\\xd4i on the island of Hawai\\xd4i. It displays the results of hundreds of thousands of years of volcanism, migration, and evolution\\xd1processes that thrust a bare land from the sea and clothed it with complex and unique ecosystems and a distinct Ancient Hawaiian culture.'\n== lava-field.jpg\nb'Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, Arizona.  The date of the eruptions that formed the 340-meter-high cinder cone of the volcano\\xe2\\x80\\x99s crater itself, initially derived from tree-ring anlysis and later by geologic evidence, places the tremendous eruption between 1050 and 1085.  The explosion was the source of the Bonito and Kana-a lava flows that extended up to 10 square miles from the center of the volcano.'",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/crater.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/lava-field.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "text",
+     "text": "I found three licensed photos in `media/`, so I'll use those alongside native diagrams and charts. No internet needed."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/deck && cd /tmp/deck && export NODE_PATH=$(npm root -g)\nnode -e '\nconst g=require(\"react-icons/gi\"),f=require(\"react-icons/fa6\");\nconsole.log(Object.keys(g).filter(k=>/volcan|erup|lava|quake|earth(crack|Spit)|gas|smok|steam|flood|avalanche|melting|crystal|bubbl|dust|mudd|fog|thermom/i.test(k)).join(\" \"));\nconsole.log([\"FaFire\",\"FaArrowUp\",\"FaBolt\",\"FaMountain\",\"FaDatabase\",\"FaTemperatureHigh\",\"FaHouseCrack\",\"FaWind\",\"FaSmog\",\"FaWater\",\"FaUpDown\",\"FaWaveSquare\",\"FaCloud\"].map(k=>k+\":\"+!!f[k]).join(\" \"))'\ncat > build.js <<'EOF'\nconst P=require(\"pptxgenjs\"),sharp=require(\"sharp\"),React=require(\"react\"),RS=require(\"react-dom/server\");\nconst {applyTheme}=require(\"/home/agent/.claude/skills/pptx/scripts/apply_theme.js\");\nconst fa=require(\"react-icons/fa6\"),gi=require(\"react-icons/gi\");\nconst M=\"/home/agent/workspace/media/\",OUT=\"/home/agent/workspace/presentation.pptx\";\nconst THEME={name:\"Basalt and Lava\",headFontFace:\"Cambria\",bodyFontFace:\"Calibri\",colors:{\n dk1:\"1E1A1D\",lt1:\"FFFFFF\",dk2:\"51464B\",lt2:\"F1EFF0\",accent1:\"D2401A\",accent2:\"F2A02C\",accent3:\"7A1C12\",\n accent4:\"6B7580\",accent5:\"2F6F94\",accent6:\"A39087\",hlink:\"B23412\",folHlink:\"7A1C12\"}};\n(async()=>{\nconst pres=new P();pres.layout=\"LAYOUT_WIDE\";pres.title=\"How Volcanoes Erupt\";\npres.theme={headFontFace:THEME.headFontFace,bodyFontFace:THEME.bodyFontFace};\nconst S=pres.shapes,C=pres.SchemeColor;\nconst ink=C.text1,ink2=C.text2,white=C.background1,ash=C.background2,lava=C.accent1,ember=C.accent2,deep=C.accent3,steel=C.accent4,water=C.accent5,rock=C.accent6;\nconst png=async b=>\"image/png;base64,\"+(await b.png().toBuffer()).toString(\"base64\");\nconst icon=async(I)=>png(sharp(Buffer.from(RS.renderToStaticMarkup(React.createElement(I,{color:\"#FFFFFF\",size:\"512\"})))).resize(384,384,{fit:\"contain\",background:{r:0,g:0,b:0,alpha:0}}));\nconst photo=async(f,o)=>\"image/jpeg;base64,\"+(await sharp(M+f).extract(o).jpeg({quality:92}).toBuffer()).toString(\"base64\");\nconst crater=await photo(\"crater.jpg\",{left:0,top:60,width:1024,height:576});\nconst scrim=await png(sharp(Buffer.from('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1333\" height=\"750\"><defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"#1E1A1D\" stop-opacity=\".95\"/><stop offset=\".42\" stop-color=\"#1E1A1D\" stop-opacity=\".8\"/><stop offset=\".85\" stop-color=\"#1E1A1D\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"1333\" height=\"750\" fill=\"url(#g)\"/></svg>')));\n// ---- layouts\nconst T=(o={})=>({placeholder:{options:{name:\"title\",type:\"title\",x:.5,y:.4,w:12.33,h:.85,fontSize:36,bold:true,color:ink,align:\"left\",valign:\"middle\",margin:0,...o},text:\"\"}});\nconst foot=c=>({text:{text:\"How Volcanoes Erupt\",options:{x:.5,y:7.02,w:4,h:.28,fontSize:10,color:c,margin:0}}});\nconst num=(c,x=12.03)=>({x,y:7.02,w:.8,h:.28,fontSize:10,color:c,align:\"right\",margin:0});\nconst body=(n,o)=>({placeholder:{options:{name:n,type:\"body\",margin:0,align:\"left\",valign:\"top\",color:ink2,fontSize:16,...o},text:\"\"}});\npres.defineSlideMaster({title:\"Title photo\",background:{color:ink},objects:[T({y:2.1,w:6.6,h:2,fontSize:60,color:white,valign:\"bottom\"}),body(\"subtitle\",{x:.5,y:4.35,w:5.6,h:1,fontSize:22,color:white})]});\npres.defineSlideMaster({title:\"Title only\",background:{color:white},objects:[T(),foot(steel)],slideNumber:num(steel)});\npres.defineSlideMaster({title:\"Chart and commentary\",background:{color:white},objects:[T(),\n {placeholder:{options:{name:\"chart\",type:\"chart\",x:.5,y:1.5,w:7.7,h:5.2,color:ink2},text:\"\"}},\n body(\"commentary\",{x:8.7,y:1.6,w:4.13,h:5}),foot(steel)],slideNumber:num(steel)});\npres.defineSlideMaster({title:\"Photo right\",background:{color:white},objects:[T({w:7.9}),foot(steel)],slideNumber:num(steel,7.6)});\npres.defineSlideMaster({title:\"Closing\",background:{color:ink},objects:[T({color:white}),foot(rock)],slideNumber:num(rock)});\n// ---- helpers\nlet sec;const sect=t=>{pres.addSection({title:t});sec=t};\nconst slide=(m,title,notes)=>{const s=pres.addSlide({masterName:m,sectionTitle:sec});s.addText(title,{placeholder:\"title\"});s.addNotes(notes);return s};\nlet n=0;const nm=k=>k+\" \"+(++n);\nconst tx=(s,t,x,y,w,h,o={})=>s.addText(t,{isTextBox:true,x,y,w,h,margin:0,fontSize:15,color:ink2,valign:\"top\",align:\"left\",objectName:nm(\"Text\"),...o});\nconst sh=(s,k,x,y,w,h,f,o={})=>s.addShape(k,{x,y,w,h,fill:{color:f},objectName:nm(\"Shape\"),...o});\nconst poly=(s,pts,f,o={})=>{const xs=pts.flatMap(p=>p.length>2?[p[4]]:[p[0]]),ys=pts.flatMap(p=>p.length>2?[p[5]]:[p[1]]);\n const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;\n s.addShape(S.CUSTOM_GEOMETRY,{x,y,w,h,fill:{color:f},objectName:nm(\"Drawing\"),...o,points:[...pts.map((p,i)=>p.length>2?{x:p[4]-x,y:p[5]-y,curve:{type:\"cubic\",x1:p[0]-x,y1:p[1]-y,x2:p[2]-x,y2:p[3]-y}}:{x:p[0]-x,y:p[1]-y,...(i?{}:{moveTo:true})}),{close:true}]})};\nconst ln=(s,x1,y1,x2,y2,c,w=1.25,o={})=>s.addShape(S.LINE,{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1),flipH:x2<x1,flipV:y2<y1,line:{color:c,width:w,...o},objectName:nm(\"Line\")});\nconst arr=(s,a,b,c,d,col,w=3)=>ln(s,a,b,c,d,col,w,{endArrowType:\"triangle\"});\nconst dot=async(s,I,x,y,d,f)=>{sh(s,S.OVAL,x,y,d,d,f);s.addImage({data:await icon(I),x:x+d*.24,y:y+d*.24,w:d*.52,h:d*.52,altText:\"\",objectName:nm(\"Icon\")})};\nconst bub=(s,x,y,d,f=white)=>sh(s,S.OVAL,x-d/2,y-d/2,d,d,f);\n\n// 1\nsect(\"Introduction\");\nlet s=slide(\"Title photo\",\"How Volcanoes Erupt\",\"Welcome. This talk follows magma from where it forms, deep underground, to the moment it breaks out. The photo shows a smoking crater in Hawaii Volcanoes National Park, seen from the air.\");\ns.addImage({data:crater,x:0,y:0,w:13.333,h:7.5,altText:\"Aerial view of a smoking crater in Hawaii Volcanoes National Park\",objectName:\"Crater photo\"});\ns.addImage({data:scrim,x:0,y:0,w:13.333,h:7.5,altText:\"\",objectName:\"Photo shade\"});\ns.addText(\"From melting rock to ash cloud\",{placeholder:\"subtitle\"});\ntx(s,\"Photo: Hawaii Volcanoes National Park. Carol M. Highsmith Archive, Library of Congress\",.5,6.85,7,.3,{fontSize:10,color:white});\n\n// 2\ns=slide(\"Title only\",\"An eruption is a five-step chain\",\"This is the whole talk on one slide. Rock melts, the melt rises, it collects in a chamber, something tips the balance, and it erupts. The next slides take these steps in order. The key idea to hold on to is gas: how much there is, and how easily it can get out.\");\nconst st=[[\"Melt\",\"Mantle rock partly melts, tens of kilometers down\",fa.FaFire,deep],[\"Rise\",\"Melt is lighter than the rock around it, so it moves up\",fa.FaArrowUp,deep],[\"Store\",\"It collects in a chamber a few kilometers below ground\",fa.FaDatabase,lava],[\"Trigger\",\"Pressure inside grows stronger than the rock above\",fa.FaBolt,lava],[\"Erupt\",\"Gas expands and drives the magma out of the vent\",fa.FaVolcano||gi.GiVolcano||fa.FaMountain,lava]];\nfor(let i=0;i<5;i++){const cx=1.6+i*2.533;\n if(i<4)arr(s,cx+.72,2.55,cx+1.81,2.55,steel,2.25);\n await dot(s,st[i][2],cx-.6,1.95,1.2,st[i][3]);\n tx(s,`${i+1}. ${st[i][0]}`,cx-1.08,3.35,2.16,.45,{fontSize:22,bold:true,color:ink,align:\"center\"});\n tx(s,st[i][1],cx-1.05,3.85,2.1,1.1,{align:\"center\"});}\nsh(s,S.ROUNDED_RECTANGLE,.5,5.4,12.33,1.2,ash,{rectRadius:.1});\ntx(s,[{text:\"What decides the style? \",options:{bold:true,color:lava}},{text:\"How much gas the magma holds, and how easily that gas can escape.\"}],.9,5.4,11.5,1.2,{fontSize:20,color:ink,valign:\"middle\"});\n\n// 3\nsect(\"Making magma\");\ns=slide(\"Title only\",\"Rock melts in three settings\",\"The mantle is mostly solid, even though it is very hot, because the pressure keeps it solid. It melts when pressure drops, when water is added, or when unusually hot rock arrives. Most eruptions on Earth actually happen unseen at mid-ocean ridges. The volcanoes we notice most are above subduction zones.\");\nconst cards=[[\"Plates pull apart\",\"Pressure drops as hot rock rises into the gap, so it melts.\",\"Iceland, mid-ocean ridges\"],[\"One plate sinks\",\"The sinking plate releases water, which lowers the melting point of the mantle above.\",\"Japan, Andes, Cascades\"],[\"A hot spot rises\",\"Unusually hot rock rises from deep in the mantle and melts near the top.\",\"Hawaii, Yellowstone\"]];\ncards.forEach((c,i)=>{const x=.5+i*4.21,w=3.91,y=1.5,b=y+2.55;\n sh(s,S.RECTANGLE,x,y,w,2.55,ash);\n sh(s,S.RECTANGLE,x,y+1.0,w,1.55,ember,{fill:{color:ember,transparency:45}});\n const cx=x+w/2;\n if(i==0){poly(s,[[cx-1.0,b],[cx-.1,y+1.0],[cx+.1,y+1.0],[cx+1.0,b]],lava);\n  poly(s,[[x,y+.75],[cx-.1,y+.75],[cx-.1,y+1.05],[cx-.55,y+1.4],[x,y+1.4]],ink2);poly(s,[[x+w,y+.75],[cx+.1,y+.75],[cx+.1,y+1.05],[cx+.55,y+1.4],[x+w,y+1.4]],ink2);\n  sh(s,S.RECTANGLE,cx-.1,y+.75,.2,.4,lava);\n  arr(s,cx-.7,y+.45,cx-1.5,y+.45,ink);arr(s,cx+.7,y+.45,cx+1.5,y+.45,ink);}\n if(i==1){poly(s,[[x,y+.9],[x+1.35,y+.9],[x+3.2,b],[x+2.55,b],[x+1.05,y+1.25],[x,y+1.25]],steel);\n  poly(s,[[x+1.4,y+.85],[x+2.2,y+.7],[x+2.55,y+.28],[x+2.75,y+.28],[x+3.1,y+.7],[x+w,y+.75],[x+w,y+1.35],[x+1.85,y+1.35]],ink2);\n  sh(s,S.RECTANGLE,x,y+.72,1.38,.18,water);\n  poly(s,[[x+2.6,y+.28],[x+2.7,y+.28],[x+2.72,y+1.55],[x+2.58,y+1.55]],lava);sh(s,S.OVAL,x+2.4,y+1.42,.5,.36,lava);\n  [[2.28,1.62],[2.52,1.95],[2.74,2.2]].forEach(p=>bub(s,x+p[0]+.12,y+p[1],.12,water));\n  arr(s,x+.25,y+.45,x+1.05,y+.45,ink);}\n if(i==2){poly(s,[[cx-.28,b],[cx-.2,y+1.95],[cx-.95,y+1.75],[cx-.95,y+1.4],[cx+.95,y+1.4],[cx+.95,y+1.75],[cx+.2,y+1.95],[cx+.28,b]],lava);\n  poly(s,[[x,y+.85],[cx-.95,y+.85],[cx-.12,y+.4],[cx+.12,y+.4],[cx+.95,y+.85],[x+w,y+.85],[x+w,y+1.4],[x,y+1.4]],ink2);\n  poly(s,[[cx-.05,y+.4],[cx+.05,y+.4],[cx+.07,y+1.42],[cx-.07,y+1.42]],lava);\n  arr(s,cx,b-.1,cx,y+1.75,white);}\n tx(s,c[0],x,4.3,w,.45,{fontSize:22,bold:true,color:ink});\n tx(s,c[1],x,4.8,w-.15,1.0,{fontSize:16});\n tx(s,[{text:\"Examples: \",options:{bold:true,color:lava}},{text:c[2]}],x,5.95,w,.4,{fontSize:15});});\n[[\"Plate\",.62,2.45],[\"Sinking plate\",4.83,2.48],[\"Plate\",9.05,2.55]].forEach(l=>tx(s,l[0],l[1],l[2],1.2,.24,{fontSize:11,color:white,bold:true,valign:\"middle\"}));\ntx(s,\"Diagrams are simplified and not to scale\",.5,6.5,6,.28,{fontSize:11,color:steel});\n\n// 4\ns=slide(\"Title only\",\"Rising magma collects in a chamber\",\"Magma is less dense than solid rock, so buoyancy pushes it up. Where it stops rising it pools, usually a few kilometers down. Note that a chamber is not a big cave full of liquid. It is mostly a mush of crystals with melt in between. Point out the conduit, the side vent, and the layers built by past eruptions.\");\n{const L=.5,R=8.3,g=4.5,B=6.8,cx=4.1;\n sh(s,S.RECTANGLE,L,1.5,R-L,g-1.5,ash);\n [[-.1,2.0,.55],[.3,1.85,.6],[.75,1.95,.5],[.1,1.72,.45]].forEach(p=>sh(s,S.OVAL,cx+p[0]-.35,p[1]-.2,p[2]*1.7,p[2],steel));\n sh(s,S.RECTANGLE,L,g,R-L,B-g,rock);sh(s,S.RECTANGLE,L,g+1.0,R-L,B-g-1.0,ink2);\n const a=2.35;[[1,ink2],[.8,rock],[.6,ink2],[.4,rock]].forEach(([k,c])=>{poly(s,[[cx-3*k,g],[cx-.95*k-.2,a+.85+(1-k)*.55,cx-.45*k-.1,a+.25,cx-.22,a],[cx+.22,a],[cx+.45*k+.1,a+.25,cx+.95*k+.2,a+.85+(1-k)*.55,cx+3*k,g]],c)});\n sh(s,S.OVAL,cx-1.5,5.55,3,1.05,lava);sh(s,S.OVAL,cx-1.05,5.75,2.1,.62,ember);\n poly(s,[[cx-.1,a],[cx+.1,a],[cx+.17,5.7],[cx-.17,5.7]],lava);\n poly(s,[[cx+.05,4.35],[cx+1.5,3.57],[cx+1.56,3.68],[cx+.05,4.6]],lava);\n poly(s,[[cx-.22,a],[cx+.22,a],[cx+.1,a+.22],[cx-.1,a+.22]],lava);\n const lab=(t,x,y,w,x1,y1,x2,y2,c)=>{ln(s,x1,y1,x2,y2,c,1);sh(s,S.OVAL,x2-.04,y2-.04,.08,.08,c);tx(s,t,x,y,w,.3,{fontSize:13,bold:true,color:c,valign:\"middle\"})};\n lab(\"Crater and vent\",.7,2.25,1.5,2.1,2.4,cx-.12,2.42,ink);\n lab(\"Layers of ash and lava\",.7,2.95,1.8,2.52,3.1,cx-.72,3.3,ink);\n lab(\"Side vent\",6.6,3.1,1.2,6.52,3.25,cx+1.53,3.62,ink);\n lab(\"Conduit\",6.6,4.85,1.2,6.52,5.0,cx+.13,5.0,ink);\n lab(\"Magma chamber\",6.6,5.92,1.55,6.52,6.07,cx+1.35,6.07,white);}\n[[\"It floats upward\",\"Magma is less dense than the solid rock around it, so it pushes up through cracks.\"],[\"It stalls and pools\",\"Where the crust stops its climb, magma gathers. Chambers often sit 1 to 10 km down.\"],[\"It is mostly mush\",\"A chamber is not an open cave of liquid. It is hot crystals with melt in between.\"]].forEach((t,i)=>{const y=1.55+i*1.78;\n tx(s,t[0],8.8,y,4.03,.42,{fontSize:22,bold:true,color:lava});tx(s,t[1],8.8,y+.47,4.03,1.0,{fontSize:16});});\n\n// 5\nsect(\"The eruption\");\ns=slide(\"Title only\",\"Gas bubbles power the eruption\",\"This is the heart of the talk. Think of a shaken bottle of soda. While the cap is on, the gas stays dissolved. Drop the pressure and it turns into bubbles that rush out and carry the liquid along. Magma does the same with water vapor, carbon dioxide and sulfur dioxide. The 670 figure is for rhyolite magma with 5 percent water by weight at about 900 degrees Celsius.\");\n{const x=.9,w=2.0;\n poly(s,[[.5,1.5],[3.3,1.5],[3.3,6.75],[.5,6.75]],ink2);\n poly(s,[[x,1.5],[x+w,1.5],[x+w-.25,3.2],[x+w-.25,6.75],[x+.25,6.75],[x+.25,3.2]],lava);\n [[1.35,6.45,.05],[2.0,6.3,.06],[2.4,6.0,.06],[1.6,5.85,.07],[2.1,5.5,.09],[1.4,5.3,.1],[2.45,5.05,.13],[1.75,4.85,.15],[1.4,4.45,.2],[2.2,4.4,.22],[1.8,4.0,.27],[2.42,3.85,.24],[1.38,3.7,.28],[2.05,3.45,.34],[1.55,3.15,.36],[2.42,3.1,.32],[1.95,2.85,.36]].forEach(b=>bub(s,b[0],b[1],b[2],ash));\n [[1.25,2.5,.3],[1.75,2.35,.22],[2.25,2.45,.34],[2.6,2.1,.22],[1.3,1.95,.24],[1.95,1.95,.3],[1.55,1.68,.16],[2.35,1.72,.2],[1.05,1.68,.14]].forEach(b=>sh(s,S.HEXAGON,b[0]-b[2]/2,b[1]-b[2]/2,b[2],b[2],b[2]>.25?deep:ink,{rotate:b[2]*300|0}));}\n[[\"Near the surface\",\"Bubbles burst. The foam tears into ash and pumice and shoots out of the vent.\"],[\"On the way up\",\"Pressure falls. Gas leaves the melt as bubbles that grow, join and speed the magma up.\"],[\"Deep down\",\"High pressure keeps water and carbon dioxide dissolved in the magma.\"]].forEach((t,i)=>{const y=1.6+i*1.8;\n ln(s,3.3,y+.22,3.75,y+.22,steel,1.25);\n tx(s,t[0],3.9,y,4.3,.42,{fontSize:22,bold:true,color:ink,valign:\"middle\"});tx(s,t[1],3.9,y+.5,4.2,1.0,{fontSize:16});});\nsh(s,S.ROUNDED_RECTANGLE,8.7,1.5,4.13,5.25,ink,{rectRadius:.1});\ntx(s,\"670×\",9.05,1.8,3.5,1.2,{fontSize:72,bold:true,color:ember,valign:\"middle\"});\ntx(s,\"How much gas-rich rhyolite magma can expand when it goes from depth to the surface\",9.05,3.1,3.45,1.2,{fontSize:18,color:white});\ntx(s,[{text:\"Like a shaken soda bottle\",options:{bold:true,color:ember,breakLine:true}},{text:\"Take off the cap, the pressure drops, and the gas carries the drink out with it.\"}],9.05,4.85,3.45,1.5,{fontSize:16,color:white});\n\n// 6\ns=slide(\"Title only\",\"Three things can set off an eruption\",\"A full chamber can sit quietly for centuries. These are three common ways the balance tips. Often more than one acts at once. Mount St. Helens, which we come to shortly, is the classic example of the third.\");\n[[\"New magma arrives\",\"A fresh, hot batch pushes in from below. It adds pressure, heat and gas to the chamber.\"],[\"The magma cools and crystallizes\",\"Crystals take up little water, so gas builds up in the liquid that is left, and pressure climbs.\"],[\"The lid is removed\",\"A landslide or melting ice takes weight off the top. Pressure drops at once and gas bubbles out.\"]].forEach((t,i)=>{const y=1.5+i*1.8,h=1.55,x=.5,w=3.4,cx=x+w/2;\n sh(s,S.RECTANGLE,x,y,w,h,i<2?rock:ash);\n if(i==0){sh(s,S.OVAL,cx-1.1,y+.2,2.2,.75,lava);arr(s,cx,y+1.45,cx,y+.65,ember,6);}\n if(i==1){sh(s,S.OVAL,cx-1.3,y+.3,2.6,.95,lava);[[-.8,.85],[-.45,1.05],[0,1.1],[.4,1.02],[.78,.88]].forEach(p=>sh(s,S.DIAMOND,cx+p[0]-.09,y+p[1]-.1,.18,.2,white));[[-.6,.6],[-.2,.52],[.2,.6],[.55,.55],[0,.75]].forEach(p=>bub(s,cx+p[0],y+p[1],.13,ember));}\n if(i==2){poly(s,[[cx-1.5,y+h],[cx-.3,y+.35],[cx+.05,y+.35],[cx+.35,y+.95],[cx+1.1,y+h]],ink2);poly(s,[[cx-.13,y+h],[cx-.2,y+.75],[cx,y+.65],[cx+.13,y+h]],lava);\n  poly(s,[[cx+.3,y+.35],[cx+.5,y+.3],[cx+1.45,y+1.3],[cx+1.0,y+1.15],[cx+.6,y+.9]],rock);arr(s,cx+.75,y+.25,cx+1.45,y+.95,ink,2.5);}\n sh(s,S.OVAL,4.35,y+.42,.7,.7,lava);tx(s,String(i+1),4.35,y+.42,.7,.7,{fontSize:22,bold:true,color:white,align:\"center\",valign:\"middle\"});\n tx(s,t[0],5.4,y+.2,7.4,.45,{fontSize:22,bold:true,color:ink,valign:\"middle\"});tx(s,t[1],5.4,y+.72,7.2,.75,{fontSize:16});});\n\n// 7\nconst axis={catAxisLabelFontFace:\"+mn-lt\",valAxisLabelFontFace:\"+mn-lt\",dataLabelFontFace:\"+mn-lt\",titleFontFace:\"+mn-lt\",catAxisLabelFontSize:14,valAxisLabelFontSize:12,dataLabelFontSize:14,dataLabelFontBold:true,dataLabelColor:ink,catAxisLabelColor:ink2,valAxisLabelColor:ink2,valGridLine:{color:\"E0DCDD\",size:.75},catGridLine:{style:\"none\"},showLegend:false,showValue:true,dataLabelPosition:\"outEnd\",showTitle:true,titleFontSize:14,titleColor:ink2,chartColors:[lava]};\ns=slide(\"Chart and commentary\",\"Silica makes magma stiff\",\"Read the axis carefully: each gridline is a hundred times stiffer than the one before. Silica forms linked chains in the melt, which makes it resist flow. Basalt is still about ten times stiffer than honey, but gas can escape from it. In rhyolite the bubbles are trapped. Values are typical orders of magnitude and vary with temperature, water and crystals.\");\ns.addChart(pres.charts.BAR,[{name:\"Viscosity (Pa·s)\",labels:[\"Honey\",\"Basalt\",\"Andesite\",\"Rhyolite\"],values:[10,100,10000,100000000]}],{placeholder:\"chart\",...axis,barDir:\"col\",barGapWidthPct:55,title:\"Typical viscosity in pascal-seconds (log scale)\",valAxisLogScaleBase:10,valAxisMinVal:1,valAxisMaxVal:1e9,valAxisLabelFormatCode:\"#,##0\",dataLabelFormatCode:\"#,##0\",valAxisHidden:true,altText:\"Column chart of viscosity on a log scale: honey 10, basalt 100, andesite 10,000, rhyolite 100,000,000 pascal-seconds\"});\nconst H=(t,b,last)=>[{text:t,options:{bold:true,fontSize:20,color:lava,breakLine:true}},{text:b,options:{breakLine:!last,paraSpaceAfter:16}}];\ns.addText([...H(\"Basalt\",\"About 50% silica, 1,100 to 1,200 °C. Gas slips out easily.\"),...H(\"Andesite\",\"About 60% silica, 900 to 1,100 °C. Some of the gas is trapped.\"),...H(\"Rhyolite\",\"Over 70% silica, 700 to 850 °C. Gas stays trapped until it bursts out.\"),{text:\"Rounded values. Heat, water and crystals can shift them a lot.\",options:{fontSize:12,color:steel}}],{placeholder:\"commentary\"});\n\n// 8\ns=slide(\"Title only\",\"Runny magma flows, stiff magma explodes\",\"The same process gives two very different results. On the left, gas escapes gently and lava pours out, building wide, low shield volcanoes. On the right, trapped gas blows the magma apart, and layers of ash and lava build steep cones. Many volcanoes do both at different times.\");\n[[\"Effusive\",\"Lava pours out\",[\"Runny, low-silica magma\",\"Gas escapes gently\",\"Builds wide, low shield volcanoes\",\"Example: Kilauea, Hawaii\"]],[\"Explosive\",\"Magma is blown apart\",[\"Stiff, high-silica magma\",\"Gas is trapped until it bursts out\",\"Builds steep cones, or leaves a caldera\",\"Example: Pinatubo, Philippines\"]]].forEach((t,i)=>{const x=.5+i*6.315,w=6.015,y=1.5,g=y+2.4,cx=x+w/2;\n sh(s,S.RECTANGLE,x,y,w,2.4,i?ink:ash);\n if(!i){poly(s,[[x+.2,g],[cx-1.5,g-.35,cx-.8,g-.75,cx-.2,g-.8],[cx+.2,g-.8],[cx+.8,g-.75,cx+1.5,g-.35,x+w-.2,g]],ink2);\n  poly(s,[[cx-.2,g-.8],[cx+.2,g-.8],[cx+.7,g-.72,cx+1.2,g-.45,cx+1.9,g-.2],[cx+1.3,g-.28,cx+.6,g-.5,cx-.2,g-.8]],lava);\n  poly(s,[[cx-.14,g-.78],[cx-.1,g-1.1,cx-.05,g-1.25,cx,g-1.4],[cx+.05,g-1.25,cx+.1,g-1.1,cx+.14,g-.78]],lava);}\n else{[[-1.35,.12,1.3,.62],[-.75,.05,1.5,.75],[.1,.12,1.3,.62],[-.42,.55,.85,.5],[-.3,.85,.6,.45]].forEach(p=>sh(s,S.OVAL,cx+p[0],y+p[1],p[2],p[3],steel));\n  poly(s,[[cx-1.7,g],[cx-.8,g-.35,cx-.4,g-.85,cx-.2,g-1.2],[cx+.2,g-1.2],[cx+.4,g-.85,cx+.8,g-.35,cx+1.7,g]],rock);\n  poly(s,[[cx-.2,g-1.2],[cx-.12,g-1.5],[cx+.12,g-1.5],[cx+.2,g-1.2]],lava);}\n tx(s,[{text:t[0],options:{bold:true,color:lava}},{text:\"  \"+t[1],options:{color:ink}}],x,4.15,w,.45,{fontSize:22});\n tx(s,t[2].map((q,j)=>({text:q,options:{bullet:true,breakLine:j<3,paraSpaceAfter:6}})),x,4.75,w,1.9,{fontSize:17});});\n\n// 9\ns=slide(\"Title only\",\"Four styles, from fountain to ash column\",\"Volcanologists name styles after typical volcanoes or, for Plinian, after Pliny the Younger, who described Vesuvius in AD 79. The drawing is to scale, which is why the first two are barely visible next to a Plinian column. Airliners cruise at about 10 to 12 kilometers. Heights are typical, not limits.\");\n{const base=4.95,k=3.2/35,X0=1.2,X1=12.83;\n sh(s,S.RECTANGLE,X0,1.5,X1-X0,base-1.5,ash);\n [10,20,30].forEach(v=>{ln(s,X0,base-v*k,X1,base-v*k,rock,.75,{dashType:\"dash\"});tx(s,v+\" km\",.5,base-v*k-.14,.6,.28,{fontSize:12,align:\"right\",valign:\"middle\"})});\n tx(s,\"0 km\",.5,base-.14,.6,.28,{fontSize:12,align:\"right\",valign:\"middle\"});\n const plume=(cx,h,wt,ws)=>{const t=base-h*k;poly(s,[[cx-ws,base],[cx-ws*1.3,base-h*k*.4,cx-ws*1.6,t+.5*(h/35),cx-wt,t+.42*(h/35)],[cx-wt*1.25,t+.2*(h/35),cx-wt*.9,t,cx-wt*.4,t],[cx+wt*.4,t],[cx+wt*.9,t,cx+wt*1.25,t+.2*(h/35),cx+wt,t+.42*(h/35)],[cx+ws*1.6,t+.5*(h/35),cx+ws*1.3,base-h*k*.4,cx+ws,base]],steel)};\n const cw=(X1-X0)/4;\n const d=[[\"Hawaiian\",\"under 1 km\",\"Lava fountains and long, runny flows\"],[\"Strombolian\",\"about 1 km\",\"Short bursts that throw glowing blobs of lava\"],[\"Vulcanian\",\"about 10 km\",\"Violent blasts that clear a plugged vent\"],[\"Plinian\",\"about 35 km\",\"A sustained column of ash and gas, for hours\"]];\n d.forEach((q,i)=>{const cx=X0+cw*(i+.5);\n  if(i==0)poly(s,[[cx-.05,base],[cx,base-.09],[cx+.05,base]],lava);if(i==1)poly(s,[[cx-.1,base],[cx-.12,base-.1],[cx+.12,base-.1],[cx+.1,base]],lava);\n  if(i==2)plume(cx,10,.3,.07);if(i==3)plume(cx,35,1.15,.13);\n  const ty=[base-.5,base-.5,base-10*k-.42,0][i];\n  if(i<3)tx(s,q[1],cx-1,ty,2,.32,{fontSize:15,bold:true,color:lava,align:\"center\",valign:\"middle\"});else tx(s,q[1],cx-1,base-35*k+.04,2,.34,{fontSize:15,bold:true,color:white,align:\"center\",valign:\"middle\"});\n  tx(s,q[0],cx-cw/2+.1,5.15,cw-.2,.45,{fontSize:22,bold:true,color:ink,align:\"center\"});tx(s,q[2],cx-cw/2+.2,5.65,cw-.4,.8,{fontSize:15,align:\"center\"});});\n tx(s,\"Typical height of the fountain or column above the vent, drawn to scale\",X0,6.55,8,.28,{fontSize:11,color:steel});}\n\n// 10\nsect(\"Impact and warning\");\ns=slide(\"Photo right\",\"St. Helens blew out sideways\",\"In March 1980 earthquakes started under the mountain. Magma moving in pushed the north side out by up to about 2 meters a day. On May 18 a magnitude 5.1 earthquake shook that side loose. The landslide took the lid off, and the blast went sideways. This is the third trigger in real life. The trees in the photo were killed by the eruption.\");\ns.addImage({data:await photo(\"burned-forest.jpg\",{left:88,top:0,width:606,height:1024}),x:8.893,y:0,w:4.44,h:7.5,altText:\"Mount St. Helens behind dead trees burned in the 1980 eruption\",objectName:\"Mount St. Helens photo\"});\nconst ev=[[\"March 20\",\"Earthquakes begin as magma moves in under the volcano\"],[\"March 27\",\"First steam explosions open a new crater\"],[\"April to May\",\"The north side bulges out by up to 2 meters a day\"],[\"May 18, 8:32 a.m.\",\"A quake sets off a huge landslide. Pressure drops and the side blasts out\"]];\nln(s,.72,1.85,.72,4.55,rock,2);\nev.forEach((e,i)=>{const y=1.6+i*.9;sh(s,S.OVAL,.6,y+.13,.24,.24,i==3?lava:steel);\n tx(s,e[0],1.1,y,2.05,.5,{fontSize:17,bold:true,color:i==3?lava:ink,valign:\"middle\"});tx(s,e[1],3.25,y,5.15,.5,{fontSize:16,valign:\"middle\"});});\n[[\"24 km\",\"height of the ash column\"],[\"400 m\",\"of the summit gone\"],[\"57\",\"people killed\"]].forEach((q,i)=>{const x=.5+i*2.7;sh(s,S.ROUNDED_RECTANGLE,x,5.35,2.5,1.4,ash,{rectRadius:.08});tx(s,q[0],x,5.45,2.5,.7,{fontSize:34,bold:true,color:lava,align:\"center\",valign:\"middle\"});tx(s,q[1],x,6.18,2.5,.4,{fontSize:14,align:\"center\"});});\nsh(s,S.RECTANGLE,8.893,7.05,4.44,.45,ink,{fill:{color:ink,transparency:25}});\ntx(s,\"Photo: Carol M. Highsmith Archive, Library of Congress\",9.0,7.05,4.25,.45,{fontSize:10,color:white,valign:\"middle\"});\n\n// 11\ns=slide(\"Title only\",\"Lava is rarely the deadliest hazard\",\"People picture lava, but it usually moves slowly enough to walk away from. Pyroclastic flows and lahars are far more dangerous because they are fast. Lahars can also happen long after the eruption, when rain washes loose ash downhill. Ash and gas spread the effects much further away.\");\n{const hd=t=>({text:t,options:{bold:true,color:white,fill:{color:ink},fontSize:15}});\n const rows=[[\"Pyroclastic flow\",\"Hot ash, rock and gas racing down the slope\",\"Often over 80 km/h\",\"Too fast to outrun, and hundreds of degrees hot\"],[\"Lahar\",\"Mudflow of ash, rock and water\",\"Tens of km/h in valleys\",\"Buries towns far from the volcano\"],[\"Ash fall\",\"Tiny shards of rock and glass\",\"Hundreds of km on the wind\",\"Collapses roofs, stops aircraft, harms lungs\"],[\"Volcanic gas\",\"Mostly steam, plus CO₂ and SO₂\",\"Drifts with the wind or pools in hollows\",\"Can suffocate people and animals\"],[\"Lava flow\",\"Molten rock on the surface\",\"Usually slower than walking\",\"Destroys property, but people can often leave\"]];\n const I=[fa.FaFire,fa.FaWater,fa.FaCloud,fa.FaSmog,fa.FaMountain];\n s.addTable([[\"Hazard\",\"What it is\",\"Speed or reach\",\"Why it matters\"].map(hd),...rows.map((r,i)=>r.map((c,j)=>({text:c,options:{bold:j==0,color:j?ink2:ink,fontSize:j?15:17,fill:{color:i%2?white:ash},margin:j?[.05,.1,.05,.1]:[.05,.1,.05,.85]}})))],{x:.5,y:1.5,w:12.33,colW:[3.1,3.45,2.7,3.08],rowH:[.45,.93,.93,.93,.93,.93],valign:\"middle\",border:{type:\"none\"},objectName:\"Hazard table\"});\n for(let i=0;i<5;i++)await dot(s,I[i],.65,1.95+i*.93+.19,.55,i==4?steel:lava);}\n\n// 12\ns=slide(\"Chart and commentary\",\"A few giant eruptions dwarf the rest\",\"The Volcanic Explosivity Index, or VEI, runs from 0 to 8. From VEI 2 upwards each step means about ten times more erupted material. Tambora in 1815 put so much sulfur into the stratosphere that 1816 became known as the year without a summer. The volumes are rounded estimates, and published figures differ.\");\ns.addChart(pres.charts.BAR,[{name:\"Erupted volume (km³)\",labels:[\"St. Helens 1980\",\"Pinatubo 1991\",\"Krakatau 1883\",\"Tambora 1815\"],values:[1,10,20,150]}],{placeholder:\"chart\",...axis,barDir:\"bar\",catAxisOrientation:\"maxMin\",barGapWidthPct:55,title:\"Erupted material in cubic kilometers (approximate)\",valAxisHidden:true,valGridLine:{style:\"none\"},valAxisMinVal:0,valAxisMaxVal:170,altText:\"Bar chart of erupted material: St. Helens 1, Pinatubo 10, Krakatau 20, Tambora 150 cubic kilometers\"});\ns.addText([...H(\"Size is measured by VEI\",\"The Volcanic Explosivity Index runs from 0 to 8. Above VEI 2, each step means about 10 times more material.\"),...H(\"From VEI 5 to VEI 7\",\"St. Helens was a 5, Pinatubo and Krakatau were 6, and Tambora was a 7.\"),...H(\"Big ones cool the planet\",\"Tambora's sulfur haze dimmed the sun. 1816 became the “year without a summer.”\",true)],{placeholder:\"commentary\"});\n\n// 13\ns=slide(\"Title only\",\"Volcanoes usually give warning\",\"Magma has to break rock and push the ground up to reach the surface, and we can measure that. Forecasting is about probability, not exact dates, and some steam-driven explosions come with little or no warning. Pinatubo in 1991 is the great success: scientists read the signs and people were moved in time. The figure of 5,000 lives saved is the commonly quoted minimum estimate.\");\nconst ws=[[\"Earthquakes\",\"Swarms of small quakes as magma cracks its way up\",fa.FaWaveSquare],[\"Swelling ground\",\"GPS and satellites see the volcano inflate\",fa.FaUpDown],[\"More gas\",\"Sulfur dioxide output rises as magma gets close\",fa.FaSmog],[\"Heat and steam\",\"Hot spots, new vents and small steam explosions\",fa.FaTemperatureHigh]];\nfor(let i=0;i<4;i++){const y=1.55+i*1.33;await dot(s,ws[i][2],.5,y,.95,lava);tx(s,ws[i][0],1.8,y+.02,5.9,.42,{fontSize:22,bold:true,color:ink});tx(s,ws[i][1],1.8,y+.48,5.9,.45,{fontSize:16});}\nsh(s,S.ROUNDED_RECTANGLE,8.2,1.5,4.63,5.25,ink,{rectRadius:.1});\ntx(s,\"Pinatubo, 1991\",8.6,1.85,3.9,.4,{fontSize:20,bold:true,color:white});\ntx(s,\"5,000+\",8.6,2.4,3.9,1.1,{fontSize:66,bold:true,color:ember,valign:\"middle\"});\ntx(s,\"lives saved, by a common estimate\",8.6,3.55,3.9,.4,{fontSize:18,color:white});\ntx(s,\"Scientists saw the quakes, gas and steam build up over about two months. Tens of thousands of people were moved before the main blast on June 15.\",8.6,4.45,3.85,1.9,{fontSize:16,color:white});\n\n// 14\ns=slide(\"Title only\",\"Life returns to the lava\",\"Eruptions destroy, but they also build land. Sunset Crater in Arizona erupted roughly 900 to 1,000 years ago, and pines now grow among the lava blocks. How fast this happens depends mostly on climate: wet places recover in decades, dry ones take centuries.\");\ns.addImage({data:await photo(\"lava-field.jpg\",{left:0,top:0,width:900,height:554}),x:.5,y:1.5,w:7.8,h:4.8,altText:\"Pine trees growing beside blocks of old lava near Sunset Crater, Arizona\",objectName:\"Lava field photo\"});\ntx(s,\"Lava beds near Sunset Crater, Arizona. Photo: Carol M. Highsmith Archive, Library of Congress\",.5,6.4,7.8,.28,{fontSize:11,color:steel});\n[[\"New land\",\"Eruptions built Hawaii and Iceland from the sea floor up.\"],[\"New soil\",\"Ash and lava weather into some of the world's most fertile farmland.\"],[\"New forest\",\"Sunset Crater erupted about 900 to 1,000 years ago. Today pines grow among its lava.\"]].forEach((t,i)=>{const y=1.55+i*1.65;tx(s,t[0],8.8,y,4.03,.42,{fontSize:22,bold:true,color:lava});tx(s,t[1],8.8,y+.47,4.03,.95,{fontSize:16});});\n\n// 15\ns=slide(\"Closing\",\"Remember three things\",\"Recap: magma rises because it is light, gas is the engine, and stickiness decides whether the gas leaks or bursts. If the audience remembers only one thing, it should be the soda bottle. Then open for questions.\");\n[[\"Magma rises\",\"Melted rock is lighter than solid rock, so it climbs and gathers under the volcano.\",fa.FaArrowUp],[\"Gas pushes\",\"When pressure drops, dissolved gas turns to bubbles and drives the magma out.\",fa.FaBolt],[\"Stickiness decides\",\"Runny magma lets gas leak and lava flow. Stiff magma traps gas until it explodes.\",fa.FaFire]].forEach((t,i)=>t.i=i);\nconst tk=[[\"Magma rises\",\"Melted rock is lighter than solid rock, so it climbs and gathers under the volcano.\",fa.FaArrowUp],[\"Gas pushes\",\"When pressure drops, dissolved gas turns into bubbles and drives the magma out.\",fa.FaBolt],[\"Stiffness decides\",\"Runny magma lets gas leak and lava flow. Stiff magma traps gas until it explodes.\",fa.FaFire]];\nfor(let i=0;i<3;i++){const x=.5+i*4.21;await dot(s,tk[i][2],x,2.2,1.3,lava);tx(s,tk[i][0],x,3.8,3.91,.55,{fontSize:28,bold:true,color:ember});tx(s,tk[i][1],x,4.45,3.7,1.5,{fontSize:18,color:white});}\n\nawait pres.writeFile({fileName:OUT});await applyTheme(OUT,THEME);\n})().catch(e=>{console.error(e);process.exit(1)});\nEOF\nsed -i '/forEach((t,i)=>t.i=i);$/d' build.js\ncat > r.sh <<'EOF'\ncd /tmp/deck; export NODE_PATH=$(npm root -g); K=/home/agent/.claude/skills/pptx/scripts\nnode build.js && python3 $K/office/validate.py /home/agent/workspace/presentation.pptx && python3 $K/office/soffice.py --headless --convert-to pdf /home/agent/workspace/presentation.pptx >/dev/null 2>&1\nrm -f s-*.jpg; pdftoppm -jpeg -r 80 presentation.pdf s; ls s-*.jpg | wc -l\nmontage s-*.jpg -tile 2x -geometry +6+6 m.jpg 2>/dev/null || python3 - <<'P'\nimport glob\nfrom PIL import Image\nf=sorted(glob.glob('s-*.jpg'))\nfor k in range(0,len(f),4):\n    a=[Image.open(x) for x in f[k:k+4]];w,h=a[0].size\n    m=Image.new('RGB',(2*w+10,2*h+10),'red')\n    for i,b in enumerate(a): m.paste(b,((i%2)*(w+10),(i//2)*(h+10)))\n    m.save(f'm{k//4}.jpg')\nP\nls m*.jpg\nEOF\nbash r.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": "GiVolcano GiThermometerScale GiThermometerHot GiThermometerCold GiSteampunkGoggles GiSteam GiSteamLocomotive GiSteamBlast GiSmokingVolcano GiSmokingPipe GiSmokingOrb GiSmokingFinger GiSmokeBomb GiQuakeStomp GiPollenDust GiPoisonGas GiPegasus GiPaddleSteamer GiMeltingMetal GiMeltingIceCube GiMedicalThermometer GiLava GiGasStove GiGasPump GiGasMask GiFog GiFogLight GiFlood GiFloatingCrystal GiFishSmoking GiEruption GiEarthSpit GiEarthCrack GiDustCloud GiCrystalize GiCrystalWand GiCrystalShrine GiCrystalShine GiCrystalGrowth GiCrystalEye GiCrystalEarrings GiCrystalCluster GiCrystalBars GiCrystalBall GiChatBubble GiBubblingFlask GiBubblingBowl GiBubblingBeam GiBubbles GiBubbleField GiBoilingBubbles GiBalaclava\nFaFire:true FaArrowUp:true FaBolt:true FaMountain:true FaDatabase:true FaTemperatureHigh:true FaHouseCrack:true FaWind:true FaSmog:true FaWater:true FaUpDown:true FaWaveSquare:true FaCloud:true\nAll validations PASSED!\n15\nm.jpg\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/deck; sed -i 's/^montage.*|| python3/python3/' r.sh; rm m.jpg; bash r.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": "All validations PASSED!\n15\nm0.jpg\nm1.jpg\nm2.jpg\nm3.jpg\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m0.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m1.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-012",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m2.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-013",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m3.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-012",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-04.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-013",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-05.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "thinking",
+     "thinking": "The render shows the cover title hidden behind its photo, slide numbers misaligned with the footer, and rough drawings on slide 3; the slide 7 notes also misstate the gridlines.\n\n",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-014",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/deck; cat > fix.py <<'EOF'\nt=open('build.js').read()\ndef r(a,b):\n    global t\n    assert t.count(a)==1,(t.count(a),a); t=t.replace(a,b)\nr('s.addText(title,{placeholder:\"title\"});s.addNotes(notes);return s','if(m!=\"Title photo\")s.addText(title,{placeholder:\"title\"});s.addNotes(notes);return s')\nr('s.addText(\"From melting rock to ash cloud\"','s.addText(\"How Volcanoes Erupt\",{placeholder:\"title\"});\\ns.addText(\"From melting rock to ash cloud\"')\nr('align:\"right\",margin:0})','align:\"right\",valign:\"middle\",margin:0})')\nr('fontSize:10,color:c,margin:0}}})','fontSize:10,color:c,valign:\"middle\",margin:0}}})')\nr('each gridline is a hundred times stiffer than the one before','each gridline is ten times stiffer than the one before')\nr('fa.FaFire,deep]','fa.FaFire,lava]'); r('fa.FaArrowUp,deep]','fa.FaArrowUp,lava]')\nslab='poly(s,[[x,y+.9],[x+1.35,y+.9],[x+3.2,b],[x+2.55,b],[x+1.05,y+1.25],[x,y+1.25]],steel);'\nr(slab,'')\nr('[x+w,y+1.35],[x+1.85,y+1.35]],ink2);','[x+w,y+1.35],[x+1.7,y+1.35]],ink2);'+slab)\nr('[[x+1.4,y+.85],','[[x+1.25,y+.85],')\nr('[[2.28,1.62],[2.52,1.95],[2.74,2.2]]','[[2.6,1.88],[2.76,2.06],[2.95,2.25]]')\nr('[[cx-.28,b],[cx-.2,y+1.95],[cx-.95,y+1.75],[cx-.95,y+1.4],[cx+.95,y+1.4],[cx+.95,y+1.75],[cx+.2,y+1.95],[cx+.28,b]],lava);','[[cx-.3,b],[cx-.22,y+1.6],[cx+.22,y+1.6],[cx+.3,b]],lava);sh(s,S.OVAL,cx-1.1,y+1.05,2.2,.9,lava);')\nr('x,2.2,1.3,lava','x,2.4,1.3,lava');r('x,3.8,3.91,.55','x,4.0,3.91,.55');r('x,4.45,3.7,1.5','x,4.65,3.7,1.5')\nopen('build.js','w').write(t)\nEOF\npython3 fix.py && bash r.sh && python3 ~/.claude/skills/pptx/scripts/slide_text.py /home/agent/workspace/presentation.pptx | head -40; ls -la /home/agent/workspace"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-015",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m0.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-016",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/deck/m3.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-014",
+     "type": "tool_result",
+     "content": "All validations PASSED!\n15\nm0.jpg\nm1.jpg\nm2.jpg\nm3.jpg\n<!-- Slide number: 1 -->\n![Aerial view of a smoking crater in Hawaii Volcanoes National Park](Crater photo)\n![preencoded.png](Photo shade)\nHow Volcanoes Erupt\nFrom melting rock to ash cloud\nPhoto: Hawaii Volcanoes National Park. Carol M. Highsmith Archive, Library of Congress\n\n### Notes:\nWelcome. This talk follows magma from where it forms, deep underground, to the moment it breaks out. The photo shows a smoking crater in Hawaii Volcanoes National Park, seen from the air.\n\n<!-- Slide number: 2 -->\nAn eruption is a five-step chain\n![preencoded.png](Icon 4)\n![preencoded.png](Icon 9)\n![preencoded.png](Icon 14)\n![preencoded.png](Icon 19)\n![preencoded.png](Icon 23)\n1. Melt\n2. Rise\n3. Store\n4. Trigger\n5. Erupt\nMantle rock partly melts, tens of kilometers down\nMelt is lighter than the rock around it, so it moves up\nIt collects in a chamber a few kilometers below ground\nPressure inside grows stronger than the rock above\nGas expands and drives the magma out of the vent\nWhat decides the style? How much gas the magma holds, and how easily that gas can escape.\n2\n\n### Notes:\nThis is the whole talk on one slide. Rock melts, the melt rises, it collects in a chamber, something tips the balance, and it erupts. The next slides take these steps in order. The key idea to hold on to is gas: how much there is, and how easily it can get out.\n\n<!-- Slide number: 3 -->\nRock melts in three settings\nPlate\nSinking plate\nPlate\nPlates pull apart\nOne plate sinks\ntotal 888\ndrwxr-xr-x 1 agent agent   4096 Dec 23 08:03 .\ndrwx------ 1 agent agent   4096 Dec 23 08:00 ..\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 media\n-rw-r--r-- 1 agent agent 890366 Dec 23 08:04 presentation.pptx\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-015",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-06.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-016",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-07.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]",
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: its built-in system prompt, 5613 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Skill",
+   "description": "[Text from Claude Code left out: description of the tool Skill, 1417 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "skill": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 71 characters]",
+      "type": "string"
+     },
+     "args": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "skill"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
