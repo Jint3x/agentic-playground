@@ -1,0 +1,942 @@
+{
+ "name": "bread_full_list_skill",
+ "topic": "bread",
+ "system_prompt": "full",
+ "task": "list",
+ "problem": null,
+ "notes": [
+  "Titles don't add up: the file has 18 slides with a title; the judges' totals are 17, 17, 17, and after merging 17."
+ ],
+ "answers": {
+  "titles_statement": {
+   "result": 9,
+   "judges_who_agree": 3,
+   "judges": [
+    9,
+    9,
+    9
+   ]
+  },
+  "titles_topic": {
+   "result": 7,
+   "judges_who_agree": 3,
+   "judges": [
+    7,
+    7,
+    7
+   ]
+  },
+  "titles_question": {
+   "result": 1,
+   "judges_who_agree": 2,
+   "judges": [
+    0,
+    1,
+    1
+   ]
+  },
+  "titles_other": {
+   "result": 0,
+   "judges_who_agree": 2,
+   "judges": [
+    1,
+    0,
+    0
+   ]
+  },
+  "diagrams": {
+   "result": 6,
+   "judges_who_agree": 3,
+   "judges": [
+    6,
+    6,
+    6
+   ]
+  },
+  "icons": {
+   "result": 4,
+   "judges_who_agree": 3,
+   "judges": [
+    4,
+    4,
+    4
+   ]
+  },
+  "pictures_beside": {
+   "result": 9,
+   "judges_who_agree": 3,
+   "judges": [
+    9,
+    9,
+    9
+   ]
+  },
+  "pictures_above": {
+   "result": 3,
+   "judges_who_agree": 3,
+   "judges": [
+    3,
+    3,
+    3
+   ]
+  },
+  "pictures_below": {
+   "result": 0,
+   "judges_who_agree": 3,
+   "judges": [
+    0,
+    0,
+    0
+   ]
+  },
+  "pictures_elsewhere": {
+   "result": 1,
+   "judges_who_agree": 3,
+   "judges": [
+    1,
+    1,
+    1
+   ]
+  },
+  "new_parts_different": {
+   "result": 2,
+   "judges_who_agree": 3,
+   "judges": [
+    2,
+    2,
+    2
+   ]
+  },
+  "new_parts_same": {
+   "result": 0,
+   "judges_who_agree": 3,
+   "judges": [
+    0,
+    0,
+    0
+   ]
+  },
+  "boxes_with": {
+   "result": 3,
+   "judges_who_agree": 3,
+   "judges": [
+    3,
+    3,
+    3
+   ]
+  },
+  "boxes_without": {
+   "result": 15,
+   "judges_who_agree": 3,
+   "judges": [
+    15,
+    15,
+    15
+   ]
+  }
+ },
+ "features": {
+  "slides": {
+   "count": 18
+  },
+  "words": {
+   "average": 55.5,
+   "middle": 60.0,
+   "lowest": 16,
+   "highest": 95,
+   "total": 999,
+   "each_slide": [
+    16,
+    64,
+    76,
+    19,
+    38,
+    55,
+    55,
+    75,
+    68,
+    16,
+    72,
+    65,
+    79,
+    58,
+    28,
+    62,
+    58,
+    95
+   ]
+  },
+  "title_words": {
+   "average": 6.8,
+   "middle": 7.0,
+   "lowest": 1,
+   "highest": 22,
+   "total": 122,
+   "each_slide": [
+    4,
+    4,
+    8,
+    3,
+    8,
+    9,
+    7,
+    7,
+    7,
+    4,
+    7,
+    6,
+    6,
+    8,
+    22,
+    7,
+    4,
+    1
+   ],
+   "slides_with_title": 18
+  },
+  "bullets": {
+   "average": 0.5,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 9,
+   "total": 9,
+   "each_slide": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "numbered_items": {
+   "average": 0.3,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 5,
+   "total": 5,
+   "each_slide": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "note_words": {
+   "average": 65.8,
+   "middle": 73.0,
+   "lowest": 22,
+   "highest": 107,
+   "total": 1185,
+   "each_slide": [
+    45,
+    50,
+    82,
+    22,
+    93,
+    71,
+    81,
+    68,
+    78,
+    23,
+    84,
+    87,
+    77,
+    107,
+    38,
+    75,
+    54,
+    50
+   ]
+  },
+  "title_font": {
+   "font": "Georgia",
+   "points": 32.0,
+   "fonts": {
+    "Georgia": 1.0
+   },
+   "sizes": {
+    "32.0": 0.745,
+    "36.0": 0.207,
+    "44.0": 0.048
+   }
+  },
+  "body_font": {
+   "font": "Calibri",
+   "points": 20.0,
+   "fonts": {
+    "Calibri": 0.998,
+    "Georgia": 0.002
+   },
+   "sizes": {
+    "22.0": 0.299,
+    "18.0": 0.252,
+    "20.0": 0.23,
+    "16.0": 0.124,
+    "14.0": 0.056,
+    "24.0": 0.014,
+    "44.0": 0.009,
+    "28.0": 0.008
+   }
+  },
+  "font_count": {
+   "count": 2,
+   "fonts": {
+    "Calibri": 0.88,
+    "Georgia": 0.12
+   }
+  },
+  "size_count": {
+   "count": 15,
+   "sizes": {
+    "22.0": 0.221,
+    "18.0": 0.186,
+    "20.0": 0.17,
+    "12.0": 0.141,
+    "16.0": 0.092,
+    "32.0": 0.087,
+    "14.0": 0.041,
+    "36.0": 0.024,
+    "44.0": 0.012,
+    "24.0": 0.01,
+    "28.0": 0.006,
+    "26.0": 0.006,
+    "60.0": 0.003,
+    "40.0": 0.001,
+    "72.0": 0.0
+   }
+  },
+  "alignment": {
+   "titles": {
+    "left": 1.0
+   },
+   "other_text": {
+    "left": 0.72,
+    "center": 0.266,
+    "right": 0.014
+   }
+  },
+  "colors_by_area": {
+   "share_of_all_slides": {
+    "#FFFFFF": 0.521,
+    "#1C3384": 0.173,
+    "#F9E3B0": 0.069,
+    "#EDF1FA": 0.063,
+    "#E5A32E": 0.019,
+    "#F7E4BC": 0.006,
+    "#9DB2E3": 0.005,
+    "#F9E3B1": 0.003,
+    "#1B1F33": 0.003,
+    "#8A4B1F": 0.003
+   },
+   "without_backgrounds": {
+    "#EDF1FA": 0.063,
+    "#E5A32E": 0.019,
+    "#F9E3B0": 0.016,
+    "#1C3384": 0.011,
+    "#F7E4BC": 0.006,
+    "#9DB2E3": 0.005,
+    "#F9E3B1": 0.003,
+    "#1B1F33": 0.003,
+    "#8A4B1F": 0.003,
+    "#FFFFFF": 0.002
+   }
+  },
+  "accent_colors": {
+   "count": 3,
+   "colors": [
+    {
+     "family": "blue",
+     "color": "#1C3384",
+     "slides": 14
+    },
+    {
+     "family": "yellow or amber",
+     "color": "#F9E3B0",
+     "slides": 8
+    },
+    {
+     "family": "red or orange",
+     "color": "#8A4B1F",
+     "slides": 7
+    }
+   ]
+  },
+  "backgrounds": {
+   "slides": {
+    "dark": 4,
+    "light": 14
+   },
+   "colors": {
+    "#1C3384": 4,
+    "#FFFFFF": 13,
+    "#F9E3B0": 1
+   },
+   "each_slide": [
+    "dark",
+    "light",
+    "light",
+    "dark",
+    "light",
+    "light",
+    "light",
+    "light",
+    "light",
+    "dark",
+    "light",
+    "light",
+    "light",
+    "light",
+    "light",
+    "light",
+    "dark",
+    "light"
+   ]
+  },
+  "contrast": {
+   "average": 8.7,
+   "middle": 9.0,
+   "lowest": 5.2,
+   "highest": 11.3,
+   "total": 155.8,
+   "each_slide": [
+    9.0,
+    6.0,
+    11.3,
+    5.2,
+    11.3,
+    11.3,
+    11.3,
+    11.3,
+    5.4,
+    5.2,
+    6.8,
+    11.3,
+    11.3,
+    6.8,
+    9.0,
+    6.8,
+    5.2,
+    11.3
+   ],
+   "about": "the lowest contrast on each slide, from 1 to 21",
+   "share_of_text_below_4.5": 0.0
+  },
+  "photos": {
+   "average": 0.1,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 1,
+   "total": 2,
+   "each_slide": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "other_images": {
+   "average": 0.8,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 7,
+   "total": 15,
+   "each_slide": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    0,
+    0,
+    7,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "charts": {
+   "count": 2,
+   "kinds": {
+    "pie": 1,
+    "column_clustered": 1
+   },
+   "slides": [
+    6,
+    7
+   ]
+  },
+  "chart_colors": {
+   "charts_with_color": {
+    "#E5A32E": 2,
+    "#8A4B1F": 1,
+    "#2F52B8": 1,
+    "#9DB2E3": 1
+   },
+   "families": {
+    "yellow or amber": 2,
+    "blue": 2,
+    "red or orange": 1
+   },
+   "behind": {
+    "#FFFFFF": 2
+   },
+   "each_chart": [
+    {
+     "slide": 6,
+     "kind": "pie",
+     "colors": [
+      "#E5A32E",
+      "#8A4B1F",
+      "#2F52B8"
+     ],
+     "behind": "#FFFFFF"
+    },
+    {
+     "slide": 7,
+     "kind": "column_clustered",
+     "colors": [
+      "#9DB2E3",
+      "#E5A32E"
+     ],
+     "behind": "#FFFFFF"
+    }
+   ]
+  },
+  "tables": {
+   "count": 1,
+   "slides": [
+    8
+   ]
+  },
+  "table_colors": {
+   "first_row": {
+    "#1C3384": 1.0
+   },
+   "other_rows": {
+    "#FFFFFF": 0.8,
+    "#EDF1FA": 0.2
+   },
+   "first_row_text": {
+    "#FFFFFF": 1.0
+   },
+   "other_text": {
+    "#1B1F33": 1.0
+   },
+   "behind": {
+    "#FFFFFF": 1
+   },
+   "each_table": [
+    {
+     "slide": 8,
+     "behind": "#FFFFFF",
+     "cells": [
+      {
+       "header": true,
+       "fill": "#1C3384",
+       "text": "#FFFFFF"
+      },
+      {
+       "header": true,
+       "fill": "#1C3384",
+       "text": "#FFFFFF"
+      },
+      {
+       "header": true,
+       "fill": "#1C3384",
+       "text": "#FFFFFF"
+      },
+      {
+       "header": true,
+       "fill": "#1C3384",
+       "text": "#FFFFFF"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#FFFFFF",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#EDF1FA",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#EDF1FA",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#EDF1FA",
+       "text": "#1B1F33"
+      },
+      {
+       "header": false,
+       "fill": "#EDF1FA",
+       "text": "#1B1F33"
+      }
+     ]
+    }
+   ]
+  },
+  "shapes": {
+   "average": 2.4,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 18,
+   "total": 43,
+   "each_slide": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    10,
+    2,
+    18,
+    0,
+    0,
+    9,
+    0,
+    0
+   ]
+  },
+  "lines": {
+   "average": 1,
+   "middle": 0.0,
+   "lowest": 0,
+   "highest": 9,
+   "total": 18,
+   "each_slide": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    1,
+    0,
+    0,
+    9,
+    0,
+    0
+   ]
+  }
+ },
+ "cost": {
+  "builder": 1.8398,
+  "judges": 0.6179
+ },
+ "minutes": 6.5,
+ "usage_limit": "[The account's usage limits were left out]",
+ "judge_numbers": {
+  "judges/judge-1": {
+   "calls": [
+    {
+     "number": 1,
+     "start": 1798013237.017,
+     "gap": null,
+     "end": 1798013248.332,
+     "seconds": 11.32,
+     "status": 200,
+     "complete": true,
+     "tokens": {
+      "input": 2,
+      "stored_5m": 0,
+      "stored_1h": 22503,
+      "from_cache": 1013,
+      "written": 1326
+     },
+     "cost": 0.2068
+    }
+   ],
+   "time": {
+    "getting ready": null,
+    "model answering": 11.3,
+    "tools and gaps": 0,
+    "after the last call": null
+   },
+   "typical_gap": null,
+   "longest_gap": null,
+   "typical_call": 11.3,
+   "longest_call": 11.32,
+   "waiting_for_model_since": null,
+   "tokens": {
+    "input": 2,
+    "stored_5m": 0,
+    "stored_1h": 22503,
+    "from_cache": 1013,
+    "written": 1326
+   },
+   "share_from_cache": 0.043,
+   "thinking_tokens": 944,
+   "cost": 0.2068,
+   "cost_by_claude_code": 0.20675459999999998,
+   "problems": {
+    "failed model calls": 0,
+    "refused by our gateway": 0,
+    "interrupted connections": 0,
+    "tool calls that returned an error": 0,
+    "steps blocked by permissions": 0
+   },
+   "tool_calls": 0,
+   "peak_memory_mb": null,
+   "peak_cpu_percent": null
+  },
+  "judges/judge-2": {
+   "calls": [
+    {
+     "number": 1,
+     "start": 1798013237.038,
+     "gap": null,
+     "end": 1798013246.761,
+     "seconds": 9.72,
+     "status": 200,
+     "complete": true,
+     "tokens": {
+      "input": 2,
+      "stored_5m": 0,
+      "stored_1h": 22503,
+      "from_cache": 1013,
+      "written": 1150
+     },
+     "cost": 0.2032
+    }
+   ],
+   "time": {
+    "getting ready": null,
+    "model answering": 9.7,
+    "tools and gaps": 0,
+    "after the last call": null
+   },
+   "typical_gap": null,
+   "longest_gap": null,
+   "typical_call": 9.7,
+   "longest_call": 9.72,
+   "waiting_for_model_since": null,
+   "tokens": {
+    "input": 2,
+    "stored_5m": 0,
+    "stored_1h": 22503,
+    "from_cache": 1013,
+    "written": 1150
+   },
+   "share_from_cache": 0.043,
+   "thinking_tokens": 768,
+   "cost": 0.2032,
+   "cost_by_claude_code": 0.2032346,
+   "problems": {
+    "failed model calls": 0,
+    "refused by our gateway": 0,
+    "interrupted connections": 0,
+    "tool calls that returned an error": 0,
+    "steps blocked by permissions": 0
+   },
+   "tool_calls": 0,
+   "peak_memory_mb": null,
+   "peak_cpu_percent": null
+  },
+  "judges/judge-3": {
+   "calls": [
+    {
+     "number": 1,
+     "start": 1798013237.05,
+     "gap": null,
+     "end": 1798013248.559,
+     "seconds": 11.51,
+     "status": 200,
+     "complete": true,
+     "tokens": {
+      "input": 2,
+      "stored_5m": 0,
+      "stored_1h": 22503,
+      "from_cache": 1013,
+      "written": 1381
+     },
+     "cost": 0.2079
+    }
+   ],
+   "time": {
+    "getting ready": null,
+    "model answering": 11.5,
+    "tools and gaps": 0,
+    "after the last call": null
+   },
+   "typical_gap": null,
+   "longest_gap": null,
+   "typical_call": 11.5,
+   "longest_call": 11.51,
+   "waiting_for_model_since": null,
+   "tokens": {
+    "input": 2,
+    "stored_5m": 0,
+    "stored_1h": 22503,
+    "from_cache": 1013,
+    "written": 1381
+   },
+   "share_from_cache": 0.043,
+   "thinking_tokens": 999,
+   "cost": 0.2079,
+   "cost_by_claude_code": 0.2078546,
+   "problems": {
+    "failed model calls": 0,
+    "refused by our gateway": 0,
+    "interrupted connections": 0,
+    "tool calls that returned an error": 0,
+    "steps blocked by permissions": 0
+   },
+   "tool_calls": 0,
+   "peak_memory_mb": null,
+   "peak_cpu_percent": null
+  }
+ },
+ "opened_the_media_folder": true,
+ "skill": {
+  "opened": true,
+  "opened_at_step": 1,
+  "scripts": {
+   "slide_text.py": false,
+   "thumbnail.py": false,
+   "add_slide.py": false,
+   "clean.py": false,
+   "validate.py": true,
+   "soffice.py": true,
+   "apply_theme.js": false
+  },
+  "react_icons": true
+ }
+}

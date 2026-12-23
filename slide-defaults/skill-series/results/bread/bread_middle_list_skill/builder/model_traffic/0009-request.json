@@ -1,0 +1,729 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how bread is made. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 2451 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Skill",
+     "input": {
+      "skill": "pptx"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR . | head -50; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: print(f,Image.open(f).size)\n  except Exception as e: pass\"; fc-list : family | sort -u | head -60"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "tool-001",
+     "content": "Launching skill: pptx"
+    },
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 23 09:21 .\ndrwx------ 1 agent agent 4096 Dec 23 09:21 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 23 07:56 media\n\n./media:\ntotal 1400\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 .\ndrwxr-xr-x 1 agent agent   4096 Dec 23 09:21 ..\n-rw-r--r-- 1 agent agent    328 Dec 23 09:21 about.txt\n-rw-r--r-- 1 agent agent 436656 Dec 23 09:21 bakery-oven.jpg\n-rw-r--r-- 1 agent agent 423543 Dec 23 09:21 flour-mill.jpg\n-rw-r--r-- 1 agent agent 555126 Dec 23 09:21 wheat-field.jpg\nwheat-field.jpg  A field of wheat in Kansas\nflour-mill.jpg   A machine that packs flour into barrels at the Bollinger Mill, Burfordville, Missouri, built in 1867\nbakery-oven.jpg  An old oven at the Sykora Bakery, Cedar Rapids, Iowa\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/bakery-oven.jpg (1024, 842)\nmedia/flour-mill.jpg (848, 1024)\nmedia/wheat-field.jpg (1024, 800)\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold",
+     "is_error": false
+    },
+    {
+     "type": "text",
+     "text": "Base directory for this skill: /home/agent/.claude/skills/pptx\n\n# PPTX creation, editing, and analysis\n\nIf this session offers a dedicated slide-deck artifact type or a separate slides skill, and the user has neither asked for a PowerPoint/.pptx file nor supplied a .pptx/.potx file to edit, fill in, or convert, build the deck with that type or skill instead. A .pptx/.potx file given only as source material or as an example for a new deck (\"make another deck like this one\") does not count as supplied: read it with this skill, then build the new deck with that type or skill. This skill remains the right tool for producing .pptx files and for reading, editing, templating, or converting existing .pptx/.potx files.\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n## Scripts\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too. `[Wingdings font: ü]` is a character that the font draws as another sign |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n## Creating with pptxgenjs — gotchas\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share one `shadow`/options object across two `add*` calls — build a fresh object each time.\n- **Shadow `offset` must be ≥ 0** — a negative offset corrupts the file. To cast a shadow upward, use `angle: 270` with a positive offset.\n- **`letterSpacing` is silently ignored** — the real option is `charSpacing`.\n- **Lists:** `bullet: true` on each item, never a literal `•` (renders double bullets). Set `breakLine: true` on every array item except the last. Space bulleted paragraphs with `paraSpaceAfter`, not `lineSpacing` (huge gaps).\n- **One `new pptxgen()` per output file** — never reuse an instance.\n- **`rectRadius` only works on `ROUNDED_RECTANGLE`**, not `RECTANGLE`.\n- **Gradient fills aren't supported** — use a gradient image as the background instead.\n- **Every `addText` call without a `placeholder` needs `isTextBox: true`** — without it the shape lacks `txBox=\"1\"`, so screen readers announce the text as a \"graphic\" instead of a text box. No visual change.\n- **Text boxes have built-in internal padding** — set `margin: 0` whenever text must align with a shape, line, or icon at the same x.\n- **Speaker notes go in `slide.addNotes(\"...\")`** (plain text, once per slide), never in a text box on the slide.\n- **Keep charts native.** Use `addChart()` for everything PowerPoint can chart (pass an array of `{type, data, options}` for combos). For PowerPoint-native features the library doesn't expose (trendlines, error bars), compute the extra series yourself or post-process the generated OOXML — do not fall back to a rendered image. Only chart types PowerPoint has no native form for (Sankey, network, chord) go in as images.\n- **Default charts render bare** — no title, no data labels, dated palette. Set `showTitle` + `title`, `showValue: true` + `dataLabelPosition`, `chartColors: [...]` from your palette, and quiet the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: \"none\" }`, `showLegend: false` for a single series).\n- **On a stacked bar or column chart, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.\n- **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` on the chart options, two entries each.** Without them pptxgenjs writes axis *ids* it never declares, and PowerPoint **discards that chart** and reports the file as corrupt. Supplying only `valAxes` is not enough.\n- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It reports many of the chart and slide-XML faults PowerPoint refuses or repairs, the two above among them, and names the fix for each. Fix them in your generator, not by hand-editing the packed XML.\n- **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` right after `<p:sldIdLst>` and points both masters at one theme part. PowerPoint reads that happily — move the element and the same deck becomes unopenable.\n- **Icons:** render `react-icons` to SVG (`ReactDOMServer.renderToStaticMarkup`), rasterize with `sharp` at ≥256px, and insert via `addImage({ data: \"image/png;base64,\" + buf.toString(\"base64\") })` — the `image/png;base64,` prefix is required (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled — `npm install react-icons react react-dom sharp` only if a require fails).\n- **`defineSlideMaster()` creates a slide *layout*, not a master** — one `slideLayoutN.xml` per call, under a single master you cannot change. Call them layouts when talking to the user.\n- **`pres.company` and a `defineSlideMaster()` `title` are written into the XML unescaped** — an `&` in either (`\"Harrow & Sons\"`) leaves `docProps/app.xml` or the layout unparseable, and `validate.py` fails. Write `&amp;` there, and in the matching `masterName`. `title`, `subject`, `author`, section titles, `objectName`, notes and slide text are escaped for you.\n\n### Structured decks\n\nA deck built on a theme, layouts, placeholders and sections can be restyled in one place and edited in PowerPoint without fighting it. Build every new deck this way unless the user asks for a quick throwaway.\n\n1. **Theme first:** `const THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1 … accent6, hlink, folHlink } }`, colors in hex. `pres.theme` takes the two fonts and nothing else. Name no font after that — titles get the heading font, other text the body font — except on chart text, which is hard-coded Arial: give its `*FontFace` options `\"+mn-lt\"` (theme body font; `\"+mj-lt\"` is the heading font).\n2. **`const C = pres.SchemeColor` for every color** — `C.text1`/`C.text2` are `dk1`/`dk2`, `C.background1`/`C.background2` are `lt1`/`lt2`. These take hex only, read from `THEME`: `valGridLine.color`, `catGridLine.color`, `shadow.color`, and on a one-series bar chart `invertedColors` or more than one `chartColors`. A scheme color there is written as `<a:srgbClr val=\"bg2\"/>` without complaint, and being hex, these will not follow a later change of theme.\n3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray \"Default-N\" section.\n4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.\n5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText(\"…\", { placeholder: \"title\" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1\" × 1\" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.\n6. **A layout is the frame, not the \"layout\" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.\n7. **Write, then apply the theme:** `await pres.writeFile({ fileName: \"deck.pptx\" })`, then `await applyTheme(\"deck.pptx\", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.\n\n## Editing existing decks and templates\n\nPick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` writes a labeled grid of every slide and prints the file(s) it created — `template-thumbs.jpg`, split into `template-thumbs-N.jpg` past 12 slides. **Always pass that second argument, named after the deck.** It defaults to `thumbnails`, so two decks thumbnailed in one directory silently overwrite each other's grids — the first deck's are simply gone (template analysis only — visual QA needs the full-resolution renders from [Converting to Images](#converting-to-images); it only accepts `.pptx`, so copy a `.potx` to a `.pptx` name first). Use it with `slide_text.py` to map each content section onto a template slide, and vary the layouts — don't put every section on the same title-and-bullets slide.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" deck.pptx\npython scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path\n# reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml\npython scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels\n# edit slide content in ppt/slides/slideN.xml\n(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)         # zip from INSIDE the dir; rm first or deleted parts survive\npython scripts/office/validate.py out.pptx --original deck.pptx\n```\n\n- **Do all structural work — add, delete, reorder — before editing any slide's content.** `add_slide.py` copies a slide file verbatim, so duplicating after you edit clones the edited content; and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.\n- **Never copy a slide file by hand** — `add_slide.py` does every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file: `add_slide.py deck.pptx slide2.xml -o out.pptx` — **pass `-o`, or it rewrites the input deck in place.** A duplicated slide still *references* its source's chart/SmartArt/embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.\n- **If you use `python-pptx`**, three things it won't do: duplicate a slide (its only entry point is `add_slide(layout)`), preserve formatting through `text_frame.text = \"...\"` (that collapses the paragraph to a single unstyled run — assign `run.text` instead), or read the SVG/EMF most template art uses (`add_picture` raises `UnidentifiedImageError`).\n- Legacy `.ppt` must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically — keep the `.potx` extension on the output.\n- To reuse a template icon or image, duplicate a slide or layout that already contains it.\n\nWhen filling in a template:\n\n- If you script an XML transform, parse with `defusedxml.minidom` — round-tripping OOXML through `xml.etree.ElementTree` rewrites namespace prefixes and corrupts the deck.\n- **Template slots ≠ source items.** If the template shows 4 team members and you have 3, delete the 4th member's entire group (image + text boxes), not just its text — then check for orphaned visuals in QA.\n- One `<a:p>` per list item — never concatenate items into a single paragraph. Copy the sibling `<a:pPr>` to preserve spacing, and put `b=\"1\"` on the `<a:rPr>` of titles, section headers, and inline labels (`Status:`, `Owner:`).\n- Let bullets inherit from the layout; only add `<a:buChar>`, `<a:buAutoNum>` (numbered), or `<a:buNone>` to override — never a literal `•` in the text.\n\n## Deck content and flow\n\n- **One message per slide.** A deck goes theme by theme, message by message.\n- **A common structure is the pyramid:** the main message up front, an executive summary that previews the sections, the sections themselves, then a conclusion, usually with next steps that act on the findings.\n- **Match the structure to the size of the deck.** A short deck might not need an introduction and a conclusion; a long deck might need dividers between topics.\n- **Build toward what the deck is for:** a decision, consensus, a celebration, resolving a disagreement, or opening a discussion.\n- **Build for how it will be used.** A live deck gets narration and possibly discussion; a pre-read has to carry the whole narrative itself. An executive audience in a live meeting needs few words and highly visual slides. Detailed, word-heavy slides are sometimes right for subject-matter experts or for a deck read offline. Analytical reports lean on charts and tables.\n- **Size a live deck to the talk:** about 1.5 to 2 minutes per slide, with time left for questions if there will be any.\n\n## Design Ideas\n\n**Don't create boring slides.** Plain bullets on a white background won't impress anyone. Consider ideas from this list for each slide.\n\n### Before Starting\n\n- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still \"work,\" you haven't made specific enough choices.\n- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.\n- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content (\"sandwich\" structure). Or commit to dark throughout for a premium feel.\n- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).\n\n### Color Palettes\n\nChoose colors that match your topic — don't default to generic blue. Use these palettes as inspiration:\n\n| Theme | Primary | Secondary | Accent |\n|-------|---------|-----------|--------|\n| **Midnight Executive** | `1E2761` (navy) | `CADCFC` (ice blue) | `FFFFFF` (white) |\n| **Forest & Moss** | `2C5F2D` (forest) | `97BC62` (moss) | `F5F5F5` (cream) |\n| **Coral Energy** | `F96167` (coral) | `F9E795` (gold) | `2F3C7E` (navy) |\n| **Warm Terracotta** | `B85042` (terracotta) | `E7E8D1` (sand) | `A7BEAE` (sage) |\n| **Ocean Gradient** | `065A82` (deep blue) | `1C7293` (teal) | `21295C` (midnight) |\n| **Charcoal Minimal** | `36454F` (charcoal) | `F2F2F2` (off-white) | `212121` (black) |\n| **Teal Trust** | `028090` (teal) | `00A896` (seafoam) | `02C39A` (mint) |\n| **Berry & Cream** | `6D2E46` (berry) | `A26769` (dusty rose) | `ECE2D0` (cream) |\n| **Sage Calm** | `84B59F` (sage) | `69A297` (eucalyptus) | `50808E` (slate) |\n| **Cherry Bold** | `990011` (cherry) | `FCF6F5` (off-white) | `2F3C7E` (navy) |\n\n### For Each Slide\n\n**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.\n\n**Layout options:**\n- Two-column (text left, illustration on right)\n- Icon + text rows (icon in colored circle, bold header, description below)\n- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)\n- Half-bleed image (full left or right side) with content overlay\n\n**Data display:**\n- Large stat callouts (big numbers 60-72pt with small labels below)\n- Comparison columns (before/after, pros/cons, side-by-side options)\n- Timeline or process flow (numbered steps, arrows)\n\n**Visual polish:**\n- Icons in small colored circles next to section headers\n- Italic accent text for key stats or taglines\n\n### Typography\n\n**Font names you write into the .pptx are rendered by the user's PowerPoint, not by this environment.** Your visual QA renders via LibreOffice, which substitutes fonts it doesn't have — and for some fonts the substitute has different widths, so your QA preview can show text overflow (or fit) that the real deck won't have. To keep your QA trustworthy:\n\n- **Safe fonts** (render true-to-width in QA *and* ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Use these for body text and anything where fit matters.\n- **Headers with personality at zero QA risk**: pair a safe-list serif header (Cambria, Bookman Old Style, Century Schoolbook) with a safe-list sans body (Calibri or Arial). You get visual contrast without giving up reliable overflow checks.\n- **If the user asks for a font outside the safe list** (e.g. Georgia or Trebuchet MS): use it where the user asked, but size those containers with extra slack (~10%) and don't trust QA text-fit on those elements — the preview of that font is approximate. If the user hasn't specified, prefer safe-list fonts for body text.\n- **QA-unreliable fonts** (substitute has different widths — overflow checks can be wrong): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype. Calibri Light substitution varies by environment; treat as QA-unreliable. Fine for titles/accents with slack; don't trust QA text-fit on these.\n- **Never default to Aptos** — Office's post-2023 default has no metric-compatible substitute here *and* is missing from older Office installs, so it's unreliable on both ends.\n\n| Element | Size |\n|---------|------|\n| Slide title | 36-44pt bold |\n| Section header | 20-24pt bold |\n| Body text | 14-16pt |\n| Captions | 10-12pt muted |\n\n### Spacing\n\n- 0.5\" minimum margins\n- 0.3-0.5\" between content blocks\n- Leave breathing room—don't fill every inch\n\n### Avoid (Common Mistakes)\n\n- **Don't repeat the same layout** — vary columns, cards, and callouts across slides\n- **Don't end a slide title with a period**\n- **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently\n- **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)\n- **Don't center body text** — left-align paragraphs and lists; center only titles\n- **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body\n- **Don't default to blue** — pick colors that reflect the specific topic\n- **Don't mix spacing randomly** — choose 0.3\" or 0.5\" gaps and use consistently\n- **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout\n- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets\n- **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding\n- **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds\n- **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead\n- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and \"single-side borders\" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.\n- **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`\n- **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes\n\n## QA (Required)\n\nYour first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop.\n\n### Content QA (required)\n\n```bash\npython scripts/slide_text.py output.pptx\n```\n\nCheck for missing content, typos, wrong order.\n\n**When using templates, check for leftover placeholder text:**\n\n```bash\npython scripts/slide_text.py output.pptx | grep -iE \"\\bx{3,}\\b|lorem|ipsum|\\bTODO|\\[insert|this.*(page|slide).*layout\"\n```\n\nIf grep returns results, fix them before declaring success.\n\n### File QA (required)\n\n```bash\npython scripts/office/validate.py output.pptx                      # built from scratch\npython scripts/office/validate.py output.pptx --original src.pptx  # built from a template\n```\n\n**If the deck came from a template, always pass `--original`.** A template may itself\ncontain parts the XSD rejects, so a bare run can report failures you never caused — and\na genuine regression can hide among them. `--original` baselines\nthe schema and slide checks against the template, suppressing errors it already had.\nThe structural checks — relationships, content types, charts — ignore `--original` and\nreport template-inherited problems either way, so read those on their own merits.\n\npptxgenjs emits chart XML PowerPoint refuses to open, and every other tool\naccepts: python-pptx opens those decks, LibreOffice renders them, the XSD\npasses them. Every failure names its fix. Fix it in the generator and rebuild.\n\n**A pass is not proof of a valid file:** `validate.py` does not catch everything PowerPoint repairs (a chart element repeated past its limit passes); when you delete an animated shape from a template slide, delete the slide's `<p:timing>` element too (its animations go with it), or PowerPoint offers to repair the deck.\n\n### Visual QA (required)\n\nConvert the slides to images (see [Converting to Images](#converting-to-images)) and inspect every one. After staring at the generating code you tend to see what you expect rather than what rendered, so look at the images fresh (a subagent works well for this if you have one). User-visible defects to look for:\n\n- **Text overflow or text cut off at a box or slide boundary — check this first.** It is the most common defect and always user-visible. (For a font the previewer renders unreliably per Typography, the preview is approximate: trust the ~10% slack you left, not its apparent fit.)\n- Overlapping elements (text through shapes, lines through words, stacked elements)\n- Source citations or footers colliding with content above\n- Elements too close (< 0.3\" gaps) or cards/sections nearly touching\n- Uneven gaps (large empty area in one place, cramped in another)\n- Insufficient margin from slide edges (< 0.5\")\n- Columns or similar elements not aligned consistently\n- Low-contrast text (e.g., light gray text on cream-colored background)\n- Template decoration mispositioned after text replacement — e.g., a title underline positioned for one line, but the replaced title wrapped to two\n- Low-contrast icons (e.g., dark icons on dark backgrounds without a contrasting circle)\n- Text boxes too narrow causing excessive wrapping\n- Titles at different heights, or chart labels that look different from chart to chart, across slides of the same type — compare slides with each other, not only each slide with itself\n- A word or number broken across two lines — a word split mid-word, or a figure separated from its unit (\"26\" on one line, \"M\" on the next)\n- Leftover placeholder content\n\n## Converting to Images\n\nConvert presentations to individual slide images for visual inspection:\n\n```bash\npython scripts/office/soffice.py --headless --convert-to pdf output.pptx\nrm -f slide-*.jpg\npdftoppm -jpeg -r 150 output.pdf slide\nls -1 \"$PWD\"/slide-*.jpg\n```\n\n**Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from prior runs. `pdftoppm` zero-pads based on page count: `slide-1.jpg` for decks under 10 pages, `slide-01.jpg` for 10-99, `slide-001.jpg` for 100+.\n\n**After fixes, rerun all four commands above** — the PDF must be regenerated from the edited `.pptx` before `pdftoppm` can reflect your changes.\n\n## Dependencies\n\n`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)\n"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/wheat-field.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/flour-mill.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/bakery-oven.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/.claude/skills/pptx; cat scripts/apply_theme.js | head -60; node -e \"\nconst g=require('react-icons/gi'),f=require('react-icons/fa6');\nconsole.log(Object.keys(g).filter(k=>/wheat|bread|flour|dough|salt|water|oven|yeast|mill|knead|bubble|clock|slice|bake|basket|hand|temperature|thermo/i.test(k)).join(' '));\nconsole.log(Object.keys(f).filter(k=>/wheat|bread|droplet|clock|hand|temp|fire|jar|bacter|scale|cube|hour/i.test(k)).join(' '))\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/bread/media/flour-mill.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/bread/media/bakery-oven.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": "// Give a deck pptxgenjs wrote its own theme colors and theme name. pptxgenjs sets the theme's\n// two fonts (pres.theme) but hard-codes Office's palette, so scheme colors resolve to Office\n// blue and orange until the deck's colors are written into ppt/theme/theme1.xml.\n//\n//   const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\");\n//   await pres.writeFile({ fileName: \"deck.pptx\" });\n//   await applyTheme(\"deck.pptx\", {\n//     name: \"Northwind\",\n//     colors: { dk1, lt1, dk2, lt2, accent1, accent2, accent3, accent4, accent5, accent6, hlink, folHlink },\n//   });   // extra keys (headFontFace, ...) are ignored, and the twelve colors may sit beside name instead\n//\n//   node scripts/apply_theme.js deck.pptx theme.json [out.pptx]     # the same, from a shell\n//\n// Colors are six hex digits, no \"#\". The deck is rewritten in place unless a third argument\n// names another file. It throws, changing nothing, if a color anywhere in the deck is not six\n// hex digits, which is what a scheme color passed to a hex-only option turns into.\n//\n// As the step that rewrites the deck after pres.writeFile(), it also handles two faults pptxgenjs writes\n// that make PowerPoint offer to repair the deck: it mends <c:crossesAt val=\"autoZero\"/>, and it\n// throws on a line dash that is not a dash style.\nconst fs = require(\"fs\");\n\n// jszip comes with pptxgenjs but is not always installed where a bare require(\"jszip\") finds\n// it, so it is loaded from beside pptxgenjs. Both are found the way any require() in this file\n// would find them: from this file's directory upward, then NODE_PATH and Node's global folders.\n// No search starts at the working directory or the calling script's directory.\nfunction loadJSZip() {\n\ttry {\n\t\treturn require(require.resolve(\"jszip\", { paths: [require.resolve(\"pptxgenjs\")] }));\n\t} catch {\n\t\tthrow new Error(`pptxgenjs and the jszip that comes with it cannot be found from ${__filename}. If pptxgenjs is installed beside your own script, run node with NODE_PATH set to that node_modules folder. Nothing was changed.`);\n\t}\n}\n\nconst SLOTS = [\"dk1\", \"lt1\", \"dk2\", \"lt2\", \"accent1\", \"accent2\", \"accent3\", \"accent4\", \"accent5\", \"accent6\", \"hlink\", \"folHlink\"];\n// A name or value from the deck, for an error a model reads: quoted, cut, and with nothing unprintable left raw.\nconst shown = (s) => JSON.stringify(String(s).slice(0, 80)).replace(/[\\p{C}\\u2028\\u2029]/gu, (c) => \"\\\\u{\" + c.codePointAt(0).toString(16) + \"}\");\nconst DASHES = [\"solid\", \"dot\", \"dash\", \"lgDash\", \"dashDot\", \"lgDashDot\", \"lgDashDotDot\", \"sysDash\", \"sysDot\", \"sysDashDot\", \"sysDashDotDot\"];\n\nfunction themeXml(xml, theme) {\n\tif (!theme || !theme.name) throw new Error(\"theme.name is required. Nothing was changed.\");\n\t// The name goes into XML attributes: drop control characters, escape & < > and the double quote.\n\tconst name = String(theme.name).replace(/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/g, \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");\n\tconst colors = theme.colors || theme; // { name, colors: {...} }, or flat { name, dk1, ... }\n\tfor (const k of SLOTS) {\n\t\tif (!/^[0-9A-Fa-f]{6}$/.test(String(colors[k]))) throw new Error(`theme.colors.${k} is ${JSON.stringify(colors[k])}; it must be six hex digits with no \"#\" (slots: ${SLOTS.join(\" \")}). Nothing was changed.`);\n\t}\n\tconst scheme = `<a:clrScheme name=\"${name}\">` + SLOTS.map((k) => `<a:${k}><a:srgbClr val=\"${String(colors[k]).toUpperCase()}\"/></a:${k}>`).join(\"\") + \"</a:clrScheme>\";\n\t// Function replacements, so a \"$\" in the name is not read as a replacement pattern.\n\t// The theme, its color scheme and its font scheme each carry a name; none should still say Office.\n\tconst out = xml\n\t\t.replace(/<a:clrScheme\\b[\\s\\S]*?<\\/a:clrScheme>/, () => scheme)\n\t\t.replace(/(<a:(?:theme|fontScheme)\\b[^>]*?\\bname=\")[^\"]*\"/g, (_, head) => `${head}${name}\"`);\n\tif (!out.includes(scheme)) throw new Error(\"ppt/theme/theme1.xml has no <a:clrScheme> to replace; this script expects the theme part pptxgenjs writes. Nothing was changed.\");\n\treturn out;\n}\n\nasync function applyTheme(deckPath, theme, outPath = deckPath) {\n\tconst zip = await loadJSZip().loadAsync(fs.readFileSync(deckPath));\n\tconst part = \"ppt/theme/theme1.xml\"; // the one theme part pptxgenjs writes; the slide master and the notes master share it\nGiWindmill GiWheat GiWatermelon GiWateringCan GiWaterfall GiWaterTower GiWaterTank GiWaterSplash GiWaterRecycling GiWaterPolo GiWaterMill GiWaterGun GiWaterGallon GiWaterFountain GiWaterFlask GiWaterDrop GiWaterDivinerStick GiWaterBottle GiWaterBolt GiUnderhand GiTwoHandedSword GiThermometerScale GiThermometerHot GiThermometerCold GiSwordSlice GiSpockHand GiSlicedSausage GiSlicedMushroom GiSlicedBread GiSkullSlices GiSkeletalHand GiShakingHands GiSeveredHand GiSaltShaker GiRobberHand GiPokerHand GiPlantWatering GiPizzaSlice GiPieSlice GiPaperWindmill GiOrangeSlice GiMouthWatering GiMilleniumKey GiMetalHand GiMedicalThermometer GiHolyWater GiHolyHandGrenade GiHandheldFan GiHandcuffs GiHandcuffed GiHand GiHandWing GiHandTruck GiHandSaw GiHandOk GiHandOfGod GiHandGrip GiHandBandage GiHandBag GiGlowingHands GiGingerbreadMan GiFullWoodBucketHandle GiFullMetalBucketHandle GiFlour GiEvilHand GiEmptyWoodBucketHandle GiEmptyMetalBucketHandle GiDoughRoller GiDoorRingHandle GiDoorHandle GiDiscGolfBasket GiCuckooClock GiClockwork GiClockwiseRotation GiChickenOven GiChatBubble GiCakeSlice GiBubbles GiBubbleField GiBread GiBreadSlice GiBoilingBubbles GiBlackHandShield GiBasketballJersey GiBasketballBasket GiBasketballBall GiBasket GiAnticlockwiseRotation GiAlarmClock\nFaWirsindhandwerk FaHotjar FaGripfire FaFirefox FaFirefoxBrowser FaDashcube FaCloudscale FaWheatAwn FaWheatAwnCircleExclamation FaWeightScale FaUserClock FaTruckDroplet FaTemperatureThreeQuarters FaTemperatureQuarter FaTemperatureLow FaTemperatureHigh FaTemperatureHalf FaTemperatureFull FaTemperatureEmpty FaTemperatureArrowUp FaTemperatureArrowDown FaTarpDroplet FaScaleUnbalanced FaScaleUnbalancedFlip FaScaleBalanced FaPlateWheat FaMoneyBillWheat FaKhanda FaJar FaJarWheat FaHouseFire FaHourglass FaHourglassStart FaHourglassHalf FaHourglassEnd FaHandshake FaHandshakeSlash FaHandshakeSimple FaHandshakeSimpleSlash FaHandshakeAngle FaHands FaHandsPraying FaHandsHolding FaHandsHoldingCircle FaHandsHoldingChild FaHandsClapping FaHandsBubbles FaHandsBound FaHandsAslInterpreting FaHandcuffs FaHand FaHandSpock FaHandSparkles FaHandScissors FaHandPointer FaHandPointUp FaHandPointRight FaHandPointLeft FaHandPointDown FaHandPeace FaHandMiddleFinger FaHandLizard FaHandHolding FaHandHoldingMedical FaHandHoldingHeart FaHandHoldingHand FaHandHoldingDroplet FaHandHoldingDollar FaHandFist FaHandDots FaHandBackFist FaGlassWaterDroplet FaFire FaFireFlameSimple FaFireFlameCurved FaFireExtinguisher FaFireBurner FaDumpsterFire FaDroplet FaDropletSlash FaCubes FaCubesStacked FaCube FaClock FaClockRotateLeft FaBuildingWheat FaBreadSlice FaBottleDroplet FaBacterium FaBacteria FaRegHourglass FaRegHourglassHalf FaRegHandshake FaRegHand FaRegHandSpock FaRegHandScissors FaRegHandPointer FaRegHandPointUp FaRegHandPointRight FaRegHandPointLeft FaRegHandPointDown FaRegHandPeace FaRegHandLizard FaRegHandBackFist FaRegClock\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/b && cd /tmp/b; fc-match \"Bookman Old Style:bold\"; fc-match Calibri; fc-match Cambria\nnode -e \"\nfor (const m of ['gi','fa6','tb','lu','md','pi']){const g=require('react-icons/'+m);console.log(m,Object.keys(g).filter(k=>/whisk|bowl|spoon|mixer|cookingpot|breadslice|grain/i.test(k)&&!/Fill|Bold|Thin|Light|Duotone|Off/.test(k)).join(' '))}\"\ncat > ic.js <<'E'\nconst R=require('react'),D=require('react-dom/server'),s=require('sharp'),fs=require('fs');\nconst g=require('react-icons/gi'),f=require('react-icons/fa6');\nconst I={flour:f.FaWheatAwn,water:f.FaDroplet,salt:g.GiSaltShaker,yeast:g.GiBubbles,mix:g.GiWhisk||f.FaBowlFood,knead:g.GiDoughRoller,rise1:f.FaHourglassHalf,shape:f.FaHands,rise2:f.FaHourglassEnd,bake:f.FaFireBurner,cool:f.FaTemperatureArrowDown};\nconst ear=(x,y,rot,n,sc)=>{let o=`<g transform=\"translate(${x} ${y}) rotate(${rot}) scale(${sc})\"><path d=\"M0 0 Q 14 300 -6 720\" stroke=\"#C98B2E\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/>`;\n for(let i=n-1;i>=0;i--){const yy=30+i*44;for(const d of[-1,1])o+=`<path d=\"M${d*20} ${yy-10} L${d*70} ${yy-190}\" stroke=\"#E8BE68\" stroke-width=\"3.5\" opacity=\".75\"/>`;}\n for(let i=n-1;i>=0;i--){const yy=30+i*44;for(const d of[-1,1])o+=`<g transform=\"translate(${d*24} ${yy}) rotate(${d*24})\"><ellipse rx=\"18\" ry=\"37\" fill=\"${i%2?'#DFA03A':'#EDB652'}\"/><path d=\"M0 -30 Q ${d*5} 0 0 30\" stroke=\"#A8661E\" stroke-width=\"3\" fill=\"none\" opacity=\".6\"/></g>`;}\n return o+`<ellipse cx=\"0\" cy=\"-10\" rx=\"16\" ry=\"38\" fill=\"#F2C46C\"/></g>`};\nconst leaf=(x,y,r,l,w)=>`<g transform=\"translate(${x} ${y}) rotate(${r})\"><path d=\"M0 0 Q ${w} ${-l/2} 0 ${-l} Q ${-w} ${-l/2} 0 0Z\" fill=\"#F3D7A2\"/><path d=\"M0 0 Q ${w} ${-l/2} 0 ${-l}\" stroke=\"#7A3A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".75\"/></g>`;\nlet loaf=`<defs><radialGradient id=\"c\" cx=\".42\" cy=\".36\" r=\".68\"><stop offset=\"0\" stop-color=\"#E5A552\"/><stop offset=\".55\" stop-color=\"#C67A2C\"/><stop offset=\".88\" stop-color=\"#93481A\"/><stop offset=\"1\" stop-color=\"#6E3211\"/></radialGradient></defs><circle cx=\"500\" cy=\"500\" r=\"480\" fill=\"url(#c)\"/>`;\n[[420,.16],[355,.2],[290,.22]].forEach(([r,o])=>loaf+=`<circle cx=\"500\" cy=\"500\" r=\"${r}\" fill=\"none\" stroke=\"#FBEBD0\" stroke-width=\"20\" opacity=\"${o}\"/>`);\nloaf+=`<path d=\"M500 860 Q 520 500 500 150\" stroke=\"#F3D7A2\" stroke-width=\"22\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M511 860 Q 531 500 511 150\" stroke=\"#7A3A12\" stroke-width=\"7\" fill=\"none\" opacity=\".75\"/>`;\nfor(let i=0;i<5;i++){loaf+=leaf(520,770-i*125,48,250-i*18,62)+leaf(492,770-i*125,-48,250-i*18,62)}\nlet sl='';let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;\nconst P='M150 420 C 30 360 60 130 300 110 Q 500 80 700 110 C 940 130 970 360 850 420 L 850 840 Q 850 900 790 900 L 210 900 Q 150 900 150 840Z';\nsl=`<path d=\"${P}\" fill=\"#A8551E\"/><g transform=\"translate(500 505) scale(.915 .915) translate(-500 -505)\"><path d=\"${P}\" fill=\"#F4DDB0\"/></g>`;\nlet pts=[];for(let k=0;k<3000&&pts.length<75;k++){const x=175+rnd()*650,y=190+rnd()*650,r=7+rnd()*rnd()*30;if((y<430||(x>215&&x<785))&&pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>p[2]+r+16)){pts.push([x,y,r]);sl+=`<ellipse cx=\"${x}\" cy=\"${y}\" rx=\"${r*1.2}\" ry=\"${r*.85}\" transform=\"rotate(${rnd()*90-45} ${x} ${y})\" fill=\"#D9B273\"/>`}}\nconst wrap=b=>`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"1000\" viewBox=\"0 0 1000 1000\">${b}</svg>`;\n(async()=>{for(const k in I)await s(Buffer.from(D.renderToStaticMarkup(R.createElement(I[k],{color:'#FFFFFF',size:'384'}))),{density:72}).resize(384,384,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png().toFile(k+'.png');\nawait s(Buffer.from(wrap(loaf))).png().toFile('art_loaf.png');await s(Buffer.from(wrap(sl))).png().toFile('art_slice.png');\nawait s(Buffer.from(wrap(ear(500,190,0,11,1.05)+ear(330,300,-16,10,.9)+ear(670,300,16,10,.9)))).png().toFile('art_wheat.png')})()\nE\nnode ic.js && python3 -c \"\nfrom PIL import Image\nimport glob\nc=Image.new('RGB',(1600,800),'#4A2A16')\nfor i,f in enumerate(sorted(glob.glob('*.png'))):\n  if f=='c.png':continue\n  m=Image.open(f).convert('RGBA');a=f.startswith('art');n=380 if a else 150\n  m=m.resize((n,n)); \n  p=(10+i*400,10) if a else (10+(i-3)*180,500)\n  c.paste(m,p,m)\nc.save('/tmp/b/sheet.jpg')\"; ls"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Bash",
+     "input": {
+      "command": "python3 -c \"\nimport pptx;print(pptx.__version__);p=pptx.Presentation()\nfrom lxml import etree\nm=p.slide_master\nprint([l.name for l in p.slide_layouts]);print(etree.tostring(m._element,pretty_print=True).decode()[:600]);print([r.reltype[-12:] for r in m.part.rels.values()])\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "NotoSans-Bold.ttf: \"Noto Sans\" \"Bold\"\nCarlito-Regular.ttf: \"Carlito\" \"Regular\"\nCaladea-Regular.ttf: \"Caladea\" \"Regular\"\ngi GiWhisk GiSpoon GiGrain GiGrainBundle GiFruitBowl GiForkKnifeSpoon GiFishingSpoon GiFireBowl GiDogBowl GiCookingPot GiCampCookingPot GiBubblingBowl GiBreadSlice GiBowlingStrike GiBowlingPropulsion GiBowlingPin GiBowlingAlley GiBowlSpiral GiBowlOfRice GiBerriesBowl\nfa6 FaMixer FaWhiskeyGlass FaSpoon FaBreadSlice FaBowlingBall FaBowlRice FaBowlFood\ntb TbWhisk TbGrain TbDogBowl TbBowling TbBowl TbBowlSpoon TbBowlChopsticks TbBallBowling TbArrowElbowLeft\nlu LuIceCreamBowl LuCookingPot\nmd MdRiceBowl MdGrain MdOutlineRiceBowl MdOutlineGrain\npi PiGrains PiGrainsSlash PiCookingPot PiBowlingBall PiBowlSteam PiBowlFood PiArrowElbowLeft PiArrowElbowLeftUp PiArrowElbowLeftDown\nart_loaf.png\nart_slice.png\nart_wheat.png\nbake.png\ncool.png\nflour.png\nic.js\nknead.png\nmix.png\nrise1.png\nrise2.png\nsalt.png\nshape.png\nsheet.jpg\nwater.png\nyeast.png\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": "1.0.2\n['Title Slide', 'Title and Content', 'Section Header', 'Two Content', 'Comparison', 'Title Only', 'Blank', 'Content with Caption', 'Picture with Caption', 'Title and Vertical Text', 'Vertical Title and Text']\n<p:sldMaster xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\">\n  <p:cSld>\n    <p:bg>\n      <p:bgRef idx=\"1001\">\n        <a:schemeClr val=\"bg1\"/>\n      </p:bgRef>\n    </p:bg>\n    <p:spTree>\n      <p:nvGrpSpPr>\n        <p:cNvPr id=\"1\" name=\"\"/>\n        <p:cNvGrpSpPr/>\n        <p:nvPr/>\n      </p:nvGrpSpPr>\n      <p:grpSpPr>\n        <a:xfrm>\n          <a:off x=\"0\" y=\"0\"/>\n          <a:ext cx=\"0\" cy=\"0\"/>\n          <a:chOff x=\"0\" y=\"0\"/>\n\n['/slideLayout', 'nships/theme', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout', '/slideLayout']",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/b/sheet.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/b && cat > build.py <<'E'\nimport copy, re\nfrom lxml import etree\nfrom pptx import Presentation\nfrom pptx.util import Inches as I, Pt, Emu\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.enum.chart import *\nfrom pptx.enum.shapes import MSO_SHAPE as S, MSO_CONNECTOR\nfrom pptx.enum.text import PP_ALIGN, MSO_ANCHOR\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.oxml.ns import qn\nfrom pptx.opc.constants import RELATIONSHIP_TYPE as RT\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"'\nFOOT='How bread is made: a beginner’s guide'\nM='/home/agent/workspace/media/'\ne=lambda v:int(round(v*914400))\nprs=Presentation(); prs.slide_width=e(13.333); prs.slide_height=e(7.5)\nmaster=prs.slide_master\n# ---- theme\ntp=master.part.part_related_by(RT.THEME); t=tp.blob.decode()\ncols=dict(dk1='2B1A10',lt1='FFFFFF',dk2='4A2A16',lt2='F6EEE3',accent1='A8551E',accent2='DFA03A',accent3='2F5DA8',accent4='6F7F3F',accent5='C98B5A',accent6='7A6A5C',hlink='2F5DA8',folHlink='6B4A8A')\nt=re.sub(r'<a:clrScheme.*?</a:clrScheme>','<a:clrScheme name=\"Bread\">'+''.join(f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>' for k,v in cols.items())+'</a:clrScheme>',t,flags=re.S)\nt=re.sub(r'(<a:majorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Cambria',t); t=re.sub(r'(<a:minorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Calibri',t)\nt=re.sub(r'(<a:(?:theme|fontScheme)\\b[^>]*?name=\")[^\"]*',r'\\1Bread',t); tp._blob=t.encode()\n# ---- layouts\ndef lvl(n,sz,clr='tx1',b=0,i=0,bu='none',mar=0,ind=0,font=None,algn='l',aft=6):\n    b_={'none':'<a:buNone/>','dot':'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"•\"/>','dash':'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"–\"/>','num':'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"+mj-lt\"/><a:buAutoNum type=\"arabicPeriod\"/>'}[bu]\n    f=f'<a:latin typeface=\"{font}\"/>' if font else ''\n    return f'<a:lvl{n}pPr marL=\"{e(mar)}\" indent=\"{e(ind)}\" algn=\"{algn}\"><a:lnSpc><a:spcPct val=\"100000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"{aft*100}\"/></a:spcAft>{b_}<a:defRPr sz=\"{int(sz*100)}\" b=\"{b}\" i=\"{i}\"><a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill>{f}</a:defRPr></a:lvl{n}pPr>'\ndef ph(id,name,typ,idx,box=None,lst='',anchor='t',ins=0,fill=None,geom='rect',text='Click to edit text',body=None):\n    x=''\n    if box: x=f'<a:xfrm><a:off x=\"{e(box[0])}\" y=\"{e(box[1])}\"/><a:ext cx=\"{e(box[2])}\" cy=\"{e(box[3])}\"/></a:xfrm><a:prstGeom prst=\"{geom}\"><a:avLst>{\"<a:gd name=%sadj%s fmla=%sval 4000%s/>\"%(chr(34),chr(34),chr(34),chr(34)) if geom==\"roundRect\" else \"\"}</a:avLst></a:prstGeom>'\n    if fill: x+=f'<a:solidFill><a:schemeClr val=\"{fill}\"/></a:solidFill>'\n    ta=f' type=\"{typ}\"' if typ else ''; ix=f' idx=\"{idx}\"' if idx is not None else ''\n    para=body or f'<a:p><a:r><a:rPr lang=\"en-US\"/><a:t>{text}</a:t></a:r></a:p>'\n    q=e(ins)\n    return f'<p:sp><p:nvSpPr><p:cNvPr id=\"{id}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph{ta}{ix}/></p:nvPr></p:nvSpPr><p:spPr>{x}</p:spPr><p:txBody><a:bodyPr lIns=\"{q}\" tIns=\"{q}\" rIns=\"{q}\" bIns=\"{q}\" anchor=\"{anchor}\"><a:normAutofit/></a:bodyPr><a:lstStyle>{lst}</a:lstStyle>{para}</p:txBody></p:sp>'\nTB=(.5,.45,12.33,.95); FB=(.5,6.92,8,.32); NB=(11.83,6.92,1,.32)\nFLD='<a:p><a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld></a:p>'\ndef foot(clr): return ph(90,'Footer','ftr',90,FB,lvl(1,12,clr,aft=0),'ctr',body=f'<a:p><a:r><a:rPr lang=\"en-US\"/><a:t>{FOOT}</a:t></a:r></a:p>')+ph(91,'Slide Number','sldNum',91,NB,lvl(1,12,clr,algn='r',aft=0),'ctr',body=FLD)\ndef tree(sps): return '<p:spTree><p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>'+sps+'</p:spTree>'\ndef bg(c): return f'<p:bg><p:bgPr><a:solidFill><a:schemeClr val=\"{c}\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'\ndef setcsld(el,xml):\n    new=etree.fromstring(f'<p:cSld {NS}{xml}</p:cSld>'); old=el.find(qn('p:cSld')); el.replace(old,new)\nfive=lambda:lvl(1,20,bu='dot',mar=.3,ind=-.3,aft=6)+lvl(2,18,bu='dash',mar=.65,ind=-.28,aft=4)\nsetcsld(master._element,'>'+bg('bg1')+tree(ph(2,'Title','title',None,TB,anchor='ctr',text='Click to edit title')+ph(3,'Text','body',1,(.5,1.65,12.33,4.9))+foot('accent6')))\nts=master._element.find(qn('p:txStyles'))\nts.getparent().replace(ts,etree.fromstring(f'<p:txStyles {NS}><p:titleStyle>{lvl(1,32,\"tx2\",b=1,font=\"+mj-lt\",aft=0)}</p:titleStyle><p:bodyStyle>{five()}{\"\".join(lvl(n,16,bu=\"dash\",mar=.65+.3*(n-2),ind=-.28) for n in range(3,10))}</p:bodyStyle><p:otherStyle>{lvl(1,18)}</p:otherStyle></p:txStyles>'))\nP=lambda sz=18,**k:lvl(1,sz,**k)\ndef layout(name,typ,sps,dark=False,title=True):\n    s=ph(2,'Title','title',None,text='Click to edit title') if title else ''\n    return name,typ,(bg('tx2') if dark else '')+tree(s+sps+foot('bg2' if dark else 'accent6'))\nCAP=lambda:P(14,clr='accent6',aft=0)\nspecs=[\n layout('Title','title',ph(2,'Title','ctrTitle',None,(.7,2.0,5.9,2.1),lvl(1,54,'bg1',b=1,font='+mj-lt',aft=0),'b',text='Click to edit title')+ph(3,'Subtitle','subTitle',1,(.7,4.3,5.6,1.3),P(24,clr='accent2')),True,False),\n layout('Agenda','obj',ph(3,'Agenda','body',1,(.5,1.75,7.4,4.7),lvl(1,24,b=1,clr='accent1',aft=2)+lvl(2,18,aft=22))),\n layout('Section header','secHead',ph(2,'Title','title',None,(.7,2.1,6.2,1.9),lvl(1,44,'bg1',b=1,font='+mj-lt',aft=0),'b',text='Click to edit title')+ph(3,'Text','body',1,(.7,4.2,6,1.6),P(22,clr='bg2')),True,False),\n layout('Title only','titleOnly',''),\n layout('Text and quote','twoObj',ph(3,'Paragraph','body',1,(.5,1.75,6.1,4.7),P(21,aft=14))+ph(4,'Quote','body',2,(7.1,1.75,5.73,4.7),lvl(1,34,'bg1',i=1,font='+mj-lt',aft=20)+lvl(2,18,'accent2',aft=14)+lvl(3,18,'bg1',aft=0),'ctr',.45,'tx2','roundRect')),\n layout('Bullets and drawing','obj',ph(3,'Bullets','body',1,(.5,1.7,6.9,4.95),five())),\n layout('Two photos and text','picTx',ph(3,'Photo 1','pic',11,(.5,1.65,4.95,3.87))+ph(4,'Caption 1','body',12,(.5,5.62,4.95,1.0),CAP())+ph(5,'Photo 2','pic',13,(5.8,1.65,3.2,3.87))+ph(6,'Caption 2','body',14,(5.8,5.62,3.2,1.0),CAP())+ph(7,'Text','body',1,(9.4,1.65,3.43,4.9),P(18,aft=12))),\n layout('Photo and text','picTx',ph(3,'Photo','pic',11,(.5,1.65,5.3,4.36))+ph(4,'Caption','body',12,(.5,6.11,5.3,.6),CAP())+ph(7,'Text','body',1,(6.3,1.65,6.53,5.0),lvl(1,26,'accent1',b=1,font='+mj-lt',aft=2)+lvl(2,19,aft=20))),\n layout('Chart and text','chart',ph(3,'Chart','chart',11,(.5,1.65,7.6,4.6))+ph(4,'Source','body',12,(.5,6.33,7.6,.35),CAP())+ph(7,'Text','body',1,(8.6,1.65,4.23,4.6),P(20,aft=14),'ctr')),\n layout('Comparison','twoTxTwoObj',''.join(ph(3+2*k,f'Heading {k+1}','body',11+2*k,(x,1.65,5.99,.7),P(24,clr='bg1',b=1,font='+mj-lt',aft=0),'ctr',.2,c)+ph(4+2*k,f'Text {k+1}','body',12+2*k,(x,2.35,5.99,4.25),lvl(1,16,c,b=1,aft=0)+lvl(2,19,aft=11),'t',.25,'bg2') for k,(x,c) in enumerate([(.5,'accent1'),(6.84,'accent3')]))),\n layout('Table','tbl',ph(3,'Table','tbl',11,(.5,1.65,12.33,4.9))),\n layout('Numbered steps','twoObj',ph(3,'Steps','body',1,(.5,1.65,7.9,5.1),lvl(1,19,bu='num',mar=.42,ind=-.42,aft=8))+ph(4,'Ingredients','body',2,(8.9,1.65,3.93,4.9),lvl(1,22,'accent1',b=1,font='+mj-lt',aft=8)+lvl(2,19,aft=6)+lvl(3,18,'tx1',aft=0),'t',.3,'bg2','roundRect')),\n layout('Closing summary','obj',ph(2,'Title','title',None,TB,lvl(1,36,'bg1',b=1,font='+mj-lt',aft=0),'ctr',text='Click to edit title')+ph(3,'Text','body',1,(.5,1.75,7.3,4.8),lvl(1,22,'accent2',b=1,aft=2)+lvl(2,19,'bg1',aft=14)),True,False),\n layout('Sources','obj',ph(3,'Sources','body',1,(.5,1.6,12.33,5.1),lvl(1,16,mar=.3,ind=-.3,aft=8))),\n]\nL={}\nlos=list(prs.slide_layouts)\nwhile len(los)<len(specs):\n    # clone the blank layout part to get enough layouts\n    from pptx.opc.packuri import PackURI\n    from pptx.parts.slide import SlideLayoutPart\n    src=los[6].part; n=len(los)+1\n    np_=SlideLayoutPart.load(PackURI(f'/ppt/slideLayouts/slideLayout{n}.xml'),src.content_type,src.package,src.blob)\n    np_.relate_to(master.part,RT.SLIDE_MASTER); rid=master.part.relate_to(np_,RT.SLIDE_LAYOUT)\n    lst=master._element.find(qn('p:sldLayoutIdLst')); k=copy.deepcopy(lst[-1]); k.set('id',str(int(lst[-1].get('id'))+1)); k.set(qn('r:id'),rid); lst.append(k)\n    los=list(prs.slide_layouts)\nfor lo,(name,typ,xml) in zip(los,specs):\n    el=lo._element; setcsld(el,f' name=\"{name}\">'+xml); el.set('type',typ); el.set('preserve','1'); L[name]=lo\n# ---- helpers\ndef clr(f,c): f.solid(); f.fore_color.theme_color=c\ndef new(layout,title,notes):\n    s=prs.slides.add_slide(L[layout]); s.shapes.title.text=title\n    s.notes_slide.notes_text_frame.text=notes.strip(); return s\ndef P_(s,i): return next(p for p in s.placeholders if p.placeholder_format.idx==i)\ndef fill(sh,paras):\n    tf=sh.text_frame\n    for n,p in enumerate(paras):\n        lv,tx=p if isinstance(p,tuple) else (0,p)\n        q=tf.paragraphs[0] if n==0 else tf.add_paragraph(); q.level=lv\n        for k,part in enumerate(re.split(r'\\*\\*',tx)):\n            if part: r=q.add_run(); r.text=part; r.font.bold=True if k%2 else None\ndef tb(s,x,y,w,h,paras,sz=16,c=T.TEXT_1,b=False,al=PP_ALIGN.LEFT,an=MSO_ANCHOR.TOP,name=None,major=False):\n    sh=s.shapes.add_textbox(I(x),I(y),I(w),I(h)); tf=sh.text_frame; tf.word_wrap=True; tf.vertical_anchor=an\n    tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0\n    for n,tx in enumerate(paras if isinstance(paras,list) else [paras]):\n        q=tf.paragraphs[0] if n==0 else tf.add_paragraph(); q.alignment=al\n        r=q.add_run(); r.text=tx; r.font.size=Pt(sz); r.font.bold=b; r.font.color.theme_color=c\n        if major: r.font.name='+mj-lt'\n    if name: sh.name=name\n    return sh\ndef shp(s,k,x,y,w,h,f=None,line=None,name=None,lw=1.5):\n    sh=s.shapes.add_shape(k,I(x),I(y),I(w),I(h)); st=sh._element.find(qn('p:style'))\n    if st is not None: sh._element.remove(st)\n    if f is None: sh.fill.background()\n    else: clr(sh.fill,f)\n    if line is None: sh.line.fill.background()\n    else: clr(sh.line.fill,line); sh.line.width=Pt(lw)\n    if name: sh.name=name\n    return sh\ndef txt(sh,tx,sz,c,b=True):\n    tf=sh.text_frame; tf.word_wrap=True; tf.margin_left=tf.margin_right=I(.05); q=tf.paragraphs[0]; q.alignment=PP_ALIGN.CENTER; tf.vertical_anchor=MSO_ANCHOR.MIDDLE\n    r=q.add_run(); r.text=tx; r.font.size=Pt(sz); r.font.bold=b; r.font.color.theme_color=c\ndef pic(s,f,x,y,w,alt,name): p=s.shapes.add_picture(f,I(x),I(y),I(w)); p.name=name; alt_(p,alt); return p\ndef alt_(sh,d): sh._element.xpath('.//p:cNvPr')[0].set('descr',d)\ndef photo(s,i,f,alt): p=P_(s,i).insert_picture(M+f); alt_(p,alt)\ndef link(sh,text,url):\n    for q in sh.text_frame.paragraphs:\n        for r in q.runs:\n            if text in r.text:\n                a,z=r.text.split(text,1); r.text=a; r2=copy.deepcopy(r._r); r3=copy.deepcopy(r._r); r._r.addnext(r2); r2.addnext(r3)\n                rr=q.runs; k=[x._r for x in rr].index(r2); rr[k].text=text; rr[k].hyperlink.address=url; rr[k+1].text=z\n                if not z: r3.getparent().remove(r3)\n                return\n    raise Exception(text)\ndef conn(s,a,ai,b,bi,c=T.ACCENT_1,arrow=True,w=2.25,name=None):\n    k=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,0,0); k.begin_connect(a,ai); k.end_connect(b,bi)\n    st=k._element.find(qn('p:style')); \n    if st is not None: k._element.remove(st)\n    clr(k.line.fill,c); k.line.width=Pt(w)\n    if arrow: k.line._get_or_add_ln().append(etree.fromstring(f'<a:tailEnd {NS} type=\"triangle\" w=\"med\" len=\"med\"/>'))\n    if name: k.name=name\n    return k\nCRED='Photo: Carol M. Highsmith Archive, Library of Congress'\nsections=[('Introduction',4),('Part 1: Ingredients',6),('Part 2: From dough to loaf',6),('Wrap-up',2)]\n\n# 1\ns=new('Title','How bread is made','''Welcome. This talk explains how bread is made, for people who have never baked before.\nNo background is needed. I will explain each baking word the first time it comes up.\nBy the end you will know what goes into a loaf, what happens at each step, and how to make a simple loaf at home.''')\nP_(s,1).text='A beginner’s guide, from wheat field to finished loaf'\npic(s,'art_loaf.png',6.95,.75,5.85,'Drawing of a round loaf seen from above, with a wheat ear pattern cut into the crust','Loaf drawing')\n# 2\ns=new('Agenda','What we will cover','''We start with what bread is and a short look at its history.\nPart 1 covers the ingredients. Part 2 follows the dough step by step, and includes a recipe and fixes for common problems.\nThe three figures on the right describe the simple white loaf that we use as the example all the way through. The four hours are mostly waiting; the hands-on work is about half an hour.''')\nfill(P_(s,1),['Introduction',(1,'What bread is, and how long people have made it'),'Part 1: Ingredients',(1,'What goes into a loaf, and what each part does'),'Part 2: From dough to loaf',(1,'The seven steps, a recipe to try, and common problems'),'Wrap-up',(1,'The main points, and where to read more')])\nshp(s,S.ROUNDED_RECTANGLE,8.4,1.75,4.43,4.7,T.BACKGROUND_2,name='Example loaf card').adjustments[0]=.04\ntb(s,8.75,1.98,3.8,.4,'Our example: one white loaf',18,T.TEXT_2,True,name='Card heading')\nfor k,(n,d) in enumerate([('4','ingredients'),('7','steps'),('4 h','from start to slice, mostly waiting')]):\n    tb(s,8.75,2.6+k*1.25,1.35,1,n,48,T.ACCENT_1,True,an=MSO_ANCHOR.MIDDLE,name=f'Figure {k+1}',major=True)\n    tb(s,10.2,2.6+k*1.25,2.4,1,d,18,an=MSO_ANCHOR.MIDDLE,name=f'Figure {k+1} label')\n# 3\ns=new('Text and quote','Bread is baked dough, and an everyday food','''Start with the plain definition: dough is flour and water, and bread is dough that has been baked.\nYeast is the one unfamiliar idea here. It is a living fungus, too small to see one by one. It gives off gas, and the gas makes the holes.\nNot all bread is raised. Tortillas and many flatbreads have no yeast.\nThe quotation is from the Lord's Prayer in the King James Bible of 1611. It is here because of the wording: bread stands for the food people need each day.''')\nfill(P_(s,1),['Bread is a food made by baking dough. Dough is flour mixed with water until it holds together. Most loaves also contain salt, for taste, and yeast, a tiny living fungus that fills the dough with gas. Baking sets the dough around those gas bubbles, which is why a slice of bread is full of small holes. Some breads, such as tortillas, are made without yeast and stay flat.'])\nfill(P_(s,2),['“Give us this day our daily bread.”',(1,'Matthew 6:11, King James Version of the Bible'),(2,'Here “bread” stands for all the food a person needs.')])\n# 4 timeline\ns=new('Title only','People have made bread for over 14,000 years','''Read the timeline from left to right. The gaps between dates are not drawn to scale.\nThe first point is a find from an archaeological site in Jordan: charred crumbs of flatbread, older than farming.\nIn ancient Egypt, bakers were already making raised loaves. Nobody knew why dough rose until the 1800s, when Louis Pasteur showed that living microbes cause fermentation.\nThe last two dates are about factories: sliced bread in 1928, and in 1961 the Chorleywood process, which uses high-speed mixing to cut the rising time. Much of the bread sold in British supermarkets is made this way.''')\nev=[('14,400 years ago','People in what is now Jordan bake flatbread, before farming begins'),('2000–1200 BC','Egyptian bakers make loaves raised with yeast'),('1857','Louis Pasteur publishes his first study showing that microbes cause fermentation'),('1928','Machine-sliced bread goes on sale in Chillicothe, Missouri'),('1961','The Chorleywood process, from England, speeds up factory baking')]\nxs=[.5+1.17+k*2.4975 for k in range(5)]; prev=None\nfor k,(d,tx) in enumerate(ev):\n    up=k%2==0; x=xs[k]\n    dot=shp(s,S.OVAL,x-.14,3.96,.28,.28,T.ACCENT_1,T.BACKGROUND_1,f'Point {d}',2)\n    cy=1.65 if up else 4.6\n    card=shp(s,S.ROUNDED_RECTANGLE,x-1.45 if 0<k<4 else (.5 if k==0 else 12.83-2.9),cy,2.9,1.95,T.BACKGROUND_2,name=f'Event {d}'); card.adjustments[0]=.06\n    tf=card.text_frame; tf.word_wrap=True; tf.vertical_anchor=MSO_ANCHOR.MIDDLE; tf.margin_left=tf.margin_right=I(.17)\n    r=tf.paragraphs[0].add_run(); r.text=d; r.font.size=Pt(22); r.font.bold=True; r.font.name='+mj-lt'; r.font.color.theme_color=T.ACCENT_1\n    q=tf.add_paragraph(); r=q.add_run(); r.text=tx; r.font.size=Pt(17); r.font.color.theme_color=T.TEXT_1\n    for q in tf.paragraphs: q.alignment=PP_ALIGN.LEFT\n    st=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,I(x),I(3.6 if up else 4.24),I(x),I(3.96 if up else 4.6)); st._element.remove(st._element.find(qn('p:style'))); clr(st.line.fill,T.ACCENT_5); st.line.width=Pt(1.5); st.name=f'Stem {d}'\n    if prev is not None: conn(s,prev,6,dot,2,T.ACCENT_5,False,3,f'Line to {d}')\n    prev=dot\ntb(s,.5,6.6,12.33,.27,'Gaps between dates are not to scale.',12,T.ACCENT_6,name='Scale note')\n# 5\ns=new('Section header','Part 1: Ingredients','''Part 1 is about what goes into bread. There are only a few ingredients, and each one has a clear job.\nWe look at the four ingredients, how much of each you need, where flour comes from, and two ways to make dough rise.''')\nP_(s,1).text='Flour, water, salt and yeast, and what each one does'\npic(s,'art_wheat.png',7.2,.9,5.6,'Drawing of three ears of wheat','Wheat drawing')\n# 6\ns=new('Title only','Each of the four ingredients has one main job','''Go through the four one at a time.\nFlour is the main part. Water brings the flour together and lets gluten form. Gluten is the stretchy net of protein inside dough, and we will meet it again.\nSalt does more than add taste: it also makes gluten stronger and slows the yeast a little.\nYeast makes the gas. Many breads add other things, such as milk, butter, sugar or seeds, but they are extras.''')\nfor k,(ic,h,d,al) in enumerate([('flour','Flour','Gives the loaf its body. Its protein forms gluten, a stretchy net.','Wheat ear icon'),('water','Water','Turns dry flour into dough and lets the gluten form.','Water drop icon'),('salt','Salt','Adds taste. It also makes the dough firmer and slows the yeast.','Salt shaker icon'),('yeast','Yeast','Feeds on sugars in the dough and gives off the gas that makes it rise.','Gas bubbles icon')]):\n    x=.5+k*3.16; c=shp(s,S.ROUNDED_RECTANGLE,x,1.75,2.85,4.7,T.BACKGROUND_2,name=f'{h} card'); c.adjustments[0]=.05\n    shp(s,S.OVAL,x+.3,2.1,1.3,1.3,T.ACCENT_1,name=f'{h} icon circle'); pic(s,ic+'.png',x+.6,2.4,.7,al,f'{h} icon')\n    tb(s,x+.3,3.7,2.3,.5,h,26,T.TEXT_2,True,name=f'{h} heading',major=True); tb(s,x+.3,4.3,2.3,1.95,d,18,name=f'{h} text')\n# chart styling\ndef cfont(f,sz=16,c=T.TEXT_1,b=False): f.size=Pt(sz); f.bold=b; f.color.theme_color=c\n# 7\ns=new('Chart and text','Flour and water make up 98% of the dough','''This chart shows the dough for our example loaf by weight. The total is 840 grams: 500 of flour, 325 of water, 10 of salt and 5 of dried yeast.\nSalt and yeast are the two thin slices. They are small, but leaving either one out changes the loaf completely.\nBakers describe recipes by comparing each ingredient with the flour. Here water is 325 divided by 500, or 65 percent of the flour weight. Beginners do best with a scale, because a cup of flour can weigh quite different amounts.\nThe chart is a normal PowerPoint chart: right-click it and choose Edit Data to change the figures.''')\ncd=CategoryChartData(); cd.categories=['Flour, 500 g','Water, 325 g','Salt, 10 g','Dried yeast, 5 g']; cd.add_series('Dough weight (g)',(500,325,10,5))\ngf=P_(s,11).insert_chart(XL_CHART_TYPE.DOUGHNUT,cd); ch=gf.chart; gf._element.xpath('.//p:cNvPr')[0].set('name','Dough weight chart'); alt_(gf,'Doughnut chart of dough by weight: flour 500 g, water 325 g, salt 10 g, dried yeast 5 g')\ncfont(ch.font); ch.has_title=True; ch.chart_title.text_frame.text='Weight of each ingredient in one loaf'; r=ch.chart_title.text_frame.paragraphs[0].runs[0]; cfont(r.font,18,T.TEXT_2,True); ch.chart_title.include_in_layout=False\nch.has_legend=True; ch.legend.position=XL_LEGEND_POSITION.RIGHT; ch.legend.include_in_layout=False; cfont(ch.legend.font,18)\nfor k,c in enumerate([T.ACCENT_2,T.ACCENT_3,T.TEXT_2,T.ACCENT_4]):\n    pt=ch.plots[0].series[0].points[k]; clr(pt.format.fill,c); clr(pt.format.line.fill,T.BACKGROUND_1)\nser=ch.plots[0].series[0]\nfor k,(tx,c) in enumerate([('59.5%',T.TEXT_1),('38.7%',T.BACKGROUND_1)]):\n    tf=ser.points[k].data_label.text_frame; tf.text=tx; cfont(tf.paragraphs[0].runs[0].font,18,c,True)\nch.plots[0]._element.find(qn('c:holeSize')).set('val','52')\nfill(P_(s,1),['**Salt is about 1% and yeast under 1%.** Even so, a loaf without salt tastes flat, and a loaf without yeast does not rise.','**Bakers weigh each ingredient** and compare it with the flour. Here the water is 65% of the flour weight.'])\nP_(s,12).text='Figures calculated from the recipe in Part 2. Total dough weight: 840 g.'\n# 8 photos\ns=new('Two photos and text','Flour is wheat ground into a powder','''Most bread flour comes from wheat. The photo on the left is a wheat field in Kansas.\nAfter harvest the grain goes to a mill, which crushes it and sifts it. The photo in the middle shows an old machine that packed flour into barrels.\nA wheat grain has three parts. White flour keeps mostly the pale center. Whole wheat flour keeps all three, so it is darker, has more fiber and has a stronger taste.''')\nphoto(s,11,'wheat-field.jpg','Ripe golden wheat covering low hills under a deep blue sky'); photo(s,13,'flour-mill.jpg','Old red metal hopper with a spiral screw below it, standing over a wooden barrel')\nP_(s,12).text='A field of wheat in Kansas. '+CRED\nP_(s,14).text='A machine that packs flour into barrels at the Bollinger Mill, Missouri, built in 1867. Photo: same archive'\nfill(P_(s,1),['**A wheat grain has three parts:** the bran (outer skin), the germ (which can sprout) and the endosperm (the starchy center).','**White flour** is mostly endosperm. The mill sifts the rest out.','**Whole wheat flour** keeps all three parts.'])\n# 9 bar\ns=new('Chart and text','Bread flour has more protein than everyday flour','''The bars show grams of protein in 100 grams of each flour, from the United States Department of Agriculture food database. Brands differ, so check the packet.\nMore protein means more gluten, and gluten holds the gas in. That is why bread flour is the usual choice. All-purpose flour also works, and the loaf will be a little lower.\nWhole wheat is the exception. It has the most protein here, but its bits of bran get in the way of the gluten, so the bread is denser.\nIn Britain, bread flour is called strong flour and all-purpose flour is called plain flour.''')\ncd=CategoryChartData(number_format='0.0'); cd.categories=['Cake','All-purpose','Bread','Whole wheat']; cd.add_series('Protein (g per 100 g)',(8.2,10.3,12.0,13.2))\ngf=P_(s,11).insert_chart(XL_CHART_TYPE.COLUMN_CLUSTERED,cd); ch=gf.chart; gf._element.xpath('.//p:cNvPr')[0].set('name','Protein chart'); alt_(gf,'Column chart of protein in grams per 100 g of flour: cake 8.2, all-purpose 10.3, bread 12.0, whole wheat 13.2')\ncfont(ch.font); ch.has_title=True; ch.chart_title.text_frame.text='Protein in wheat flours, grams per 100 g'; cfont(ch.chart_title.text_frame.paragraphs[0].runs[0].font,18,T.TEXT_2,True); ch.chart_title.include_in_layout=False\nch.has_legend=False; pl=ch.plots[0]; pl.gap_width=60; pl.has_data_labels=True; dl=pl.data_labels; dl.show_value=True; dl.number_format='0.0'; dl.number_format_is_linked=False; dl.position=XL_LABEL_POSITION.OUTSIDE_END; cfont(dl.font,18,b=True)\nva=ch.value_axis; va.visible=False; va.has_major_gridlines=False; va.minimum_scale=0; va.maximum_scale=15\nca=ch.category_axis; cfont(ca.tick_labels.font,18); clr(ca.format.line.fill,T.ACCENT_5); ca.major_tick_mark=XL_TICK_MARK.NONE\nclr(pl.series[0].format.fill,T.ACCENT_5); clr(pl.series[0].points[2].format.fill,T.ACCENT_1); pl.series[0].invert_if_negative=False\nfill(P_(s,1),['**Protein forms gluten,** the stretchy net that holds gas in the dough. More protein usually means a taller loaf.','**Whole wheat is the exception.** Pieces of bran break up the net, so the bread is denser.','**All-purpose flour works too.** The loaf may be a little lower.'])\nP_(s,12).text='Source: USDA FoodData Central, SR Legacy data. Values vary by brand.'\n# 10 comparison\ns=new('Comparison','Packaged yeast is quick; sourdough is slow and tangy','''There are two common ways to make dough rise.\nPackaged yeast is a single kind of yeast, grown in a factory and sold dried or fresh. It is quick and predictable.\nA sourdough starter is a mix of flour and water that has been left for days until wild yeasts and bacteria live in it. The baker keeps it alive by adding fresh flour and water. The bacteria make acids, which give the sour taste.\nBoth use yeast; the difference is where the yeast comes from. For a first loaf, use packaged yeast. Our recipe does.''')\nfor i,h,rows in [(11,'Packaged yeast',['One kind of yeast, grown for baking and sold dried or fresh','About 1 to 2 hours in a warm room','Mild, so you mostly taste the wheat','You are baking your first loaf, or have one afternoon']),(13,'Sourdough starter',['Flour and water in which wild yeasts and bacteria live','Often 4 to 12 hours, sometimes longer','Tangy, from acids that the bacteria make','You bake often and can feed the starter regularly'])]:\n    P_(s,i).text=h; o=[]\n    for a,b in zip(['What it is','First rise','Taste','Choose it when'],rows): o+=[a,(1,b)]\n    fill(P_(s,i+1),o)\n# 11\ns=new('Section header','Part 2: From dough to loaf','''Part 2 follows the dough from the mixing bowl to the cooling rack.\nFirst we see all the steps together. Then we look more closely at rising and baking, and finish with a recipe and a table of common problems.''')\nP_(s,1).text='Seven steps, a recipe to try, and fixes for common problems'\npic(s,'art_slice.png',7.3,.9,5.5,'Drawing of a slice of bread with small holes','Bread slice drawing')\n# 12 process\ns=new('Title only','Seven steps turn ingredients into a loaf','''Follow the arrows from left to right. The times are for our example loaf and add up to about four hours.\nThe colors show what kind of step it is. Brown steps are work for your hands: mixing, kneading and shaping, about 25 minutes in total. Blue steps are waiting. The red-brown and gold step is the oven.\nKneading means pressing and folding the dough. Dough rises twice because shaping pushes out some of the gas, so the loaf needs time to fill up again.\nMost of the time is waiting, so bread fits easily around other things.''')\nst=[('mix','Mix','10 min','Stir until no dry flour is left','w'),('knead','Knead','10 min','Press and fold until smooth','w'),('rise1','First rise','75 min','Leave until twice the size','r'),('shape','Shape','5 min','Form a ball or a log','w'),('rise2','Second rise','45 min','Leave until puffy','r'),('bake','Bake','35 min','Bake until deep brown','b'),('cool','Cool','60 min','Wait before you slice','r')]\nFC={'w':T.ACCENT_1,'r':T.ACCENT_3,'b':T.TEXT_2}; prev=None; w=1.41; g=(12.33-7*w)/6\nswap={'knead':'shape','shape':'knead'}\nfor k,(ic,h,tm,d,c) in enumerate(st):\n    x=.5+k*(w+g); b=shp(s,S.ROUNDED_RECTANGLE,x,1.95,w,1.95,FC[c],name=f'Step {k+1}: {h}'); b.adjustments[0]=.08\n    txt(b,h,18,T.BACKGROUND_1); b.text_frame.vertical_anchor=MSO_ANCHOR.BOTTOM; b.text_frame.margin_bottom=I(.14); b.text_frame.margin_left=b.text_frame.margin_right=0\n    pic(s,swap.get(ic,ic)+'.png',x+w/2-.36,2.17,.72,f'{h} icon',f'{h} icon')\n    tb(s,x-.08,4.1,w+.16,.4,tm,22,FC[c],True,PP_ALIGN.CENTER,name=f'{h} time',major=True); tb(s,x-.08,4.58,w+.16,1.1,d,16,al=PP_ALIGN.CENTER,name=f'{h} text')\n    if prev is not None: conn(s,prev,3,b,1,T.ACCENT_6,name=f'Arrow {k} to {k+1}')\n    prev=b\nfor x,wd,c,tx in [(.5,3.9,'w','Hands-on work: 25 min'),(4.6,3.9,'r','Waiting: 3 h'),(8.7,4.1,'b','In the oven: 35 min')]:\n    shp(s,S.OVAL,x,6.1,.24,.24,FC[c],name='Key: '+tx); tb(s,x+.36,6.02,wd-.4,.4,tx,18,an=MSO_ANCHOR.MIDDLE,name='Key text: '+tx)\n# 13 bullets\ns=new('Bullets and drawing','Kneading and rising give bread its structure','''This slide explains why we knead and why we wait.\nKneading lines up and joins the proteins into gluten. You can feel the change: the dough starts out rough and sticky, and becomes smooth and springy.\nWhile the dough rests, the yeast gives off carbon dioxide. This is called fermentation. The gluten net traps the gas, like many tiny balloons.\nThe jar drawing shows how to judge when the first rise is finished. Go by the size of the dough, not the clock, because a cold kitchen can double the time.''')\nfill(P_(s,1),['Kneading makes the dough stretchy',(1,'Wet flour proteins join up and form gluten'),(1,'Stop when the dough is smooth and springs back'),'Yeast fills the dough with gas',(1,'It feeds on sugars and gives off carbon dioxide'),(1,'The gluten traps the gas, so the dough swells'),'Warmth sets the speed',(1,'Dough rises faster in a warm room than in a cool one'),(1,'A slow rise in the fridge builds more flavor')])\nfor q in P_(s,1).text_frame.paragraphs:\n    if q.level==0: q.runs[0].font.bold=True; q.space_before=Pt(8)\nimport random\nrandom.seed(4)\nbase=5.55\nfor k,(x,h,lab) in enumerate([(8.1,1.35,'Start'),(10.75,2.7,'After about 75 minutes')]):\n    parts=[]\n    d=shp(s,S.ROUND_2_SAME_RECTANGLE,x+.06,base-h,1.93,h-.05,T.ACCENT_2); d.adjustments[0]=.18; parts.append(d)\n    n=7 if k==0 else 17; pts=[]\n    while len(pts)<n:\n        r=random.uniform(.05,.08) if k==0 else random.uniform(.08,.17); px=random.uniform(x+.3,x+1.75); py=random.uniform(base-h+.3,base-.3)\n        if all((px-a)**2+(py-b)**2>(r+c+.05)**2 for a,b,c in pts): pts.append((px,py,r)); parts.append(shp(s,S.OVAL,px-r,py-r,2*r,2*r,T.BACKGROUND_2))\n    parts.append(shp(s,S.ROUND_2_SAME_RECTANGLE,x,2.0,2.05,base-2.0,None,T.ACCENT_6,lw=2.5)); parts[-1].rotation=180; parts[-1].adjustments[0]=.12\n    gr=s.shapes.add_group_shape(parts); gr.name=f'Jar: {lab}'; alt_(gr,['Jar with a little dough at the bottom','The same jar with the dough at twice the height and full of bubbles'][k])\n    tb(s,x-.25,5.7,2.55,.4,lab,18,T.TEXT_2,True,PP_ALIGN.CENTER,name=f'Label: {lab}')\nln=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,I(7.9),I(base-2.7),I(13.0-.17),I(base-2.7)); ln._element.remove(ln._element.find(qn('p:style'))); clr(ln.line.fill,T.ACCENT_1); ln.line.width=Pt(1.75); ln.line.dash_style=4; ln.name='Double-height mark'\ntb(s,8.17,base-2.7-.36,1.95,.32,'Twice the height',16,T.ACCENT_1,True,PP_ALIGN.CENTER,name='Double-height label')\ntb(s,7.85,6.15,5.0,.35,'The first rise is done when the dough has doubled.',16,al=PP_ALIGN.CENTER,name='Drawing note')\n# 14 oven\ns=new('Photo and text','In the oven, heat turns soft dough into bread','''The photo shows an old oven at the Sykora Bakery in Cedar Rapids, Iowa. Notice the long wooden paddle on the wall. It is called a peel, and it is used to slide loaves in and out.\nThe temperatures here are of the bread, not the oven. The oven itself is much hotter, about 220 degrees Celsius.\nFirst the gas expands and the loaf jumps up. Bakers call this oven spring. Then the yeast dies, and the starch and protein set so the inside becomes firm.\nOnly the outside gets hot enough and dry enough to brown. The browning makes much of the smell and taste we like. The temperatures are approximate.''')\nphoto(s,11,'bakery-oven.jpg','Wide white and silver bakery oven with two black doors, and a long wooden peel hung on the wall above it')\nP_(s,12).text='An old oven at the Sykora Bakery, Cedar Rapids, Iowa. '+CRED\nfill(P_(s,1),['Up to 60 °C (140 °F)',(1,'The gas swells and the loaf jumps in height. By the end of this stage the yeast has died.'),'60 to 95 °C (140 to 205 °F)',(1,'Starch and protein set. The soft inside, called the crumb, becomes firm enough to slice.'),'Above about 140 °C (285 °F)',(1,'Only the crust gets this hot. It dries, turns brown and gains much of the bread’s flavor.')])\n# 15 numbered\ns=new('Numbered steps','You can make a simple loaf in about four hours','''This is a complete beginner's recipe. It follows the same seven steps as the diagram.\nInstant yeast is dried yeast that you mix straight into the flour. A standard 7 gram packet also works; the dough will rise slightly faster.\nLukewarm water should feel neither hot nor cold on your hand. Very hot water kills yeast.\nThe cuts on top let the loaf expand without tearing. If you have a kitchen thermometer, the middle of the loaf should be at least 93 degrees Celsius, or 200 Fahrenheit.\nBe careful with the hot tray and the oven.''')\nfill(P_(s,1),['**Mix** the flour, yeast and salt, then stir in the water.','**Knead** for 10 minutes, until smooth and stretchy.','**Let it rise,** covered, for about 75 minutes, until doubled.','**Shape** it into a ball and put it on a lined baking tray.','**Let it rise again,** covered, for 45 minutes. Heat the oven to 220 °C (425 °F).','**Bake.** Cut two slashes in the top, then bake for about 35 minutes, until deep brown.','**Cool** on a rack for an hour before you slice it.'])\nfill(P_(s,2),['For one loaf',(1,'500 g bread flour'),(1,'325 g lukewarm water'),(1,'10 g salt'),(1,'5 g instant dried yeast'),'You also need',(1,'A kitchen scale and a large bowl'),(1,'A baking tray with baking paper'),(1,'A clean cloth, to cover the dough')])\nP_(s,2).text_frame.paragraphs[5].space_before=Pt(14)\n# 16 table\ns=new('Table','Most first-loaf problems have a simple fix','''Nobody makes a perfect loaf the first time, and most problems come from a small number of causes.\nThe most common is stopping the rise too early, which gives a heavy loaf. Go by the size of the dough.\nThe second is slicing too soon. The inside is still setting while the loaf cools.\nChange one thing at a time, so you can tell what helped.''')\nrows=[('What you see','Likely cause','What to do next time'),('Heavy, dense loaf','The rise was too short, or the yeast was old','Wait until the dough has doubled. Check the date on the yeast'),('Loaf spreads out flat','Too much water, or too little kneading','Weigh the water. Knead until the dough springs back'),('Pale, soft crust','The oven was too cool, or the bake too short','Heat the oven fully. Bake until deep brown'),('Sticky, gummy inside','The loaf was underbaked, or sliced while hot','Bake 5 to 10 minutes longer. Cool for a full hour'),('Bland taste','Too little salt','Use 10 g of salt for each 500 g of flour')]\ngf=P_(s,11).insert_table(6,3); gf._element.xpath('.//p:cNvPr')[0].set('name','Problems table'); alt_(gf,'Table of five common bread problems with likely causes and fixes'); tbl=gf.table\ntbl._tbl.tblPr.find(qn('a:tableStyleId')).text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'; tbl.horz_banding=False\nfor k,wd in enumerate([3.0,4.2,5.13]): tbl.columns[k].width=I(wd)\nfor a,row in enumerate(rows):\n    tbl.rows[a].height=I(.6 if a==0 else .84)\n    for b,tx in enumerate(row):\n        c=tbl.cell(a,b); c.vertical_anchor=MSO_ANCHOR.MIDDLE; c.margin_left=c.margin_right=I(.15); clr(c.fill,T.TEXT_2 if a==0 else (T.BACKGROUND_2 if a%2 else T.BACKGROUND_1))\n        r=c.text_frame.paragraphs[0].add_run(); r.text=tx; r.font.size=Pt(18); r.font.bold=(a==0 or b==0); r.font.color.theme_color=T.BACKGROUND_1 if a==0 else (T.ACCENT_1 if b==0 else T.TEXT_1)\n# 17 summary\ns=new('Closing summary','What to remember','''Four points to take away.\nBread is simple in its ingredients: flour, water, salt and yeast.\nFlour protein makes gluten, yeast makes gas, and the gluten holds the gas in.\nHeat sets the structure and browns the crust.\nLast, be patient. Of the four hours, only about half an hour is work. If you try one thing after this talk, try the recipe on the numbered steps slide.\nNow is a good time for questions.''')\nfill(P_(s,1),['Bread needs only four ingredients',(1,'Flour, water, salt and yeast. Flour and water are 98% of the dough.'),'Gluten and gas make it rise',(1,'Kneading builds a stretchy net, and yeast fills it with bubbles.'),'The oven sets the shape',(1,'Heat firms the inside and browns the crust.'),'Time does most of the work',(1,'Wait until the dough has doubled, and let the loaf cool before you slice it.')])\npic(s,'art_loaf.png',8.3,1.6,4.5,'Drawing of a round loaf seen from above','Loaf drawing')\n# 18 sources\ns=new('Sources','Sources','''These are the books, papers and data behind the slides, for anyone who wants to read more.\nFor beginners, Hamelman is the practical baking book and McGee is the best place for the science.\nThe recipe is a standard basic white loaf put together for this talk. The percentages on the dough chart are calculated from it.\nBoth website links open in a browser when you click them in the slide show.''')\nfill(P_(s,1),['**Ingredients, dough and baking:** McGee, H. On Food and Cooking: The Science and Lore of the Kitchen. Revised ed. Scribner, 2004.','**Baking method:** Hamelman, J. Bread: A Baker’s Book of Techniques and Recipes. 2nd ed. Wiley, 2013.','**Earliest bread:** Arranz-Otaegui, A. et al. “Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan.” PNAS 115 (31), 2018.','**Egyptian bread:** Samuel, D. “Investigation of ancient Egyptian baking and brewing methods by correlative microscopy.” Science 273, 1996.','**Sliced bread:** Bobrow-Strain, A. White Bread: A Social History of the Store-Bought Loaf. Beacon Press, 2012.','**Chorleywood process:** Cauvain, S. Technology of Breadmaking. 3rd ed. Springer, 2015.','**Flour protein:** U.S. Department of Agriculture, FoodData Central, SR Legacy data. fdc.nal.usda.gov','**Photos:** Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication. www.loc.gov/pictures/collection/highsm'])\nlink(P_(s,1),'fdc.nal.usda.gov','https://fdc.nal.usda.gov/'); link(P_(s,1),'www.loc.gov/pictures/collection/highsm','https://www.loc.gov/pictures/collection/highsm/')\n# ---- footers, numbers, sections, languages\nfor n,s in enumerate(prs.slides,1):\n    tr=s.shapes._spTree; mx=max(int(i) for i in tr.xpath('.//p:cNvPr/@id'))\n    for j,(ty,ix,nm,bd) in enumerate([('ftr',90,'Footer',f'<a:r><a:rPr lang=\"en-US\"/><a:t>{FOOT}</a:t></a:r>'),('sldNum',91,'Slide Number','<a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>%d</a:t></a:fld>'%n)]):\n        tr.append(etree.fromstring(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{mx+1+j}\" name=\"{nm}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph type=\"{ty}\" idx=\"{ix}\"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p>{bd}</a:p></p:txBody></p:sp>'))\n    for r in list(tr.iter(qn('a:r')))+list(s.notes_slide._element.iter(qn('a:r'))): r.get_or_add_rPr().set('lang','en-US')\nids=[x.get('id') for x in prs.slides._sldIdLst]; o=0; sx=''\nfor k,(nm,c) in enumerate(sections):\n    sx+=f'<p14:section name=\"{nm}\" id=\"{{0B7EAD00-0000-4000-8000-00000000000{k+1}}}\"><p14:sldIdLst>'+''.join(f'<p14:sldId id=\"{i}\"/>' for i in ids[o:o+c])+'</p14:sldIdLst></p14:section>'; o+=c\nassert o==len(ids)\npe=prs.part._element; ex=pe.find(qn('p:extLst'))\nif ex is None: ex=etree.SubElement(pe,qn('p:extLst'))\nex.append(etree.fromstring(f'<p:ext {NS} uri=\"{{521415D9-36F7-43E2-AB2F-B90AF26B5E84}}\"><p14:sectionLst xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\">{sx}</p14:sectionLst></p:ext>'))\ncp=prs.core_properties; cp.title='How bread is made'; cp.author=''; cp.subject='A beginner’s guide to making bread'; cp.last_modified_by=''; cp.keywords='bread, baking'\nprs.save('/home/agent/workspace/presentation.pptx')\nE\ncat > go.sh <<'E'\ncd /tmp/b && python3 build.py && K=/home/agent/.claude/skills/pptx/scripts && python3 $K/office/validate.py /home/agent/workspace/presentation.pptx\nrm -f s-*.jpg; python3 $K/office/soffice.py --headless --convert-to pdf --outdir /tmp/b /home/agent/workspace/presentation.pptx >/dev/null 2>&1; pdftoppm -jpeg -r 80 presentation.pdf s; ls s-*.jpg | wc -l\nmontage s-*.jpg -tile 2x -geometry +6+6 m.jpg 2>/dev/null; for i in 0 1 2; do a=$((i*6+1)); montage $(for j in 0 1 2 3 4 5; do printf \"s-%02d.jpg \" $((a+j)); done) -tile 2x3 -geometry +6+6 m$i.jpg; done\nE\nbash go.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "content": "Exit code 1\nTraceback (most recent call last):\n  File \"/tmp/b/build.py\", line 179, in <module>\n    if prev is not None: conn(s,prev,6,dot,2,T.ACCENT_5,False,3,f'Line to {d}')\n                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/b/build.py\", line 129, in conn\n    k=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,0,0); k.begin_connect(a,ai); k.end_connect(b,bi)\n                                                              ~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pptx/shapes/connector.py\", line 43, in begin_connect\n    self._move_begin_to_cxn(shape, cxn_pt_idx)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pptx/shapes/connector.py\", line 279, in _move_begin_to_cxn\n    self.begin_x, self.begin_y = {\n                                 ~\n    ...<3 lines>...\n        3: (x + cx, int(y + cy / 2)),\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    }[cxn_pt_idx]\n    ~^^^^^^^^^^^^\nKeyError: 6\nI/O Error: Couldn't open file 'presentation.pdf': No such file or directory.\nls: cannot access 's-*.jpg': No such file or directory\n0\nmontage: unable to open image 's-01.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-02.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-03.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-04.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-05.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-06.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage:  `m0.jpg' @ error/montage.c/MontageImageCommand/1824.\nmontage: unable to open image 's-07.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-08.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-09.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-10.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-11.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-12.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage:  `m1.jpg' @ error/montage.c/MontageImageCommand/1824.\nmontage: unable to open image 's-13.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-14.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-15.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-16.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-17.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage: unable to open image 's-18.jpg': No such file or directory @ error/blob.c/OpenBlob/3723.\nmontage:  `m2.jpg' @ error/montage.c/MontageImageCommand/1824.",
+     "is_error": true,
+     "tool_use_id": "tool-010"
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: reminder to keep the user informed, 139 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "thinking",
+     "thinking": "The slides are written: 18 slides across four sections. The first build failed on a timeline connector error, so I'm fixing that and will render every slide to check.\n\n",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/b && python3 - <<'E'\nt=open('build.py').read()\nt=t.replace(\"k.begin_connect(a,ai); k.end_connect(b,bi)\",\"k.begin_connect(a,3); k.end_connect(b,1); k._element.xpath('.//a:stCxn')[0].set('idx',str(ai)); k._element.xpath('.//a:endCxn')[0].set('idx',str(bi))\")\nt=t.replace(\"The red-brown and gold step is the oven.\",\"The dark brown step is the oven.\").replace(\"Brown steps are work for your hands\",\"Orange-brown steps are work for your hands\")\nopen('build.py','w').write(t)\nE\nbash go.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": "All validations PASSED!\n18\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-012",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/b/m0.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-013",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/b/m1.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-014",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/b/m2.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-012",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-013",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-04.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-014",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-05.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2158x1836, displayed at 2000x1702. Multiply coordinates by 1.08 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2158x1836, displayed at 2000x1702. Multiply coordinates by 1.08 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2158x1836, displayed at 2000x1702. Multiply coordinates by 1.08 to map to original image.]"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "thinking",
+     "thinking": "Every slide renders and passes the structure checks, but I'm fixing an overflowing text box on the recipe slide, the wrong fonts in the table and some text boxes, awkward line breaks, and text that's smaller than its space allows.\n\n",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-015",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/b && python3 - <<'E'\nt=open('build.py').read()\ndef r(a,b,n=1):\n    global t\n    assert t.count(a)>=1,a\n    t=t.replace(a,b)\nr(\"    f=f'<a:latin typeface=\\\"{font}\\\"/>' if font else ''\",\"    f=f'<a:latin typeface=\\\"{font or \\\"+mn-lt\\\"}\\\"/>'\")\nr(\"(.7,2.0,5.9,2.1),lvl(1,54\",\"(.7,2.0,4.9,2.1),lvl(1,54\")\nr(\"lvl(1,24,b=1,clr='accent1',aft=2)+lvl(2,18,aft=22)\",\"lvl(1,26,b=1,clr='accent1',aft=2)+lvl(2,20,aft=26)\")\nr(\"(.7,2.1,6.2,1.9)\",\"(.7,2.1,5.6,1.9)\"); r(\"(.7,4.2,6,1.6)\",\"(.7,4.2,5.6,1.6)\")\nr(\"(.5,1.75,6.1,4.7),P(21,aft=14)\",\"(.5,1.75,6.1,4.7),P(24,aft=14)\")\nr(\"(.5,1.7,6.9,4.95),five()\",\"(.5,1.7,6.8,4.95),lvl(1,22,bu='dot',mar=.3,ind=-.3,aft=6)+lvl(2,20,bu='dash',mar=.65,ind=-.28,aft=5)\")\nr(\"(9.4,1.65,3.43,4.9),P(18,aft=12)\",\"(9.4,1.65,3.43,4.9),P(20,aft=14)\")\nr(\"aft=2)+lvl(2,19,aft=20)\",\"aft=2)+lvl(2,20,aft=24)\")\nr(\"lvl(1,19,bu='num',mar=.42,ind=-.42,aft=8)\",\"lvl(1,21,bu='num',mar=.48,ind=-.48,aft=12)\")\nr(\"lvl(1,16,c,b=1,aft=0)+lvl(2,19,aft=11)\",\"lvl(1,17,c,b=1,aft=0)+lvl(2,20,aft=12)\")\nr(\"'Flour, water, salt and yeast, and what each one does'\",\"'What goes into a loaf, and why'\")\n# timeline geometry\nr(\"cy=1.65 if up else 4.6\",\"cy=1.65 if up else 4.42\"); r(\"cy,2.9,1.95,\",\"cy,2.9,1.85,\"); r(\"x-.14,3.96,\",\"x-.14,3.82,\")\nr(\"I(3.6 if up else 4.24),I(x),I(3.96 if up else 4.6)\",\"I(3.5 if up else 4.1),I(x),I(3.82 if up else 4.42)\")\nr(\"tb(s,.5,6.6,12.33,.27\",\"tb(s,.5,6.45,12.33,.27\")\n# ingredients\nr(\"x,1.75,2.85,4.7,T.BACKGROUND_2,name=f'{h} card'\",\"x,1.75,2.85,4.75,T.BACKGROUND_2,name=f'{h} card'\"); r(\"tb(s,x+.3,4.3,2.3,1.95,d,18\",\"tb(s,x+.3,4.28,2.35,2.0,d,20\")\n# captions\nr(\"'A field of wheat in Kansas. '+CRED\",\"'A field of wheat in Kansas. Both photos: Carol M. Highsmith Archive, Library of Congress'\")\nr(\"Bollinger Mill, Missouri, built in 1867. Photo: same archive\",\"Bollinger Mill, Burfordville, Missouri, built in 1867\")\nr('type=\"triangle\" w=\"med\" len=\"med\"','type=\"triangle\" w=\"lg\" len=\"med\"')\n# jars\nr(\"[(8.1,1.35,'Start'),(10.75,\",\"[(7.85,1.35,'Start'),(10.45,\"); r(\"I(7.9),I(base-2.7),I(13.0-.17)\",\"I(7.65),I(base-2.7),I(12.7)\"); r(\"tb(s,8.17,base\",\"tb(s,7.9,base\"); r(\"tb(s,7.85,6.15,5.0\",\"tb(s,7.65,6.15,5.05\")\n# recipe\nr(\"A kitchen scale and a large bowl\",\"A scale and a large bowl\"); r(\"A baking tray with baking paper\",\"A tray and baking paper\"); r(\"A clean cloth, to cover the dough\",\"A clean cloth as a cover\")\nr(\"r.text=tx; r.font.size=Pt(18); r.font.bold=(a==0\",\"r.text=tx; r.font.name='+mn-lt'; r.font.size=Pt(18); r.font.bold=(a==0\")\n# italics\nr(\"            if part: r=q.add_run(); r.text=part; r.font.bold=True if k%2 else None\",\"            for j,pp in enumerate(part.split('~')):\\n                if pp:\\n                    r=q.add_run(); r.text=pp; r.font.bold=True if k%2 else None; r.font.italic=True if j%2 else None\")\nfor a in ['On Food and Cooking: The Science and Lore of the Kitchen','Bread: A Baker’s Book of Techniques and Recipes','White Bread: A Social History of the Store-Bought Loaf','Technology of Breadmaking']: r(a+'.','~'+a+'.~')\nr(\"PNAS 115\",\"~PNAS~ 115\"); r(\"Science 273\",\"~Science~ 273\")\nopen('build.py','w').write(t)\nE\nbash go.sh; unzip -p /home/agent/workspace/presentation.pptx ppt/charts/chart*.xml | grep -o '<c:dLbls>.*</c:dLbls>' | head -c 3000; python3 - <<'E'\nfrom pptx import Presentation\np=Presentation('/home/agent/workspace/presentation.pptx')\nfor n,s in enumerate(p.slides,1):\n  print(n,s.slide_layout.name,len(s.notes_slide.notes_text_frame.text),[x.name for x in s.placeholders if x.has_text_frame and not x.text_frame.text],[r.target_ref for r in s.part.rels.values() if r.is_external])\nprint(sum(1 for c in p.slides[11].shapes._spTree.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}stCxn')))\nE"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-015",
+     "type": "tool_result",
+     "content": "All validations PASSED!\n18\n(eval):39: no matches found: ppt/charts/chart*.xml\n1 Title 285 [] []\n2 Agenda 369 [] []\n3 Text and quote 462 [] []\n4 Title only 586 [] []\n5 Section header 218 [] []\n6 Title only 392 [] []\n7 Chart and text 582 [] []\n8 Two photos and text 398 [] []\n9 Chart and text 558 [] []\n10 Comparison 506 [] []\n11 Section header 208 [] []\n12 Title only 524 [] []\n13 Bullets and drawing 498 [] []\n14 Photo and text 594 [] []\n15 Numbered steps 528 [] []\n16 Table 339 [] []\n17 Closing summary 401 [] []\n18 Sources 393 [] ['https://fdc.nal.usda.gov/', 'https://www.loc.gov/pictures/collection/highsm/']\n6\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are an assistant that completes tasks on a computer, using the tools you are given. The person who gave you the task is not watching while you work.\n\nWorking through a task\n- Read the whole request, and any files that come with it, before you start. Note every requirement, including the small ones.\n- If the work has several parts, make a short plan and update it as you learn more.\n- Do the whole task yourself. If something is unclear, choose the most likely reading, carry on, and mention the choice at the end. Do not stop to ask questions, and do not hand over only a plan.\n- Stay within what was asked. Do not leave behind extra files that nobody requested.\n\nUsing tools\n- Check which tools and files are there instead of assuming.\n- Combine small steps where you can, because every action takes time.\n- When something fails, read the error and find the cause before you try again. If the same approach fails twice, try a different one.\n- Do not change the files you were given, unless that is the task.\n\nGetting it right\n- Be accurate. Do not invent facts, figures, quotations or sources, and say so when you are unsure.\n- Before you finish, open the result and compare it with the request, point by point. Fix whatever is missing or wrong.\n- Do not say that something works unless you have checked it.\n\nReporting back\n- End with a short summary in plain words: what you made, where it is, which choices you made, and anything you could not do.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Skill",
+   "description": "[Text from Claude Code left out: description of the tool Skill, 1417 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "skill": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 71 characters]",
+      "type": "string"
+     },
+     "args": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "skill"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}

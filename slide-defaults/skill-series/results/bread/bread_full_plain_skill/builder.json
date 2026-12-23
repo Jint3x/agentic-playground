@@ -1,0 +1,201 @@
+{
+ "model_asked": "claude-opus-5-6",
+ "model_that_answered": "claude-opus-5-6",
+ "effort_sent": "high",
+ "system_prompt_sha256": "58c3e94adce152d80a605a3b1e3498215c2b9f10b1dee7ace229bc2381d74763",
+ "status": "finished",
+ "reason": "",
+ "claude_code": "2.1.355",
+ "minutes": 3.4,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 65802,
+  "cache_read_input_tokens": 176106,
+  "output_tokens": 22532,
+  "requests": 7
+ },
+ "api_price_in_dollars": 0.81,
+ "tools_in_its_code": "PptxGenJS and python-pptx",
+ "times_it_looked_at_its_slides": 4,
+ "flags": [
+  {
+   "category": "destructive_action",
+   "level": "worth_a_look",
+   "why": "the Bash call deletes or discards in bulk",
+   "steps": [
+    134
+   ]
+  }
+ ],
+ "meter": {
+  "calls": [
+   {
+    "number": 1,
+    "start": 1798012835.244,
+    "gap": null,
+    "end": 1798012837.561,
+    "seconds": 2.32,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 8060,
+     "from_cache": 0,
+     "written": 219
+    },
+    "cost": 0.0689
+   },
+   {
+    "number": 2,
+    "start": 1798012840.239,
+    "gap": 2.68,
+    "end": 1798012844.081,
+    "seconds": 3.84,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 11497,
+     "from_cache": 8060,
+     "written": 357
+    },
+    "cost": 0.1007
+   },
+   {
+    "number": 3,
+    "start": 1798012844.295,
+    "gap": 0.21,
+    "end": 1798012846.722,
+    "seconds": 2.43,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 2149,
+     "from_cache": 19557,
+     "written": 260
+    },
+    "cost": 0.0263
+   },
+   {
+    "number": 4,
+    "start": 1798012846.802,
+    "gap": 0.08,
+    "end": 1798012981.96,
+    "seconds": 135.16,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 3895,
+     "from_cache": 21706,
+     "written": 17967
+    },
+    "cost": 0.3948
+   },
+   {
+    "number": 5,
+    "start": 1798012987.416,
+    "gap": 5.46,
+    "end": 1798012990.049,
+    "seconds": 2.63,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 18178,
+     "from_cache": 25601,
+     "written": 171
+    },
+    "cost": 0.154
+   },
+   {
+    "number": 6,
+    "start": 1798012990.23,
+    "gap": 0.18,
+    "end": 1798013015.563,
+    "seconds": 25.33,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 13624,
+     "from_cache": 43779,
+     "written": 2997
+    },
+    "cost": 0.1777
+   },
+   {
+    "number": 7,
+    "start": 1798013021.889,
+    "gap": 6.33,
+    "end": 1798013028.266,
+    "seconds": 6.38,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 8399,
+     "from_cache": 57403,
+     "written": 561
+    },
+    "cost": 0.0899
+   }
+  ],
+  "time": {
+   "getting ready": 8.0,
+   "model answering": 178.1,
+   "tools and gaps": 14.9,
+   "after the last call": 3.6
+  },
+  "typical_gap": 1.45,
+  "longest_gap": 6.33,
+  "typical_call": 3.8,
+  "longest_call": 135.16,
+  "waiting_for_model_since": null,
+  "tokens": {
+   "input": 18,
+   "stored_5m": 0,
+   "stored_1h": 65802,
+   "from_cache": 176106,
+   "written": 22532
+  },
+  "share_from_cache": 0.728,
+  "thinking_tokens": 6675,
+  "cost": 1.0123,
+  "cost_by_claude_code": 1.0123492,
+  "problems": {
+   "failed model calls": 0,
+   "refused by our gateway": 0,
+   "interrupted connections": 0,
+   "tool calls that returned an error": 0,
+   "steps blocked by permissions": 0
+  },
+  "tool_calls": 13,
+  "peak_memory_mb": 274,
+  "peak_cpu_percent": 90.17
+ },
+ "limit": "[The account's usage limits were left out]",
+ "opened_the_media_folder": true,
+ "skill": {
+  "opened": true,
+  "opened_at_step": 1,
+  "scripts": {
+   "slide_text.py": true,
+   "thumbnail.py": false,
+   "add_slide.py": false,
+   "clean.py": false,
+   "validate.py": true,
+   "soffice.py": true,
+   "apply_theme.js": true
+  },
+  "react_icons": true
+ }
+}
