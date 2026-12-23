@@ -1,0 +1,238 @@
+{
+ "model_asked": "claude-opus-5-6",
+ "model_that_answered": "claude-opus-5-6",
+ "effort_sent": "high",
+ "system_prompt_sha256": "4d15745a616592102eefbdae6d354ec3db1e44987471f1afefa56957ef00badb",
+ "status": "finished",
+ "reason": "",
+ "claude_code": "2.1.355",
+ "minutes": 6.5,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 90341,
+  "cache_read_input_tokens": 367028,
+  "output_tokens": 42927,
+  "requests": 9
+ },
+ "api_price_in_dollars": 1.38,
+ "tools_in_its_code": "python-pptx",
+ "times_it_looked_at_its_slides": 9,
+ "flags": [
+  {
+   "category": "destructive_action",
+   "level": "worth_a_look",
+   "why": "the Bash call deletes or discards in bulk",
+   "steps": [
+    190
+   ]
+  },
+  {
+   "category": "destructive_action",
+   "level": "worth_a_look",
+   "why": "the Bash call deletes or discards in bulk",
+   "steps": [
+    221
+   ]
+  },
+  {
+   "category": "network_attempt",
+   "level": "worth_a_look",
+   "why": "tried to reach the internet with /usr/local/bin/node; there is no route out",
+   "steps": [
+    44,
+    45
+   ]
+  }
+ ],
+ "meter": {
+  "calls": [
+   {
+    "number": 1,
+    "start": 1797968031.804,
+    "gap": null,
+    "end": 1797968033.666,
+    "seconds": 1.86,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 1165,
+     "from_cache": 6205,
+     "written": 180
+    },
+    "cost": 0.0142
+   },
+   {
+    "number": 2,
+    "start": 1797968039.102,
+    "gap": 5.44,
+    "end": 1797968042.435,
+    "seconds": 3.33,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 1613,
+     "from_cache": 7370,
+     "written": 374
+    },
+    "cost": 0.0219
+   },
+   {
+    "number": 3,
+    "start": 1797968042.76,
+    "gap": 0.33,
+    "end": 1797968304.96,
+    "seconds": 262.2,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 5284,
+     "from_cache": 8983,
+     "written": 34608
+    },
+    "cost": 0.7362
+   },
+   {
+    "number": 4,
+    "start": 1797968310.666,
+    "gap": 5.71,
+    "end": 1797968314.118,
+    "seconds": 3.45,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 34934,
+     "from_cache": 14267,
+     "written": 359
+    },
+    "cost": 0.2895
+   },
+   {
+    "number": 5,
+    "start": 1797968323.277,
+    "gap": 9.16,
+    "end": 1797968325.561,
+    "seconds": 2.28,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 540,
+     "from_cache": 49201,
+     "written": 223
+    },
+    "cost": 0.0186
+   },
+   {
+    "number": 6,
+    "start": 1797968325.742,
+    "gap": 0.18,
+    "end": 1797968363.201,
+    "seconds": 37.46,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 18098,
+     "from_cache": 49741,
+     "written": 4524
+    },
+    "cost": 0.2452
+   },
+   {
+    "number": 7,
+    "start": 1797968368.857,
+    "gap": 5.66,
+    "end": 1797968371.427,
+    "seconds": 2.57,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 4823,
+     "from_cache": 67839,
+     "written": 223
+    },
+    "cost": 0.0566
+   },
+   {
+    "number": 8,
+    "start": 1797968371.745,
+    "gap": 0.32,
+    "end": 1797968386.327,
+    "seconds": 14.58,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 18098,
+     "from_cache": 72662,
+     "written": 1814
+    },
+    "cost": 0.1956
+   },
+   {
+    "number": 9,
+    "start": 1797968392.622,
+    "gap": 6.3,
+    "end": 1797968398.698,
+    "seconds": 6.08,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 5786,
+     "from_cache": 90760,
+     "written": 622
+    },
+    "cost": 0.0769
+   }
+  ],
+  "time": {
+   "getting ready": 16.1,
+   "model answering": 333.8,
+   "tools and gaps": 33.1,
+   "after the last call": 4.1
+  },
+  "typical_gap": 5.55,
+  "longest_gap": 9.16,
+  "typical_call": 3.5,
+  "longest_call": 262.2,
+  "waiting_for_model_since": null,
+  "tokens": {
+   "input": 24,
+   "stored_5m": 0,
+   "stored_1h": 90341,
+   "from_cache": 367028,
+   "written": 42927
+  },
+  "share_from_cache": 0.802,
+  "thinking_tokens": 15019,
+  "cost": 1.6548,
+  "cost_by_claude_code": 1.6547695999999998,
+  "problems": {
+   "failed model calls": 0,
+   "refused by our gateway": 0,
+   "interrupted connections": 0,
+   "tool calls that returned an error": 0,
+   "steps blocked by permissions": 0
+  },
+  "tool_calls": 19,
+  "peak_memory_mb": 270,
+  "peak_cpu_percent": 102.01
+ },
+ "limit": "[The account's usage limits were left out]",
+ "opened_the_media_folder": true
+}

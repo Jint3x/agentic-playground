@@ -1,0 +1,486 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how saving and interest work. Use at most 20 slides. I don't have internet right now, so just do it without. Save it as presentation.pptx in the current folder."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la; python3 -c \"import pptx;print(pptx.__version__)\"; which soffice libreoffice node pdftoppm; npm ls -g 2>/dev/null | head -20; fc-list : family | sort -u | head -40",
+      "description": "Check workspace files, available tools and fonts"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": "total 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:33 .\ndrwx------ 1 agent agent 4096 Dec 22 19:33 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:30 media\n1.0.2\n/usr/bin/soffice\n/usr/bin/libreoffice\n/usr/local/bin/node\n/usr/bin/pdftoppm\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace/media; ls -laR; file *",
+      "description": "Inspect the media folder"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 2132\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:30 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:33 ..\n-rw-r--r-- 1 agent agent    307 Dec 22 19:33 about.txt\n-rw-r--r-- 1 agent agent 662836 Dec 22 19:33 bank-vault.jpg\n-rw-r--r-- 1 agent agent 531122 Dec 22 19:33 city-savings-bank.jpg\n-rw-r--r-- 1 agent agent 972420 Dec 22 19:33 small-savings-bank.jpg\nabout.txt:              ASCII text\nbank-vault.jpg:         JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Open bank vault.\", baseline, precision 8, 1024x778, components 3\ncity-savings-bank.jpg:  JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"The 1900 Burlington Savings Bank Building in Burlington, Vermont.  Designed by prominent Burlington architect Walter Willcox, \", baseline, precision 8, 982x1024, components 3\nsmall-savings-bank.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Savings Bank, located in Falls Village, Connecticut.\", baseline, precision 8, 1007x1024, components 3",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; cat media/about.txt; for f in media/*.jpg; do echo; echo \"$f\"; python3 -c \"\nimport sys;from PIL import Image\nprint(Image.open(sys.argv[1]).info.get('comment'))\" $f; done",
+      "description": "Read the image notes and embedded captions"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/bank-vault.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/city-savings-bank.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/small-savings-bank.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": "bank-vault.jpg          An open bank vault\nsmall-savings-bank.jpg  The savings bank in Falls Village, Connecticut\ncity-savings-bank.jpg   The Burlington Savings Bank building, Burlington, Vermont, built in 1900\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\n\nmedia/bank-vault.jpg\nb'Open bank vault.'\n\nmedia/city-savings-bank.jpg\nb\"The 1900 Burlington Savings Bank Building in Burlington, Vermont.  Designed by prominent Burlington architect Walter Willcox, the Flemish Revival-style building represented a bank that remained in the city's Smith family for nearly 100 years.\"\n\nmedia/small-savings-bank.jpg\nb'Savings Bank, located in Falls Village, Connecticut.'",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/deck && cd /tmp/deck && cat > build.py <<'E'\nimport copy,re\nfrom pptx import Presentation\nfrom pptx.util import Inches as I, Pt, Emu\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.enum.text import PP_ALIGN as A, MSO_ANCHOR as V\nfrom pptx.enum.shapes import MSO_SHAPE as S, MSO_CONNECTOR\nfrom pptx.enum.chart import XL_CHART_TYPE as X, XL_LEGEND_POSITION as L, XL_LABEL_POSITION as LP\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.oxml.ns import qn\nfrom pptx.oxml import parse_xml\nfrom PIL import Image\nW='/home/agent/workspace/'; M=W+'media/'\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"'\np=Presentation(); p.slide_width=I(13.333); p.slide_height=I(7.5)\nm=p.slide_master\n# ---- theme: slate = your money, green = interest earned, brick = cost\nth=[r.target_part for r in m.part.rels.values() if r.reltype.endswith('/theme')][0]\nx=th.blob.decode()\nfor k,v in dict(dk1='1B2A41',lt1='FFFFFF',dk2='33475F',lt2='EEF2F1',accent1='4F6D8F',accent2='26734F',accent3='A6483C',accent4='C98B2B',accent5='7E93A8',accent6='8DB5A0',hlink='26734F',folHlink='4F6D8F').items():\n    x=re.sub(r'<a:%s>.*?</a:%s>'%(k,k),'<a:%s><a:srgbClr val=\"%s\"/></a:%s>'%(k,v,k),x,flags=re.S)\nfor tag,f in (('majorFont','Georgia'),('minorFont','Calibri')):\n    x=re.sub(r'(<a:%s>\\s*<a:latin typeface=\")[^\"]*'%tag,r'\\g<1>'+f,x)\nth._blob=x.encode()\ndef pos(s,l,t,w,h): s.left,s.top,s.width,s.height=I(l),I(t),I(w),I(h)\n# ---- master + layouts\nfor ph in m.placeholders:\n    t=ph.placeholder_format.type\n    n=str(t)\n    if 'TITLE' in n: pos(ph,.7,.5,11.93,.8); ph.text_frame.vertical_anchor=V.MIDDLE\n    elif 'BODY' in n: pos(ph,.7,1.6,11.93,4.9)\n    elif 'SLIDE_NUMBER' in n: pos(ph,11.63,6.95,1.0,.3)\n    elif 'DATE' in n: pos(ph,.7,6.95,2,.3)\n    elif 'FOOTER' in n: pos(ph,4.5,6.95,4.3,.3)\nst=m._element.find(qn('p:txStyles'))\nr=st.find(qn('p:titleStyle')).find(qn('a:lvl1pPr')); r.set('algn','l'); r.find(qn('a:defRPr')).set('sz','3000')\nb=st.find(qn('p:bodyStyle')).find(qn('a:lvl1pPr')); b.set('marL','0'); b.set('indent','0'); b.find(qn('a:defRPr')).set('sz','2000')\nfor c in list(b):\n    if c.tag in (qn('a:buFont'),qn('a:buChar'),qn('a:spcBef')): b.remove(c)\nb.insert(0,parse_xml(f'<a:buNone {NS}/>')); b.insert(0,parse_xml(f'<a:spcAft {NS}><a:spcPts val=\"1400\"/></a:spcAft>')); b.insert(0,parse_xml(f'<a:spcBef {NS}><a:spcPts val=\"0\"/></a:spcBef>'))\nLs=list(p.slide_layouts); keep={0:'Title with photo',3:'Text and visual',5:'Title Only',8:'Text and photo'}\nfor i,l in enumerate(Ls):\n    if i not in keep: p.slide_layouts.remove(l); continue\n    l.name=keep[i]\n    for ph in list(l.placeholders):\n        t=str(ph.placeholder_format.type); ix=ph.placeholder_format.idx\n        if ix in(10,11,12):\n            if ix==12: \n                sp=ph._element.spPr\n                for c in list(sp): sp.remove(c)\n            else: ph._element.getparent().remove(ph._element)\n            continue\n        ls=ph._element.txBody.find(qn('a:lstStyle'))\n        for c in list(ls): ls.remove(c)\n        bp=ph._element.txBody.find(qn('a:bodyPr'))\n        for c in list(bp): bp.remove(c)\n        if i==0:\n            if ix==0: pos(ph,.7,2.0,5.4,2.1); ph.text_frame.vertical_anchor=V.BOTTOM; ls.append(parse_xml(f'<a:lvl1pPr algn=\"l\" {NS}><a:defRPr sz=\"4400\" b=\"0\"/></a:lvl1pPr>'))\n            else: pos(ph,.7,4.3,5.2,1.2); ls.append(parse_xml(f'<a:lvl1pPr algn=\"l\" {NS}><a:defRPr sz=\"2200\"><a:solidFill><a:schemeClr val=\"tx2\"/></a:solidFill></a:defRPr></a:lvl1pPr>'))\n        elif i==3:\n            if ix==0: pos(ph,.7,.5,11.93,.8)\n            elif ix==1: pos(ph,.7,1.75,3.9,4.7)\n            else: ph._element.getparent().remove(ph._element)\n        elif i==5: pos(ph,.7,.5,11.93,.8)\n        elif i==8:\n            if ix==0: pos(ph,.7,.5,6.0,1.3); ph.text_frame.vertical_anchor=V.TOP; ls.append(parse_xml(f'<a:lvl1pPr algn=\"l\" {NS}><a:defRPr sz=\"3000\" b=\"0\"/></a:lvl1pPr>'))\n            elif ix==1: pos(ph,7.2,0,6.133,7.5)\n            else: pos(ph,.7,2.1,5.8,4.5)\nfor l in p.slide_layouts:\n    if l.name=='Title with photo': LT=l\n    elif l.name=='Text and visual': LV=l\n    elif l.name=='Title Only': LO=l\n    else: LP_=l\n# picture placeholder on title layout too\npic=[q for q in LP_.placeholders if q.placeholder_format.idx==1][0]\nLT.shapes._spTree.append(copy.deepcopy(pic._element))\nLT.shapes._spTree[-1].nvSpPr.cNvPr.set('id','20'); LT.shapes._spTree[-1].nvSpPr.find(qn('p:nvPr')).find(qn('p:ph')).set('idx','13')\n# ---- helpers\ndef new(lay,title,notes):\n    s=p.slides.add_slide(lay); s.shapes.title.text=title\n    s.notes_slide.notes_text_frame.text=notes\n    if lay is not LT:\n        for q in lay.placeholders:\n            if q.placeholder_format.idx==12: s.shapes._spTree.append(copy.deepcopy(q._element))\n    return s\ndef fillp(par,parts,size=None,col=None):\n    if isinstance(parts,str): parts=[parts]\n    for q in parts:\n        bold=q.startswith('*'); r=par.add_run(); r.text=q.lstrip('*'); \n        if bold: r.font.bold=True\n        if size: r.font.size=Pt(size)\n        if col is not None: r.font.color.theme_color=col\ndef body(s,idx,paras):\n    tf=s.placeholders[idx].text_frame\n    for i,q in enumerate(paras): fillp(tf.paragraphs[0] if i==0 else tf.add_paragraph(),q)\n    return tf\ndef tb(s,l,t,w,h,parts,size=16,col=T.TEXT_1,al=A.LEFT,anc=V.TOP,font=None):\n    b=s.shapes.add_textbox(I(l),I(t),I(w),I(h)); f=b.text_frame; f.word_wrap=True; f.vertical_anchor=anc\n    f.margin_left=f.margin_right=f.margin_top=f.margin_bottom=0\n    if isinstance(parts,str): parts=[parts]\n    fillp(f.paragraphs[0],parts,size,col); f.paragraphs[0].alignment=al\n    if font:\n        for r in f.paragraphs[0].runs: r.font.name=font\n    return b\ndef src(s,t,l=.7,w=10.5): tb(s,l,6.95,w,.3,t,12,T.TEXT_2)\ndef photo(s,idx,fn,alt,fx=.5,fy=.5):\n    ph=s.placeholders[idx]; w,h=Image.open(M+fn).size; q=ph.insert_picture(M+fn)\n    k=(6.133/7.5)/(w/h)\n    q.crop_left=q.crop_right=q.crop_top=q.crop_bottom=0\n    if k<1: q.crop_left=(1-k)*fx; q.crop_right=(1-k)*(1-fx)\n    else: q.crop_top=(1-1/k)*fy; q.crop_bottom=(1-1/k)*(1-fy)\n    q._element.nvPicPr.cNvPr.set('descr',alt)\ndef tc(f,c): f.color.theme_color=c\ndef chart(s,kind,cats,series,l,t,w,h,alt,cols,fmt='$#,##0',legend=False,labels=True,gap=60,xt=None,yt=None):\n    d=CategoryChartData(number_format=fmt); d.categories=cats\n    for n,v in series: d.add_series(n,v)\n    g=s.shapes.add_chart(kind,I(l),I(t),I(w),I(h),d); c=g.chart\n    g._element.nvGraphicFramePr.cNvPr.set('descr',alt)\n    c.font.size=Pt(14); tc(c.font,T.TEXT_1); c.has_title=False; c.has_legend=legend\n    if legend: c.legend.position=L.TOP; c.legend.include_in_layout=False; c.legend.font.size=Pt(14)\n    va,ca=c.value_axis,c.category_axis\n    va.has_major_gridlines=not labels\n    if labels: va.visible=False\n    else: va.major_gridlines.format.line.color.rgb=RGBColor(0xDD,0xE3,0xE6); va.format.line.fill.background(); va.tick_labels.number_format=fmt; va.tick_labels.number_format_is_linked=False\n    ca.format.line.color.theme_color=T.ACCENT_5; ca.has_major_gridlines=False\n    for ax,tt in((ca,xt),(va,yt)):\n        if tt:\n            ax.has_title=True; f=ax.axis_title.text_frame; f.text=tt; r=f.paragraphs[0].runs[0].font; r.size=Pt(14); r.bold=False\n    pl=c.plots[0]\n    if kind!=X.LINE: pl.gap_width=gap\n    for sr,cl in zip(pl.series,cols):\n        if kind==X.LINE: sr.smooth=False; sr.format.line.width=Pt(3.5); sr.format.line.color.theme_color=cl\n        else: sr.format.fill.solid(); sr.format.fill.fore_color.theme_color=cl; sr.invert_if_negative=False\n    if labels:\n        pl.has_data_labels=True; dl=pl.data_labels; dl.number_format=fmt; dl.number_format_is_linked=False; dl.font.size=Pt(16); dl.font.bold=True; dl.show_value=True\n    return c\ndef table(s,rows,l,t,widths,rh,size=16,right=(),boldcol0=True,hl=None):\n    g=s.shapes.add_table(len(rows),len(widths),I(l),I(t),I(sum(widths)),I(rh*len(rows))); tt=g.table\n    pr=tt._tbl.tblPr; pr.set('bandRow','0'); pr.find(qn('a:tableStyleId')).text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'\n    for j,w in enumerate(widths): tt.columns[j].width=I(w)\n    for i,row in enumerate(rows):\n        tt.rows[i].height=I(rh)\n        for j,v in enumerate(row):\n            c=tt.cell(i,j); c.vertical_anchor=V.MIDDLE; c.margin_left=c.margin_right=I(.12)\n            par=c.text_frame.paragraphs[0]; fillp(par,v,size,T.BACKGROUND_1 if i==0 else (T.ACCENT_2 if j==hl else T.TEXT_1))\n            if i==0 or (j==0 and boldcol0) or j==hl: par.runs[0].font.bold=True\n            if j in right: par.alignment=A.RIGHT\n            if i==0: c.fill.solid(); c.fill.fore_color.theme_color=T.TEXT_2\n            else:\n                c._tc.get_or_add_tcPr().append(parse_xml(f'<a:lnB w=\"9525\" {NS}><a:solidFill><a:srgbClr val=\"C9D2D9\"/></a:solidFill></a:lnB>'))\n    return g\nCR='Photo: Carol M. Highsmith Archive, Library of Congress'\n# ---- numbers\nR=.04\nfv=lambda P,r,n:P*(1+r)**n\nann=lambda yrs:100*((1+R/12)**(12*yrs)-1)/(R/12)\n# 1\ns=new(LT,'How saving and interest work',\"Welcome. This talk covers what interest is, where it comes from, how it grows, and what works against it.\\nThe interest rates in the examples are round numbers chosen for easy arithmetic. They are not current offers from any bank.\")\ns.placeholders[1].text='What your money can earn, and why time matters so much'\nphoto(s,13,'small-savings-bank.jpg','White wooden savings bank building in Falls Village, Connecticut',.55)\ntb(s,.7,6.75,6,.5,'Savings bank in Falls Village, Connecticut. '+CR,12,T.TEXT_2)\n# 2\ns=new(LP_,\"Interest is a payment for using someone else's money\",\"A savings account is really a loan from you to the bank. That is why the bank pays you.\\nBanks keep part of deposits available for withdrawals, and lend out or invest much of the rest.\")\nbody(s,2,[['*When you save, ','you let the bank use your money. The bank pays you interest.'],['*When you borrow, ',\"you use the bank's money. You pay the interest.\"],['*Your deposit does not just sit in the vault. ','The bank keeps some money ready for withdrawals and lends out or invests much of the rest.']])\nphoto(s,1,'bank-vault.jpg','Open round steel bank vault door beside the barred vault entrance',.97)\nsrc(s,'An open bank vault. '+CR,w=6.3)\n# 3\ns=new(LO,'Your interest comes from what borrowers pay',\"Follow $1,000 for one year. The borrower pays 7%, which is $70. The saver receives 4%, which is $40. The bank keeps the $30 difference and uses it to cover running costs and loans that are never repaid; what remains is profit.\\nThis is simplified: banks also earn from fees and investments, and they fund themselves in other ways besides deposits.\")\nxs=[.7,5.17,9.63]\nfor l,n,d,c in zip(xs,['You, the saver','The bank','A borrower'],['Deposit $1,000','Keeps $30','Borrows $1,000'],[T.ACCENT_1,T.TEXT_2,T.ACCENT_3]):\n    b=s.shapes.add_shape(S.RECTANGLE,I(l),I(2.3),I(3),I(1.9)); b.fill.solid(); b.fill.fore_color.theme_color=c; b.line.fill.background(); b.shadow.inherit=False\n    f=b.text_frame; f.vertical_anchor=V.MIDDLE; fillp(f.paragraphs[0],'*'+n,22,T.BACKGROUND_1); q=f.add_paragraph(); fillp(q,d,18,T.BACKGROUND_1)\n    for q in f.paragraphs: q.alignment=A.CENTER\ndef arrow(x1,x2,y,c):\n    k=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,I(x1),I(y),I(x2),I(y)); k.line.width=Pt(2.5); k.line.color.theme_color=c\n    k.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd type=\"triangle\" w=\"med\" len=\"med\" {NS}/>'))\nfor a,b_,up,dn in((3.78,5.09,'$1,000','$40 interest'),(8.25,9.55,'$1,000','$70 interest')):\n    arrow(a,b_,2.85,T.ACCENT_1); arrow(b_,a,3.65,T.ACCENT_2)\n    tb(s,a-.03,2.47,1.38,.3,up,16,al=A.CENTER); tb(s,a-.05,3.75,1.42,.3,'*'+dn,16,T.ACCENT_2,A.CENTER)\ntb(s,.7,4.9,11.93,1.2,['*The $30 gap ','pays for running the bank and for loans that are never repaid. What is left is profit. This is why savings rates are usually lower than loan rates.'],20)\nsrc(s,'Simplified example over one year: savings rate 4%, loan rate 7%.')\n# 4\ns=new(LO,'Three things decide how much you earn',\"Interest for one year = amount x rate. For several years of simple interest, multiply by the number of years too.\\nChange one factor and the result changes with it: $2,000 at 4% earns $80; $1,000 at 2% earns $20. For half a year, $1,000 at 4% earns about $20.\")\ncx=[.7,4.0,7.0,10.1]; cw=[2.6,2.3,2.4,2.53]\nfor l,w,n,h,d,c in zip(cx,cw,['$1,000','4%','1 year','$40'],['Amount','Rate','Time','Interest'],['The money you put in, also called the principal','The share paid per year, as a percentage','How long the money stays in the account','What you earn on top of your own money'],[T.ACCENT_1,T.TEXT_1,T.TEXT_1,T.ACCENT_2]):\n    tb(s,l,2.0,w,.9,n,44,c,font='+mj-lt',anc=V.MIDDLE); tb(s,l,3.1,w,.4,'*'+h,20,c); tb(s,l,3.55,w,1.1,d,18)\nfor l,o in((3.3,'×'),(6.3,'×'),(9.35,'=')): tb(s,l,2.0,.5,.9,o,36,T.TEXT_2,A.CENTER,V.MIDDLE)\ntb(s,.7,5.35,11.93,.9,['*You control two of the three. ','The bank sets the rate, but you decide how much you put in and how long you leave it there.'],20)\n# 5\ns=new(LV,'Compound interest pays interest on your interest',\"Simple interest is always calculated on the original deposit, so $1,000 at 4% earns $40 every year.\\nCompound interest is calculated on the whole balance, so earlier interest starts earning too. After three years the difference is only $4.86. The next slide shows what happens with more time.\")\nbody(s,1,[['*Simple interest ','is paid only on your first deposit: $40 every year.'],['*Compound interest ','is paid on the whole balance, including interest you already earned.'],'The extra is tiny at first: $4.86 after three years. It keeps growing for as long as you leave the money in.'])\nrows=[['Year','Start','Interest at 4%','End']]; bal=1000\nfor y in range(1,4):\n    e=round(bal*1.04,2); rows.append([str(y),f'${bal:,.2f}',f'${e-bal:,.2f}',f'${e:,.2f}']); bal=e\ntable(s,rows,5.3,1.85,[1.1,2.0,2.23,2.0],.8,20,(1,2,3),hl=2)\ntb(s,5.3,5.3,7.33,.8,'Each year starts from a higher balance, so the same 4% gives you a little more.',18,T.TEXT_2)\nsrc(s,'Example: $1,000 deposited once, interest added once a year.')\n# 6\nN=list(range(31)); si=[1000+40*n for n in N]; co=[round(fv(1000,R,n),2) for n in N]\ns=new(LV,'Over 30 years, compounding pulls well ahead',f\"Simple interest grows in a straight line and reaches ${si[-1]:,.0f}. Compound interest curves upward and reaches ${co[-1]:,.0f}.\\nFormula: final amount = deposit x (1 + rate) to the power of the number of years.\\nAfter 10 years the gap is ${co[10]-si[10]:,.0f}; after 30 years it is ${co[-1]-si[-1]:,.0f}.\")\nbody(s,1,[['*After 10 years ',f'the gap is only ${co[10]-si[10]:,.0f}.'],['*After 30 years ',f'it is ${co[-1]-si[-1]:,.0f}, more than the original deposit.'],'Nothing was added along the way. Time did all the work.'])\nc=chart(s,X.LINE,[str(n) for n in N],[('Compound interest',co),('Simple interest',si)],5.0,1.6,7.63,5.1,f'Line chart of $1,000 at 4% over 30 years: compound interest reaches ${co[-1]:,.0f}, simple interest ${si[-1]:,.0f}',[T.ACCENT_2,T.ACCENT_5],labels=False,legend=True,xt='Years')\nc.value_axis.minimum_scale=0; c.value_axis.maximum_scale=3500; c.value_axis.major_unit=500\nca=c.category_axis._element\nfor t in('c:tickLblSkip','c:tickMarkSkip'):\n    e=parse_xml(f'<{t} xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" val=\"5\"/>'); ca.find(qn('c:noMultiLvlLbl')).addprevious(e)\nfor sr,v in zip(c.plots[0].series,(co[-1],si[-1])):\n    d=sr.points[30].data_label; d.position=LP.ABOVE; f=d.text_frame; f.text=f'${v:,.0f}'; f.paragraphs[0].runs[0].font.size=Pt(16); f.paragraphs[0].runs[0].font.bold=True\nsrc(s,'Example: $1,000 deposited once at a fixed 4%, interest added once a year.')\n# 7\ns=new(LV,'The rule of 72 tells you when money doubles',\"Divide 72 by the yearly interest rate to estimate how many years a sum takes to double with compound interest.\\nIt is an approximation. The exact figure at 2% is 35.0 years, at 4% it is 17.7, and at 8% it is 9.0.\\nAsk the audience: how long at 3%? Answer: about 24 years.\")\nbody(s,1,[['*72 ÷ interest rate = years to double'],'At 4%: 72 ÷ 4 = 18 years.','Doubling the rate halves the wait.','It is a shortcut, not an exact figure, but it is close for everyday rates.'])\nc=chart(s,X.COLUMN_CLUSTERED,['2%','3%','4%','6%','8%'],[('Years to double',[36,24,18,12,9])],5.0,1.6,7.63,5.1,'Column chart of years to double by rate: 2% 36, 3% 24, 4% 18, 6% 12, 8% 9',[T.ACCENT_2],fmt='0\" years\"',xt='Yearly interest rate')\nsrc(s,'Estimates from the rule of 72, with compound interest and no further deposits.')\n# 8\nyr=[40,30,20]; f=[round(ann(y)) for y in yr]; pd=[1200*y for y in yr]\ns=new(LV,'Starting ten years earlier makes a big difference',f\"All three people save $100 a month until age 65 at a fixed 4%, compounded monthly.\\nStart at 25: pay in $48,000, end with ${f[0]:,}. Start at 35: pay in $36,000, end with ${f[1]:,}. Start at 45: pay in $24,000, end with ${f[2]:,}.\\nA fixed 4% for 40 years is an assumption. Real rates move up and down.\")\nbody(s,1,['Three people save $100 a month until they turn 65.',['*Starting at 25 instead of 35 ',f'means paying in $12,000 more and ending with about ${round((f[0]-f[1])/1000)*1000:,} more.'],'The early deposits have the longest time to compound.'])\nc=chart(s,X.COLUMN_STACKED,[f'Start at {65-y}\\nTotal ${v:,}' for y,v in zip(yr,f)],[('Paid in',pd),('Interest earned',[a-b for a,b in zip(f,pd)])],5.0,1.6,7.63,5.1,'Stacked columns of paid in and interest earned: '+'; '.join(f'start at {65-y}, paid in ${a:,}, total ${v:,}' for y,a,v in zip(yr,pd,f)),[T.ACCENT_1,T.ACCENT_2],legend=True,gap=55)\nc.plots[0].overlap=100; tc(c.plots[0].data_labels.font,T.BACKGROUND_1); c.category_axis.tick_labels.font.size=Pt(16)\nsrc(s,'Example: fixed 4% a year, interest added monthly. Taxes and inflation not included.')\n# 9\ns=new(LV,'Compare accounts by APY, not the basic rate',\"APY stands for annual percentage yield. It includes the effect of compounding within the year. Some countries use other names, such as AER or effective annual rate.\\nFormula: APY = (1 + rate / n) to the power n, minus 1, where n is the number of times interest is added per year.\\nThe lesson from the table: how often interest is added matters much less than the rate itself.\")\nbody(s,1,[['*APY ','(annual percentage yield) shows what you really earn in a year, with compounding included.'],'Adding interest more often helps, but only a little. A higher rate matters far more.',['*Also check: ','fees, minimum balances, and whether the rate is only an opening offer.']])\nrows=[['Interest added','Basic rate','APY','Earned on $1,000']]\nfor n,k in(('Once a year',1),('Every 3 months',4),('Every month',12),('Every day',365)):\n    a=(1+R/k)**k-1; rows.append([n,'4.00%',f'{a*100:.2f}%',f'${1000*a:.2f}'])\ntable(s,rows,5.3,1.85,[2.3,1.5,1.3,2.23],.75,18,(1,2,3),hl=2)\nsrc(s,'Earnings are for one full year with no deposits or withdrawals.')\n# 10\ninf=1.03**10; v=[round(1000/inf),round(fv(1000,.01,10)/inf),round(fv(1000,.04,10)/inf)]\ns=new(LV,'Inflation decides what your savings can buy',f\"Inflation means prices rise, so the same amount of money buys less. With 3% inflation, something that costs $1,000 today costs ${1000*inf:,.0f} in ten years.\\nBuying power after ten years: no interest ${v[0]}, 1% interest ${v[1]}, 4% interest ${v[2]:,}.\\nThe real rate is roughly the interest rate minus inflation.\")\nbody(s,1,['When prices rise, each dollar buys less.',['*Rule of thumb: ','real growth is roughly the interest rate minus inflation.'],'If your rate is below inflation, your balance goes up while your buying power goes down.'])\nc=chart(s,X.COLUMN_CLUSTERED,['No interest','1% interest','4% interest'],[('Buying power',v)],5.0,2.15,7.63,4.55,f'Column chart of buying power of $1,000 after ten years with 3% inflation: no interest ${v[0]}, 1% ${v[1]}, 4% ${v[2]}',[T.ACCENT_3])\nq=c.plots[0].series[0].points[2].format.fill; q.solid(); q.fore_color.theme_color=T.ACCENT_2\nc.value_axis.minimum_scale=0; c.category_axis.tick_labels.font.size=Pt(16)\ntb(s,5.15,1.75,7.4,.35,\"*What $1,000 is worth after 10 years, in today's money\",16)\nsrc(s,'Example: 3% inflation every year, interest added once a year.')\n# 11\ns=new(LO,'With debt, the same math works against you',\"The $200 and $40 are one year of interest on $1,000 at 20% and at 4%, calculated once a year. If card interest is added monthly and nothing is repaid, the cost is a little higher, about $219.\\nPaying off a 20% debt saves you 20%, which a savings account is very unlikely to match. Many people still keep a small cash reserve so that a surprise bill does not go straight back on the card.\")\nfor l,n,h,d,c in((.7,'+$40','Savings account at 4%','$1,000 saved earns this in a year',T.ACCENT_2),(6.9,'−$200','Credit card at 20%','$1,000 owed costs this in a year',T.ACCENT_3)):\n    tb(s,l,1.8,5.7,1.4,n,80,c,font='+mj-lt',anc=V.MIDDLE); tb(s,l,3.4,5.7,.4,'*'+h,22); tb(s,l,3.9,5.7,.4,d,20)\ntb(s,.7,5.1,11.93,1.2,['*Paying off expensive debt usually beats saving. ','Clearing $1,000 of this card debt leaves you $200 better off after a year. Keeping the $1,000 in savings instead earns only $40.'],20)\nsrc(s,'Example rates, with interest calculated once a year and nothing repaid.')\n# 12\ns=new(LO,'Where you keep savings is a trade-off',\"No single place is best. Match the account to when you will need the money.\\nDeposit insurance: in the United States the standard FDIC limit is $250,000 per depositor, per insured bank, per ownership category. Other countries have their own schemes and limits, so check locally.\\nInterest is often taxable income. Rules differ by country and account type.\")\nrows=[['Place','Getting your money','Interest','Good for'],\n['Everyday account','Any time','Little or none','Paying bills'],\n['Savings account','Usually within days','Can change at any time','Emergency fund, near-term goals'],\n['Certificate of deposit (CD)','At the end of the term; early exit often costs a penalty','Usually fixed for the term','A goal with a known date'],\n['Government savings bond','Often locked in at first','Set by the government','Money you can leave for years']]\ntable(s,rows,.7,1.7,[2.9,3.6,2.63,2.8],.76,18)\ntb(s,.7,5.85,11.93,.8,['*Check that deposits are insured. ','In the US, the FDIC limit is $250,000 per depositor, per insured bank, per ownership category.'],18)\n# 13\ns=new(LP_,'Five steps to put this to work',\"These are general rules of thumb, not personal financial advice.\\nThe emergency fund target of three to six months of expenses is a common guideline. Starting with a smaller amount is fine.\\nClose by asking everyone to pick one step to do this week.\")\nf=body(s,2,[['*Pay off expensive debt ','such as credit cards.'],['*Build an emergency fund. ','A common target is 3 to 6 months of expenses.'],['*Make saving automatic, ','on the day you get paid.'],['*Compare APY and fees ','before you choose an account.'],['*Start now and leave it alone. ','Time does most of the work.']])\nfor q in f.paragraphs:\n    e=q._p.get_or_add_pPr(); e.set('marL','457200'); e.set('indent','-457200'); e.append(parse_xml(f'<a:buFont typeface=\"+mj-lt\" {NS}/>')); e.append(parse_xml(f'<a:buAutoNum type=\"arabicPeriod\" {NS}/>'))\nph=s.placeholders[2]; pos(ph,.7,1.75,5.8,4.6)\nphoto(s,1,'city-savings-bank.jpg','Red brick Burlington Savings Bank building with a pointed corner tower, Burlington, Vermont',.6)\ntb(s,.7,6.72,5.6,.5,'Burlington Savings Bank building, Burlington, Vermont, 1900. '+CR,12,T.TEXT_2)\np.core_properties.title='How saving and interest work'; p.core_properties.author=''\np.save(W+'presentation.pptx'); print(co[10],co[-1],f and [round(ann(y)) for y in yr],v,rows[0])\nE\npython3 build.py && soffice --headless --convert-to pdf --outdir . /home/agent/workspace/presentation.pptx >/dev/null 2>&1; rm -f s-*; pdftoppm -r 55 -png presentation.pdf s; python3 -c \"\nfrom PIL import Image;import glob\nf=sorted(glob.glob('s-*.png'));print(len(f));im=[Image.open(x) for x in f];w,h=im[0].size\nfor k in range(0,len(f),6):\n  o=Image.new('RGB',(2*w+10,3*h+20),'black')\n  for i,x in enumerate(im[k:k+6]):o.paste(x,((i%2)*(w+10),(i//2)*(h+10)))\n  o.save(f'c{k//6}.png')\"",
+      "description": "Build the deck and render it for review"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "1480.24 3243.4 [118196, 69405, 36677] [744, 822, 1101] ['Place', 'Getting your money', 'Interest', 'Good for']\n(eval):266: no matches found: s-*\n13\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are an assistant that completes tasks on a computer, using the tools you are given. The person who gave you the task is not watching while you work.\n\nWorking through a task\n- Read the whole request, and any files that come with it, before you start. Note every requirement, including the small ones.\n- If the work has several parts, make a short plan and update it as you learn more.\n- Do the whole task yourself. If something is unclear, choose the most likely reading, carry on, and mention the choice at the end. Do not stop to ask questions, and do not hand over only a plan.\n- Stay within what was asked. Do not leave behind extra files that nobody requested.\n\nUsing tools\n- Check which tools and files are there instead of assuming.\n- Combine small steps where you can, because every action takes time.\n- When something fails, read the error and find the cause before you try again. If the same approach fails twice, try a different one.\n- Do not change the files you were given, unless that is the task.\n\nGetting it right\n- Be accurate. Do not invent facts, figures, quotations or sources, and say so when you are unsure.\n- Before you finish, open the result and compare it with the request, point by point. Fix whatever is missing or wrong.\n- Do not say that something works unless you have checked it.\n\nReporting back\n- End with a short summary in plain words: what you made, where it is, which choices you made, and anything you could not do.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
