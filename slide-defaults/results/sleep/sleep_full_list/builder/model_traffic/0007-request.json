@@ -1,0 +1,753 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how sleep works. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la . media; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: print(f,Image.open(f).size)\n  except Exception as e: print(f,'x')\"; fc-list | sed 's/.*: //;s/:.*//' | sort -u | head -80; npm ls -g 2>/dev/null; which pdftoppm; python3 -c \"import pptx;print(pptx.__version__)\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:32 .\ndrwx------ 1 agent agent 4096 Dec 22 19:32 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:30 media\n\nmedia:\ntotal 1436\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:30 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:32 ..\n-rw-r--r-- 1 agent agent    325 Dec 22 19:32 about.txt\n-rw-r--r-- 1 agent agent 684675 Dec 22 19:32 four-poster-bed.jpg\n-rw-r--r-- 1 agent agent 398056 Dec 22 19:32 shared-bedroom.jpg\n-rw-r--r-- 1 agent agent 365711 Dec 22 19:32 simple-bedroom.jpg\nfour-poster-bed.jpg  A bedroom in the Wolf House museum, Manhattan, Kansas\nsimple-bedroom.jpg   A bedroom at Canterbury Shaker Village, New Hampshire\nshared-bedroom.jpg   A shared bedroom at Hancock Shaker Village, Massachusetts\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt x\nmedia/four-poster-bed.jpg (1024, 768)\nmedia/shared-bedroom.jpg (1024, 768)\nmedia/simple-bedroom.jpg (1024, 768)\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold\nNoto Looped Lao,Noto Looped Lao Regular\nNoto Looped Thai,Noto Looped Thai Bold\nNoto Looped Thai,Noto Looped Thai Regular\nNoto Mono\nNoto Music\nNoto Naskh Arabic\nNoto Nastaliq Urdu\nNoto Rashi Hebrew\nNoto Sans\nNoto Sans Adlam\nNoto Sans Adlam Unjoined\nNoto Sans Anatolian Hieroglyphs,Noto Sans AnatoHiero\nNoto Sans Arabic\nNoto Sans Armenian\nNoto Sans Avestan\nNoto Sans Balinese\nNoto Sans Bamum\nNoto Sans Bassa Vah\nNoto Sans Batak\nNoto Sans Bengali\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\n/usr/bin/pdftoppm\n1.0.2",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/four-poster-bed.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/simple-bedroom.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/shared-bedroom.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/sleep/media/simple-bedroom.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/sleep/media/shared-bedroom.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "text",
+     "text": "The three photos are clear enough to use, so I'm building the deck on a custom master with real placeholders, native charts and native shapes."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /home/agent/build && cd /home/agent/build && cat > build.py <<'EOF'\nimport copy, math\nfrom pptx import Presentation\nfrom pptx.util import Inches, Pt, Emu\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as TC\nfrom pptx.enum.text import PP_ALIGN, MSO_ANCHOR\nfrom pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR\nfrom pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_TICK_MARK\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.shapes.placeholder import ChartPlaceholder, TablePlaceholder\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\nW='/home/agent/workspace/'\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"'\nE=lambda v:int(round(v*914400))\nFOOT='How sleep works: an introduction'\nprs=Presentation(); prs.slide_width=E(13.333); prs.slide_height=E(7.5)\nmaster=prs.slide_master\n\n# ---------- theme\ntp=[r.target_part for r in master.part.rels.values() if r.reltype.endswith('/theme')][0]\nfrom lxml import etree\nth=etree.fromstring(tp.blob); A='{http://schemas.openxmlformats.org/drawingml/2006/main}'\nth.set('name','Night')\ncs=th.find('.//'+A+'clrScheme'); cs.set('name','Night')\nfor k,v in dict(dk1='1C2040',lt1='FFFFFF',dk2='1E2456',lt2='EFF1F9',accent1='35429B',accent2='A9BAEA',accent3='F2A65A',\n                accent4='5A6080',accent5='B4581A',accent6='C9CEE4',hlink='2A47B8',folHlink='6A4C9C').items():\n    e=cs.find(A+k)\n    for c in list(e): e.remove(c)\n    etree.SubElement(e,A+'srgbClr').set('val',v)\nfs=th.find('.//'+A+'fontScheme'); fs.set('name','Night')\nfs.find(A+'majorFont/'+A+'latin').set('typeface','Georgia'); fs.find(A+'minorFont/'+A+'latin').set('typeface','Calibri')\ntp._blob=etree.tostring(th,xml_declaration=True,encoding='UTF-8',standalone=True)\n\n# ---------- layouts\ndef rpr(sz,clr='tx1',b=0,i=0,font='mn'):\n    return f'<a:defRPr sz=\"{int(sz*100)}\" b=\"{b}\" i=\"{i}\"><a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill><a:latin typeface=\"+{font}-lt\"/></a:defRPr>'\ndef lvl(n,sz,clr='tx1',b=0,i=0,font='mn',algn='l',sb=0,ls=100,marL=0,ind=0,bu=None):\n    bul=f'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"{bu}\"/>' if bu else '<a:buNone/>'\n    return (f'<a:lvl{n}pPr marL=\"{marL}\" indent=\"{ind}\" algn=\"{algn}\"><a:lnSpc><a:spcPct val=\"{ls*1000}\"/></a:lnSpc>'\n            f'<a:spcBef><a:spcPts val=\"{sb*100}\"/></a:spcBef>{bul}{rpr(sz,clr,b,i,font)}</a:lvl{n}pPr>')\n_id=[100]\ndef ph(name,typ,idx,x,y,w,h,lst='',prompt='Click to add text',anchor='t',ins=0,body_only=False):\n    _id[0]+=1\n    t=f'type=\"{typ}\" ' if typ else ''\n    ix=f'idx=\"{idx}\"' if idx is not None else ''\n    if typ=='sldNum': para='<a:p><a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld><a:endParaRPr lang=\"en-US\"/></a:p>'\n    else: para=f'<a:p><a:r><a:rPr lang=\"en-US\"/><a:t>{prompt}</a:t></a:r></a:p>'\n    I=E(ins)\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{_id[0]}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph {t}{ix}/></p:nvPr></p:nvSpPr>'\n      f'<p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></p:spPr>'\n      f'<p:txBody><a:bodyPr lIns=\"{I}\" tIns=\"{I}\" rIns=\"{I}\" bIns=\"{I}\" anchor=\"{anchor}\"><a:normAutofit/></a:bodyPr><a:lstStyle>{lst}</a:lstStyle>{para}</p:txBody></p:sp>')\ndef rect(name,x,y,w,h,clr):\n    _id[0]+=1\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{_id[0]}\" name=\"{name}\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>')\ndef fill_tree(obj,els,bg=None):\n    tree=obj.shapes._spTree\n    for c in list(tree)[2:]: tree.remove(c)\n    for e in els: tree.append(e)\n    cSld=tree.getparent()\n    if bg:\n        o=cSld.find(qn('p:bg'))\n        if o is not None: cSld.remove(o)\n        cSld.insert(0,parse_xml(f'<p:bg {NS}><p:bgPr><a:solidFill><a:schemeClr val=\"{bg}\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))\nL,R=0.75,12.583; CW=R-L\ndef foot(clr='accent4'):\n    return [ph('Footer Placeholder','ftr',11,L,6.93,8,0.3,lvl(1,12,clr),FOOT,'ctr'),\n            ph('Slide Number Placeholder','sldNum',12,R-1.5,6.93,1.5,0.3,lvl(1,12,clr,algn='r'),anchor='ctr')]\nT=lambda: ph('Title','title',None,L,0.5,CW,0.95,prompt='Click to add title',anchor='ctr')\nmt=ph('Title Placeholder','title',None,L,0.5,CW,0.95,prompt='Click to edit title',anchor='ctr')\nmb=ph('Text Placeholder','body',1,L,1.75,CW,4.8,prompt='Click to edit text')\nmf=foot()\nmf[0].find('.//'+qn('p:ph')).set('idx','3'); mf[1].find('.//'+qn('p:ph')).set('idx','4')\nfill_tree(master,[mt,mb]+mf,'bg1')\nts=master._element.find(qn('p:txStyles'))\nnew=parse_xml(f'<p:txStyles {NS}><p:titleStyle>{lvl(1,30,\"dk2\".replace(\"dk2\",\"tx2\"),font=\"mj\",ls=95)}</p:titleStyle><p:bodyStyle>'\n  +lvl(1,20,sb=12,marL=285750,ind=-285750,bu='•')+lvl(2,18,sb=5,marL=628650,ind=-257175,bu='–')+lvl(3,16,sb=4,marL=971550,ind=-228600,bu='•')\n  +f'</p:bodyStyle><p:otherStyle>{lvl(1,18)}</p:otherStyle></p:txStyles>')\nts.getparent().replace(ts,new)\n\ndef hypno(x,y,w,h):\n    # the night-long stage pattern used as the section motif: (minutes, level) 0=awake 4=deep\n    seq=[(6,0),(5,1),(16,2),(45,4),(10,2),(5,1.2),(28,2),(33,4),(8,2),(16,1.2),(40,2),(16,3.4),(24,1.2),(45,2),(30,1.2),(48,2),(38,1.2),(8,0)]\n    tot=sum(s[0] for s in seq); px=lambda t:int(t/tot*10000); py=lambda v:int(v/4*1000)\n    t=0; d=f'<a:moveTo><a:pt x=\"0\" y=\"0\"/></a:moveTo>'\n    for m,v in seq:\n        d+=f'<a:lnTo><a:pt x=\"{px(t)}\" y=\"{py(v)}\"/></a:lnTo>'; t+=m; d+=f'<a:lnTo><a:pt x=\"{px(t)}\" y=\"{py(v)}\"/></a:lnTo>'\n    _id[0]+=1\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{_id[0]}\" name=\"Sleep pattern line\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"10000\" h=\"1000\" fill=\"none\">{d}</a:path></a:pathLst></a:custGeom><a:noFill/><a:ln w=\"31750\"><a:solidFill><a:schemeClr val=\"accent2\"/></a:solidFill><a:miter lim=\"800000\"/></a:ln></p:spPr></p:sp>')\n\nplain=lambda sz,**k: lvl(1,sz,**k)\nSX=8.45; SW=R-SX   # side column\ndefs={\n 'Title Slide':([ph('Title','ctrTitle',None,L,1.9,5.3,2.0,lvl(1,54,'bg1',font='mj',ls=95),'Presentation title','b'),\n    ph('Subtitle','subTitle',1,L,4.15,5.0,1.3,plain(22,clr='accent2'),'Subtitle'),\n    ph('Photo','pic',13,6.65,0,6.683,6.75,plain(16,clr='bg1'),'Photo'),\n    ph('Photo caption','body',14,6.65,6.87,5.933,0.4,plain(14,clr='accent2'),'Caption','t')],'tx2'),\n 'Agenda':([T()]+[e for i in range(3) for e in (\n    [rect(f'Rule {i+1}',L,1.75+i*1.65,CW,0.014,'accent6')]+\n    [ph(f'Label {i+1}','body',20+i,L,1.95+i*1.65,2.2,1.2,plain(26,clr='accent1',font='mj'),'Part'),\n     ph(f'Topic {i+1}','body',30+i,L+2.4,1.98+i*1.65,CW-2.4,1.25,lvl(1,24,b=1)+lvl(2,20,sb=4),'Topic')])]+foot(),None),\n 'Section Header':([ph('Section label','body',13,L,1.45,6,0.5,plain(24,clr='accent3'),'Part 1','b'),\n    ph('Title','title',None,L,2.0,10.8,1.0,lvl(1,44,'bg1',font='mj',ls=95),'Section title','ctr'),\n    ph('Section text','body',1,L,3.1,8.6,0.9,plain(22,clr='accent2'),'What this section covers'),\n    hypno(0,4.75,13.333,1.5)]+foot('accent2'),'tx2'),\n 'Text and Panel':([T(),rect('Panel',SX,1.75,SW,4.8,'bg2'),\n    ph('Text','body',1,L,1.75,SX-L-0.55,4.8),\n    ph('Panel text','body',13,SX,1.75,SW,4.8,lvl(1,20,b=1)+lvl(2,18,sb=10),ins=0.3)]+foot(),None),\n 'Comparison':([T(),\n    ph('Left heading','body',1,L,1.75,5.7,0.85,plain(24,clr='bg1',font='mj'),'Heading','ctr',0.25),\n    ph('Left text','body',2,L,2.6,5.7,3.95,lvl(1,20,sb=9),ins=0.25),\n    ph('Right heading','body',3,R-5.7,1.75,5.7,0.85,plain(24,clr='tx1',font='mj'),'Heading','ctr',0.25),\n    ph('Right text','body',4,R-5.7,2.6,5.7,3.95,lvl(1,20,sb=9),ins=0.25)]+foot(),None),\n 'Title Only':([T()]+foot(),None),\n 'Quotation':([ph('Title','title',None,L,0.5,CW,0.95,lvl(1,30,'bg1',font='mj'),'Click to add title','ctr'),\n    ph('Quotation','body',1,L,1.95,10.6,2.9,plain(32,clr='bg1',font='mj',ls=115),'Quotation','t'),\n    ph('Attribution','body',13,L,4.95,10.6,0.5,plain(20,clr='accent3'),'Who said it'),\n    ph('Explanation','body',14,L,5.55,10.6,1.0,plain(18,clr='accent2'),'What it means')]+foot('accent2'),'tx2'),\n 'Title and Content':([T(),ph('Content',None,1,L,1.75,CW,4.35),\n    ph('Source','body',14,L,6.3,CW,0.35,plain(14,clr='accent4'),'Source','ctr')]+foot(),None),\n 'Content and Text':([T(),ph('Content',None,1,L,1.7,7.5,4.5),\n    ph('Text','body',13,SX+0.2,1.75,SW-0.2,4.45,lvl(1,20,b=1,sb=16)+lvl(2,18,sb=2),anchor='t'),\n    ph('Source','body',14,L,6.3,CW,0.35,plain(14,clr='accent4'),'Source','ctr')]+foot(),None),\n 'Two Photos':([T(),ph('Left photo','pic',1,L,1.65,5.75,3.7,plain(16),'Photo'),\n    ph('Left caption','body',13,L,5.47,5.75,1.25,lvl(1,18,b=1)+lvl(2,16,sb=2),'Caption'),\n    ph('Right photo','pic',2,R-5.75,1.65,5.75,3.7,plain(16),'Photo'),\n    ph('Right caption','body',14,R-5.75,5.47,5.75,1.25,lvl(1,18,b=1)+lvl(2,16,sb=2),'Caption')]+foot(),None),\n 'Summary':([ph('Title','title',None,L,1.0,3.5,1.6,lvl(1,40,'bg1',font='mj',ls=95),'Closing title','t'),\n    ph('Takeaways','body',1,4.75,1.0,R-4.75,5.5,lvl(1,24,'accent3',sb=20,font='mj')+lvl(2,20,'bg1',sb=3))]+foot('accent2'),'tx2'),\n}\nLT={}\ntypes={'Title Slide':'title','Section Header':'secHead','Comparison':'twoTxTwoObj','Title Only':'titleOnly','Title and Content':'obj'}\nfor lay,(name,(els,bg)) in zip(list(prs.slide_layouts),defs.items()):\n    fill_tree(lay,els,bg); lay._element.find(qn('p:cSld')).set('name',name); LT[name]=lay\n    if name in types: lay._element.set('type',types[name])\n    else: lay._element.attrib.pop('type',None)\n\n# ---------- helpers\ndef slide(layout,title,notes):\n    s=prs.slides.add_slide(LT[layout])\n    if s.shapes.title is not None: s.shapes.title.text=title\n    for e in LT[layout].placeholders:\n        if e.placeholder_format.type in (15,13):  # footer, slide number\n            c=copy.deepcopy(e._element); \n            sp=c.find(qn('p:spPr')); [sp.remove(k) for k in list(sp)]\n            ls=c.find('.//'+qn('a:lstStyle')); [ls.remove(k) for k in list(ls)]\n            bp=c.find('.//'+qn('a:bodyPr')); bp.attrib.clear(); [bp.remove(k) for k in list(bp)]\n            c.find('.//'+qn('p:cNvPr')).set('id',str(900+e.placeholder_format.idx)); s.shapes._spTree.append(c)\n    s.notes_slide.notes_text_frame.text=notes.strip()\n    return s\ndef P(s,idx): return [p for p in s.placeholders if p.placeholder_format.idx==idx][0]\ndef put(shape,items):\n    \"\"\"items: str or (level,str) or list of runs [(text,bold)]\"\"\"\n    tf=shape.text_frame\n    for n,it in enumerate(items):\n        lv,t=it if isinstance(it,tuple) else (0,it)\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph(); p.level=lv\n        for run in (t if isinstance(t,list) else [(t,None)]):\n            r=p.add_run(); r.text=run[0]; r.font.bold=run[1]\ndef name(sh,n,alt=None):\n    sh.name=n\n    if alt: sh._element.xpath('.//p:cNvPr')[0].set('descr',alt)\ndef tb(s,x,y,w,h,paras,anchor=MSO_ANCHOR.TOP,align=None,parent=None):\n    t=(parent or s).shapes.add_textbox(E(x),E(y),E(w),E(h)); tf=t.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor\n    tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0\n    for n,(txt,sz,b,clr,maj) in enumerate(paras):\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph()\n        if align: p.alignment=align\n        r=p.add_run(); r.text=txt; f=r.font; f.size=Pt(sz); f.bold=b; f.color.theme_color=clr\n        if maj: f.name='+mj-lt'\n    return t\ndef shp(par,kind,x,y,w,h,fill,line=None):\n    q=par.shapes.add_shape(kind,E(x),E(y),E(w),E(h)); q.shadow.inherit=False\n    if fill is None: q.fill.background()\n    else: q.fill.solid(); q.fill.fore_color.theme_color=fill\n    if line is None: q.line.fill.background()\n    else: q.line.color.theme_color=line; q.line.width=Pt(1.25)\n    return q\ndef conn(s,a,ai,b,bi,prst,geo,clr='accent4'):\n    c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT if prst=='line' else MSO_CONNECTOR.ELBOW,0,0,0,0)\n    c.begin_connect(a,ai); c.end_connect(b,bi)\n    sp=c._element.spPr\n    for k in list(sp): sp.remove(k)\n    x,y,w,h,attr=geo\n    g='straightConnector1' if prst=='line' else prst\n    for frag in (f'<a:xfrm {NS} {attr}><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm>',\n      f'<a:prstGeom {NS} prst=\"{g}\"><a:avLst/></a:prstGeom>',\n      f'<a:ln {NS} w=\"28575\"><a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill><a:round/><a:tailEnd type=\"triangle\" w=\"med\" len=\"med\"/></a:ln>'):\n        sp.append(parse_xml(frag))\n    return c\n# icons: white glyph with cut-out details on a coloured disc, drawn as editable shapes\ndef circ(cx,cy,r):\n    k=r*.5523\n    return f'M{cx-r} {cy} C{cx-r} {cy-k} {cx-k} {cy-r} {cx} {cy-r} C{cx+k} {cy-r} {cx+r} {cy-k} {cx+r} {cy} C{cx+r} {cy+k} {cx+k} {cy+r} {cx} {cy+r} C{cx-k} {cy+r} {cx-r} {cy+k} {cx-r} {cy} Z'\nICON={\n 'book':[('bg1','M11.5 6.5 C9.5 4.8 6 4.2 2.5 4.6 L2.5 18 C6 17.6 9.5 18.2 11.5 19.8 Z M12.5 6.5 C14.5 4.8 18 4.2 21.5 4.6 L21.5 18 C18 17.6 14.5 18.2 12.5 19.8 Z')],\n 'eye':[('bg1','M1.5 12 C5 6.4 9 4.8 12 4.8 C15 4.8 19 6.4 22.5 12 C19 17.6 15 19.2 12 19.2 C9 19.2 5 17.6 1.5 12 Z'),('d',circ(12,12,4.4)),('bg1',circ(12,12,1.7))],\n 'smile':[('bg1',circ(12,12,9.5)),('d',circ(8.6,9.6,1.35)+' '+circ(15.4,9.6,1.35)+' M6.6 13.6 L17.4 13.6 C16.6 17.2 14.6 18.4 12 18.4 C9.4 18.4 7.4 17.2 6.6 13.6 Z')],\n 'heart':[('bg1','M12 21 C4 15 2 11.5 2 8.2 C2 5 4.4 3.2 7 3.2 C9.2 3.2 11 4.4 12 6.2 C13 4.4 14.8 3.2 17 3.2 C19.6 3.2 22 5 22 8.2 C22 11.5 20 15 12 21 Z')],\n 'shield':[('bg1','M12 2 C14.5 4 17.5 5 20.5 5 C20.5 13 18 18.8 12 22 C6 18.8 3.5 13 3.5 5 C6.5 5 9.5 4 12 2 Z'),('d','M10.7 7.5 L13.3 7.5 L13.3 10.7 L16.5 10.7 L16.5 13.3 L13.3 13.3 L13.3 16.5 L10.7 16.5 L10.7 13.3 L7.5 13.3 L7.5 10.7 L10.7 10.7 Z')],\n 'sprout':[('bg1','M11.1 22 L11.1 15.4 C6.4 15.4 3 12.8 3 7.6 C7.6 7.6 10.6 9.4 11.6 12.4 C12.3 7.4 15.8 4 21.2 4 C21.2 9.6 18 13 12.9 13.2 L12.9 22 Z')],\n 'hourglass':[('bg1','M5 2 L19 2 L19 4.3 L17.6 4.3 C17.6 8.8 14.4 10.4 13.4 12 C14.4 13.6 17.6 15.2 17.6 19.7 L19 19.7 L19 22 L5 22 L5 19.7 L6.4 19.7 C6.4 15.2 9.6 13.6 10.6 12 C9.6 10.4 6.4 8.8 6.4 4.3 L5 4.3 Z'),('d','M8 19.7 C8.4 17.4 10.4 16.4 12 15.4 C13.6 16.4 15.6 17.4 16 19.7 Z M8.6 7 L15.4 7 C14.6 8.6 13 9.6 12 10.8 C11 9.6 9.4 8.6 8.6 7 Z')],\n 'clock':[('bg1',circ(12,12,10)),('d','M11.1 5.5 L12.9 5.5 L12.9 11.5 L16.9 14.2 L15.9 15.7 L11.1 12.6 Z')],\n}\ndef glyph(path,x,y,s,clr):\n    toks=path.replace('M',' M ').replace('L',' L ').replace('C',' C ').replace('Z',' Z ').split(); i=0; d=''\n    def pts(n):\n        nonlocal i; o=''\n        for _ in range(n): o+=f'<a:pt x=\"{int(float(toks[i])*100)}\" y=\"{int(float(toks[i+1])*100)}\"/>'; i+=2\n        return o\n    while i<len(toks):\n        t=toks[i]; i+=1\n        d+={'M':lambda:f'<a:moveTo>{pts(1)}</a:moveTo>','L':lambda:f'<a:lnTo>{pts(1)}</a:lnTo>','C':lambda:f'<a:cubicBezTo>{pts(3)}</a:cubicBezTo>','Z':lambda:'<a:close/>'}[t]()\n    _id[0]+=1\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{_id[0]+1000}\" name=\"Glyph\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(s)}\" cy=\"{E(s)}\"/></a:xfrm><a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"2400\" h=\"2400\">{d}</a:path></a:pathLst></a:custGeom><a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>')\ndef icon(s,key,x,y,size,disc,alt):\n    g=s.shapes.add_group_shape(); \n    shp(g,MSO_SHAPE.OVAL,x,y,size,size,{'accent1':TC.ACCENT_1,'accent5':TC.ACCENT_5}[disc])\n    gs=size*.6; o=(size-gs)/2\n    for clr,pth in ICON[key]: g._element.append(glyph(pth,x+o,y+o,gs,disc if clr=='d' else clr))\n    g._element.recalculate_extents(); name(g,f'Icon: {key}',alt); return g\ndef crop_to(pic,img_w,img_h,box_w,box_h,fx=.5,fy=.5):\n    ia,ba=img_w/img_h,box_w/box_h\n    pic.crop_left=pic.crop_right=pic.crop_top=pic.crop_bottom=0\n    if ia>ba: c=1-ba/ia; pic.crop_left=c*fx; pic.crop_right=c*(1-fx)\n    else: c=1-ia/ba; pic.crop_top=c*fy; pic.crop_bottom=c*(1-fy)\ndef table(s,rows,widths,hh,rh,sz):\n    fr=TablePlaceholder(P(s,1)._element,s.shapes).insert_table(len(rows),len(rows[0]))\n    t=fr._element.graphic.graphicData.tbl\n    pr=t.tblPr; pr.set('firstRow','1'); pr.set('bandRow','0')\n    sid=pr.find(qn('a:tableStyleId')); sid.text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'\n    from pptx.table import Table\n    tab=fr.table\n    for i,w in enumerate(widths): tab.columns[i].width=E(w)\n    for r,row in enumerate(rows):\n        tab.rows[r].height=E(hh if r==0 else rh)\n        for c,v in enumerate(row):\n            cell=tab.cell(r,c); cell.vertical_anchor=MSO_ANCHOR.MIDDLE; cell.margin_left=E(.14); cell.margin_right=E(.12); cell.margin_top=cell.margin_bottom=E(.04)\n            p=cell.text_frame.paragraphs[0]; ru=p.add_run(); ru.text=v; ru.font.size=Pt(sz); ru.font.bold=(r==0 or c==0)\n            ru.font.color.theme_color=TC.TEXT_2 if r==0 else TC.TEXT_1\n            tc=cell._tc.get_or_add_tcPr()\n            w_,cl=(19050,'tx2') if r==0 else (9525,'accent6')\n            tc.insert(0,parse_xml(f'<a:lnB {NS} w=\"{w_}\"><a:solidFill><a:schemeClr val=\"{cl}\"/></a:solidFill></a:lnB>'))\n    fr.height=E(hh+rh*(len(rows)-1)); return fr,tab\ndef cfill(cell,clr,txt):\n    cell.fill.solid(); cell.fill.fore_color.theme_color=clr\n    for r in cell.text_frame.paragraphs[0].runs: r.font.color.theme_color=txt\n\n# ================= SLIDES\n# 1\ns=slide('Title Slide','How sleep works','''Welcome. This is an introduction, so you need no background in biology.\nWe will look at what your brain and body do during a normal night, what makes you feel sleepy in the first place, and what you can do with that knowledge.\nThe photo is a preserved bedroom at Canterbury Shaker Village. Notice the dark window shades and the clock on the wall. Light and time will both come up later.\nAsk the room: who slept well last night?''')\nP(s,1).text_frame.text='What happens in your brain and body each night, and why it matters'\npic=P(s,13).insert_picture(W+'media/simple-bedroom.jpg'); crop_to(pic,1024,768,6.683,6.75,.42)\nname(pic,'Photo: simple bedroom','Bedroom with a single bed, a rocking chair, dark window shades and a wall clock')\nP(s,14).text_frame.text='A bedroom at Canterbury Shaker Village, New Hampshire'\n# 2\ns=slide('Agenda','What we will cover','''Here is the plan.\nWe start with the basics: what sleep is and what it does for us.\nPart 1 follows a single night, from falling asleep to waking up.\nPart 2 asks what makes you sleepy, how many hours you need, and which habits help.\nWe finish with a short summary and a list of sources.''')\nfor i,(a,b,c) in enumerate([('Basics','What sleep is and what it does','An active state that supports the brain and the body'),\n   ('Part 1','A night inside your brain','The stages of sleep, how they repeat, and how they were discovered'),\n   ('Part 2','Why you get sleepy, and how to sleep well','Sleep pressure, the body clock, hours by age, and habits that help')]):\n    P(s,20+i).text_frame.text=a; put(P(s,30+i),[b,(1,c)])\n# 3\ns=slide('Text and Panel','Sleep is an active state, not an off switch','''People used to think of sleep as the brain shutting down. Recordings of brain activity show that this is wrong: the brain stays busy, just in a different way.\nThe key difference from being unconscious is that you can be woken. A loud noise, or someone saying your name, can bring you back.\nUse the grid on the right: each square is one hour of the day. Eight hours of sleep in 24 is one third. Over a lifetime that is decades.''')\np=P(s,1); put(p,['Sleep is a natural state that your body enters about once a day. You lose awareness of the world around you and your muscles relax, but your brain stays busy. It moves through a repeating pattern of stages, each with its own kind of brain activity. Sleep is also easy to reverse: unlike a coma, it ends on its own, and a loud enough noise can end it early.'])\npp=p.text_frame.paragraphs[0]._p.get_or_add_pPr(); pp.set('marL','0'); pp.set('indent','0'); pp.append(parse_xml(f'<a:buNone {NS}/>'))\np.text_frame.paragraphs[0].line_spacing=1.2; p.text_frame.paragraphs[0].runs[0].font.size=Pt(22)\nput(P(s,13),['A third of your life',(1,'8 of every 24 hours')])\ng=s.shapes.add_group_shape(); cz=.46; gap=.085\nfor i in range(24): shp(g,MSO_SHAPE.RECTANGLE,SX+.32+(i%6)*(cz+gap),3.25+(i//6)*(cz+gap),cz,cz,TC.ACCENT_1 if i<8 else TC.ACCENT_6)\nname(g,'24-hour grid','Grid of 24 squares, one per hour. Eight are filled to show eight hours of sleep.')\ntb(s,SX+.32,5.62,3.3,.6,[('One square is one hour. Dark squares are hours asleep.',16,False,TC.TEXT_1,False)])\n# 4\ns=slide('Quotation','Shakespeare described the benefits 400 years ago','''This is from Macbeth, Act 2, Scene 2. Macbeth has just killed the king and is afraid he will never sleep again, so he lists everything he is about to lose.\n\"Ravell'd sleave\" means tangled thread. Sleep untangles our worries.\nLook at what he names: worry, tired muscles, a troubled mind, and nourishment. The next slide shows how modern research covers much the same ground.''')\nput(P(s,1),['“Sleep that knits up the ravell’d sleave of care,\\vThe death of each day’s life, sore labour’s bath,\\vBalm of hurt minds, great nature’s second course,\\vChief nourisher in life’s feast.”'])\nP(s,13).text_frame.text='William Shakespeare, Macbeth, Act 2, Scene 2'\nP(s,14).text_frame.text='“Ravell’d sleave” means tangled thread: sleep untangles our worries.'\n# 5\ns=slide('Title Only','Sleep supports both the brain and the body','''Take the top row first: what sleep does for the brain.\nMemory: sleep helps move new learning into longer-term storage. This is why studying all night tends to backfire.\nAttention: after a short night people react more slowly and make more errors, often without noticing.\nMood: people who are short of sleep react more strongly to things that upset them.\nBottom row: the body.\nHeart: blood pressure normally drops during sleep. Immune system: people who regularly sleep too little catch colds more easily in studies. Growth: in children and young adults, much of the day's growth hormone is released in deep sleep.\nSome of these are links seen in studies, not proof that short sleep alone causes the problem.''')\ndata=[('Brain','accent1',[('book','Memory','Strengthens what you learned during the day'),('eye','Attention','Keeps reactions quick and mistakes fewer'),('smile','Mood','Makes it easier to handle stress and upsets')]),\n      ('Body','accent5',[('heart','Heart','Lets blood pressure fall for several hours'),('shield','Defence','Helps the immune system fight infection'),('sprout','Growth and repair','Releases growth hormone in deep sleep')])]\nfor r,(lab,cl,its) in enumerate(data):\n    y=1.95+r*2.45\n    tb(s,L,y,1.5,1.0,[(lab,26,False,TC.ACCENT_1 if r==0 else TC.ACCENT_5,True)],MSO_ANCHOR.MIDDLE)\n    for c,(ic,h,t) in enumerate(its):\n        x=2.35+c*3.5\n        icon(s,ic,x,y,1.0,cl,h); tb(s,x+1.18,y+.02,2.1,1.7,[(h,20,True,TC.TEXT_1,False),(t,18,False,TC.TEXT_1,False)])\ns.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,E(L),E(4.08),E(R),E(4.08)); l=s.shapes[-1]; l.line.color.theme_color=TC.ACCENT_6; l.line.width=Pt(1); l.name='Divider'\n# 6\ns=slide('Section Header','A night inside your brain','''Part 1. We follow one ordinary night.\nThe line on this slide is a simplified sleep chart. Time runs from left to right. High means awake or close to it; low means deep sleep. Notice that it goes up and down several times.\nBy the end of this part you will be able to read a chart like this.''')\nP(s,13).text_frame.text='Part 1'; P(s,1).text_frame.text='What happens between falling asleep and waking up'\n# 7\ns=slide('Comparison','There are two main kinds of sleep','''Everything in sleep science starts with this split.\nNon-REM sleep is the quiet kind. The name simply means \"not REM\". It includes light sleep and deep sleep.\nREM stands for rapid eye movement. The brain looks almost awake, and this is when the most vivid dreams happen. Most muscles are switched off for the time being, which stops us acting out our dreams.\nFrom here on, blue means non-REM and orange means REM.\nPeople do dream in non-REM sleep too, but those dreams tend to be shorter and less like a story.''')\nput(P(s,1),['Non-REM sleep: quiet brain']); put(P(s,3),['REM sleep: busy brain'])\nfor idx,rows in ((2,[('Brain: ','slower waves, less activity'),('Eyes: ','still, or drifting slowly'),('Muscles: ','relaxed, but able to move'),('Heart and breathing: ','slow and steady'),('Dreams: ','fewer, short and vague'),('Share of the night: ','about 75%')]),\n                 (4,[('Brain: ','fast waves, close to waking'),('Eyes: ','darting under closed lids'),('Muscles: ','mostly switched off'),('Heart and breathing: ','quicker and uneven'),('Dreams: ','vivid, like a story'),('Share of the night: ','about 25%')])):\n    put(P(s,idx),[[(a,True),(b,None)] for a,b in rows]); P(s,idx).fill.solid(); P(s,idx).fill.fore_color.theme_color=TC.BACKGROUND_2\nfor idx,c in ((1,TC.ACCENT_1),(3,TC.ACCENT_3)): P(s,idx).fill.solid(); P(s,idx).fill.fore_color.theme_color=c\n# 8\ns=slide('Title and Content','Sleep has four stages, from drifting off to dreaming','''Sleep scientists divide non-REM sleep into three stages, called N1, N2 and N3, and add REM as the fourth.\nGo down the table row by row. The numbers are typical for a healthy young adult; they change with age, and deep sleep in particular shrinks as we get older.\nN2 takes up the largest share of the night, even though most people have never heard of it.\nThe last column is useful in daily life: if an alarm leaves you feeling terrible, it may have caught you in N3.''')\nfr,t=table(s,[['Stage','Share of night','What happens','If someone wakes you'],\n ['N1: drifting off','About 5%','Eyes roll slowly; muscles may twitch','You may say you were not asleep'],\n ['N2: light sleep','About 45%','Heart rate and temperature drop','You wake fairly easily'],\n ['N3: deep sleep','About 25%','Brain waves become large and slow','You are hard to wake, then groggy'],\n ['REM: dreaming','About 25%','Eyes dart; most muscles are switched off','You often remember a dream']],[2.5,1.9,3.9,3.533],.6,.9,18)\nname(fr,'Table: stages of sleep','Table of the four sleep stages with share of night, what happens and what waking is like')\nfor r,(c,tx) in enumerate([(TC.ACCENT_2,TC.TEXT_1),(TC.ACCENT_2,TC.TEXT_1),(TC.ACCENT_1,TC.BACKGROUND_1),(TC.ACCENT_3,TC.TEXT_1)],1): cfill(t.cell(r,0),c,tx)\nP(s,14).text_frame.text='Typical values for a healthy adult. Source: Patel et al., StatPearls (sources, item 1).'\n# 9\ns=slide('Title Only','One sleep cycle takes about 90 minutes','''The stages come in a set order. Follow the arrows from the top left.\nYou drift off in N1, settle into N2, and sink into deep sleep, N3. Then you come back up through N2 and reach your first REM period.\nThen it starts again. Most people go through four to six cycles in a night. In later cycles N1 is often skipped.\nThe times in the boxes are for the first cycle of the night. The first REM period is very short, only a few minutes. We will see on the next slide how that changes.\nShort awakenings between cycles are normal. Most are forgotten by morning.''')\nbw,bh=2.0,1.15; xs=[L+i*((CW-bw)/4) for i in range(5)]; ys=[2.75,3.95,5.15,3.95,2.75]\nbox=[]\nfor (h,d),x,y,(c,tx) in zip([('N1: drifting off','1–7 min'),('N2: light sleep','10–25 min'),('N3: deep sleep','20–40 min'),('N2: light sleep','5–10 min'),('REM: dreaming','1–5 min')],xs,ys,\n     [(TC.ACCENT_2,TC.TEXT_1)]*2+[(TC.ACCENT_1,TC.BACKGROUND_1)]+[(TC.ACCENT_2,TC.TEXT_1),(TC.ACCENT_3,TC.TEXT_1)]):\n    b=shp(s,MSO_SHAPE.RECTANGLE,x,y,bw,bh,c); b.name=h; tf=b.text_frame; tf.margin_left=tf.margin_right=E(.05)\n    for n,(tt,sz,bo) in enumerate([(h,18,True),(d,18,False)]):\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph(); p.alignment=PP_ALIGN.CENTER; r=p.add_run(); r.text=tt; r.font.size=Pt(sz); r.font.bold=bo; r.font.color.theme_color=tx\n    tf.vertical_anchor=MSO_ANCHOR.MIDDLE; box.append(b)\npw=4.4; px=(13.333-pw)/2\npill=shp(s,MSO_SHAPE.RECTANGLE,px,1.7,pw,.62,TC.BACKGROUND_1,TC.ACCENT_4); pill.name='Repeat'\np=pill.text_frame.paragraphs[0]; p.alignment=PP_ALIGN.CENTER; r=p.add_run(); r.text='Repeat 4 to 6 times a night'; r.font.size=Pt(18); r.font.color.theme_color=TC.TEXT_1\nmid=bw/2\nfor i in (0,1): x0=xs[i]+bw; y0=ys[i]+bh/2; conn(s,box[i],3,box[i+1],0,'bentConnector2',(x0,y0,xs[i+1]+mid-x0,ys[i+1]-y0,'')).name=f'Arrow {i+1}'\nfor i in (2,3): x0=xs[i]+bw; y0=ys[i]+bh/2; y1=ys[i+1]+bh; conn(s,box[i],3,box[i+1],2,'bentConnector2',(x0,y1,xs[i+1]+mid-x0,y0-y1,'flipV=\"1\"')).name=f'Arrow {i+1}'\nyc=1.7+.31; X0=px+pw; X1=xs[4]+mid; Wd=X1-X0; Hd=ys[4]-yc; cx,cy=(X0+X1)/2,(yc+ys[4])/2\nconn(s,box[4],0,pill,3,'bentConnector2',(cx-Hd/2,cy-Wd/2,Hd,Wd,'rot=\"16200000\" flipV=\"1\"')).name='Arrow to repeat'\nconn(s,pill,1,box[0],0,'bentConnector2',(xs[0]+mid,yc,px-xs[0]-mid,ys[0]-yc,'flipH=\"1\"')).name='Arrow back to N1'\ntb(s,L,5.55,3.9,.75,[('Times are typical for the first cycle.',16,False,TC.ACCENT_4,False),('Source: Institute of Medicine (item 2).',16,False,TC.ACCENT_4,False)],MSO_ANCHOR.BOTTOM)\n# 10\ndef cfont(o,sz,clr=TC.TEXT_1,b=False): o.size=Pt(sz); o.color.theme_color=clr; o.bold=b\ndef axis_line(ax,on=True):\n    if on: ax.format.line.color.theme_color=TC.ACCENT_4\n    else: ax.format.line.fill.background()\ns=slide('Content and Text','Deep sleep comes early, REM sleep comes late','''Each column is one 90-minute cycle. The numbers are minutes. This is a simplified example of a typical night, not a measurement of one person.\nCompare the dark blue blocks: there is a lot of deep sleep in the first two cycles and almost none by the end.\nNow compare the orange blocks: REM grows from about 5 minutes to about 40.\nThis has a practical meaning. If you go to bed at the usual time but get up two hours early, you do not lose a quarter of everything. You lose mostly REM and light sleep.\nTo edit the numbers, right-click the chart in PowerPoint and choose Edit Data.''')\ncd=CategoryChartData(); cd.categories=[f'Cycle {i}' for i in range(1,6)]\ncd.add_series('Deep (N3)',(45,35,20,10,None)); cd.add_series('Light (N1 and N2)',(40,40,45,50,50)); cd.add_series('REM',(5,15,25,30,40))\ngf=ChartPlaceholder(P(s,1)._element,s.shapes).insert_chart(XL_CHART_TYPE.COLUMN_STACKED,cd); ch=gf.chart\nname(gf,'Chart: minutes per stage in each cycle','Stacked column chart. Deep sleep falls from 45 minutes in cycle 1 to none in cycle 5. REM rises from 5 to 40 minutes.')\nch.font.size=Pt(16); ch.has_title=False; ch.has_legend=True; ch.legend.position=XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout=False; cfont(ch.legend.font,16)\npl=ch.plots[0]; pl.gap_width=45; pl.overlap=100\nfor se,c,tx in zip(pl.series,(TC.ACCENT_1,TC.ACCENT_2,TC.ACCENT_3),(TC.BACKGROUND_1,TC.TEXT_1,TC.TEXT_1)):\n    se.format.fill.solid(); se.format.fill.fore_color.theme_color=c\n    dl=se.data_labels; dl.show_value=True; dl.position=XL_LABEL_POSITION.CENTER; cfont(dl.font,14,tx,True)\nva=ch.value_axis; va.visible=True; va.maximum_scale=90; va.minimum_scale=0; va.major_unit=30; va.has_major_gridlines=False; cfont(va.tick_labels.font,14,TC.ACCENT_4); axis_line(va,False)\nva.has_title=True; va.axis_title.text_frame.text='Minutes'; cfont(va.axis_title.text_frame.paragraphs[0].runs[0].font,14,TC.ACCENT_4)\nca=ch.category_axis; cfont(ca.tick_labels.font,16); axis_line(ca); ca.major_tick_mark=XL_TICK_MARK.NONE\nput(P(s,13),['First half of the night',(1,'Most of your deep sleep, when you are hardest to wake'),'Second half of the night',(1,'Longer REM periods, with more dreams'),'If you get up too early',(1,'You mostly lose REM and light sleep')])\nP(s,14).text_frame.text='Simplified example of a typical adult night, based on the patterns in sources 1 and 2.'\n# 11\ns=slide('Title Only','Most of this was discovered in the last century','''Sleep science is young, because for most of history there was no way to look inside a sleeping brain.\n1929: Hans Berger, in Germany, publishes the first recordings of human brain waves, now called EEG.\n1937: Alfred Loomis and colleagues record people all night and see that sleep has distinct stages.\n1953: Eugene Aserinsky and Nathaniel Kleitman, in Chicago, report regular periods of rapid eye movement. This is the discovery of REM sleep.\n1971: Ronald Konopka and Seymour Benzer find fruit flies whose daily clock runs wrong because of a single gene.\n1982: Alexander Borbély proposes that two processes set our sleep. We look at both in Part 2.\n2017: Jeffrey Hall, Michael Rosbash and Michael Young win the Nobel Prize for working out how the clock runs inside cells.\nThe dots are spaced to scale, so the gaps show real time.''')\nX=lambda yr: L+.12+(yr-1929)*(9.15/88); ay=4.1\nln=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,E(L),E(ay),E(R),E(ay)); ln.line.color.theme_color=TC.ACCENT_4; ln.line.width=Pt(2.5); ln.name='Time axis'\nfor yr,t,up in [(1929,'First human brain-wave recordings published',1),(1937,'All-night recordings reveal separate stages of sleep',0),(1953,'REM sleep reported',1),\n   (1971,'A gene that sets the daily clock found in fruit flies',0),(1982,'Two-process model explains when we sleep',1),(2017,'Nobel Prize for how the body clock works',0)]:\n    x=X(yr); hot=yr==1953\n    st=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,E(x),E(ay-.75 if up else ay),E(x),E(ay if up else ay+.75)); st.line.color.theme_color=TC.ACCENT_4; st.line.width=Pt(1.25); st.name=f'Stem {yr}'\n    d=shp(s,MSO_SHAPE.OVAL,x-.12,ay-.12,.24,.24,TC.ACCENT_3 if hot else TC.ACCENT_1); d.name=f'Dot {yr}'\n    par=[(str(yr),24,False,TC.ACCENT_5 if hot else TC.ACCENT_1,True),(t,18,False,TC.TEXT_1,False)]\n    q=tb(s,x-.12,(ay-2.2) if up else ay+.85,2.35 if yr!=1971 else 2.7,1.35,par,MSO_ANCHOR.BOTTOM if up else MSO_ANCHOR.TOP); q.name=f'Event {yr}'\n# 12\ns=slide('Section Header','Why you get sleepy, and how to sleep well','''Part 2. We now know what happens during the night. Next question: what decides when you feel sleepy?\nThen we turn to practical matters: how many hours you need, and what helps.''')\nP(s,13).text_frame.text='Part 2'; P(s,1).text_frame.text='What sets the timing of sleep, how much you need, and which habits help'\n# 13\ns=slide('Text and Panel','Two forces decide when you feel sleepy','''This is the most useful idea in the whole talk.\nForce one is sleep pressure. Think of it as hunger for sleep. A chemical called adenosine builds up in the brain while you are awake. Caffeine works by blocking its signal. The adenosine is still there, which is one reason tiredness can hit once the coffee wears off.\nForce two is the body clock. A small area deep in the brain, called the suprachiasmatic nucleus, keeps roughly 24-hour time. Light is its main signal. In the evening it triggers melatonin, a hormone that tells the body night has come.\nWhen you are tired and it is night by your body clock, sleep comes easily. Jet lag is what happens when the two disagree.''')\nput(P(s,1),[[('Sleep pressure',True),(' builds while you are awake',None)],(1,'A chemical called adenosine collects in the brain'),(1,'Sleep clears it away; caffeine only hides it'),\n  [('The body clock',True),(' keeps roughly 24-hour time',None)],(1,'Morning light sets it, and late light delays it'),(1,'In the evening it releases melatonin, the “night” hormone'),\n  [('Sleep comes easily',True),(' when both agree',None)],(1,'Jet lag and night shifts pull them apart')])\ne=P(s,13)._element; e.getparent().remove(e)\nfor i,(ic,a,b,al) in enumerate([('hourglass','Sleep pressure asks:','How long have you been awake?','Hourglass'),('clock','The body clock asks:','What time is it?','Clock')]):\n    y=2.2+i*2.25; icon(s,ic,SX+.3,y,1.1,'accent1',al); tb(s,SX+1.6,y,2.35,1.4,[(a,18,False,TC.TEXT_1,False),(b,20,True,TC.TEXT_1,False)])\n# 14\nH=[]; \ndef run(nap):\n    a,b=math.exp(-16/18.2),math.exp(-8/4.2); h=b*(1-a)/(1-a*b); o=[h]\n    for hr in range(7,31):\n        asleep=hr>=23 or (nap and 17<=hr<19)\n        h=h*math.exp(-1/4.2) if asleep else 1-(1-h)*math.exp(-1/18.2); o.append(round(h,3))\n    return [round(v*100,1) for v in o]\nn0,n1=run(0),run(1); drop=1-n1[16]/n0[16]; print('bedtime',n0[16],n1[16],drop)\ns=slide('Content and Text','A late nap uses up the pressure you need at bedtime','''This chart shows sleep pressure over 24 hours, from one 7 am to the next. It is calculated with a standard scientific model, not measured in a person.\nFollow the dark blue line. Pressure climbs all day, peaks at bedtime at 11 pm, and then falls fast once you are asleep.\nNow the orange line. This person naps from 5 to 7 pm. The nap uses up some of the pressure, so by 11 pm it is roughly 30 percent lower. That person may lie awake.\nNaps are not bad. A short nap early in the afternoon leaves plenty of time for pressure to build up again.\nThe chart shows sleep pressure only. The body clock is a separate force.''')\nfmt=lambda h: f'{(h%24-1)%12+1} {\"am\" if h%24<12 else \"pm\"}'\ncd=CategoryChartData(number_format='0'); cd.categories=[fmt(h) for h in range(7,32)]\ncd.add_series('No nap',n0); cd.add_series('Nap from 5 to 7 pm',n1)\ngf=ChartPlaceholder(P(s,1)._element,s.shapes).insert_chart(XL_CHART_TYPE.LINE,cd); ch=gf.chart\nname(gf,'Chart: sleep pressure over 24 hours','Line chart from 7 am to 7 am. Sleep pressure rises until 11 pm, then falls. With a nap from 5 to 7 pm it is about 30 percent lower at 11 pm.')\nch.font.size=Pt(16); ch.has_title=False; ch.has_legend=True; ch.legend.position=XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout=False; cfont(ch.legend.font,16)\nfor se,c,w in zip(ch.plots[0].series,(TC.ACCENT_1,TC.ACCENT_3),(3.5,3.5)):\n    se.smooth=False; se.format.line.color.theme_color=c; se.format.line.width=Pt(w); \n    from pptx.enum.chart import XL_MARKER_STYLE; se.marker.style=XL_MARKER_STYLE.NONE\npt=ch.plots[0].series[0].points[16]; pt.marker.style=XL_MARKER_STYLE.CIRCLE; pt.marker.size=11; pt.marker.format.fill.solid(); pt.marker.format.fill.fore_color.theme_color=TC.ACCENT_1\npt.format.line.color.theme_color=TC.ACCENT_1; pt.format.line.width=Pt(3.5)\ntf=pt.data_label.text_frame; tf.text='Bedtime, 11 pm'; cfont(tf.paragraphs[0].runs[0].font,16,TC.TEXT_1,True); pt.data_label.position=XL_LABEL_POSITION.ABOVE\nva=ch.value_axis; va.minimum_scale=0; va.maximum_scale=80; va.has_major_gridlines=False; va.tick_label_position=XL_TICK_LABEL_POSITION.NONE; va.major_tick_mark=XL_TICK_MARK.NONE; axis_line(va)\nva.has_title=True; va.axis_title.text_frame.text='Sleep pressure (low to high)'; cfont(va.axis_title.text_frame.paragraphs[0].runs[0].font,14,TC.ACCENT_4)\nca=ch.category_axis; cfont(ca.tick_labels.font,16); axis_line(ca); ca.major_tick_mark=XL_TICK_MARK.OUTSIDE\ncx_=ca._element\nfor tag in ('c:tickLblSkip','c:tickMarkSkip'):\n    el=parse_xml(f'<{tag} xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" val=\"4\"/>'); nm=cx_.find(qn('c:noMultiLvlLbl'))\n    nm.addprevious(el) if nm is not None else cx_.append(el)\nput(P(s,13),['All day long',(1,'Pressure builds with every hour awake'),'After bedtime',(1,'It falls quickly, mostly in the first hours of sleep'),'After a late nap',(1,f'It is about {round(drop*100,-1):.0f}% lower at 11 pm, so falling asleep is harder')])\nP(s,14).text_frame.text='Calculated with the two-process model of sleep, using published time constants (sources 3 and 4).'\n# 15\ns=slide('Content and Text','How much sleep you need depends on your age','''These are the National Sleep Foundation recommendations. They count all sleep in 24 hours, so naps are included for young children.\nFind your own row. Most people in this room will be in the adult row: seven to nine hours.\nTeenagers need more than adults, eight to ten hours, and their body clock also runs later. A teenager who cannot get up in the morning is not simply lazy.\nThe figures are ranges. A few people do well just outside them. How you feel during the day is the best guide.''')\nfr,t=table(s,[['Age group','Age','Hours in 24'],['Newborns','0–3 months','14–17'],['Infants','4–11 months','12–15'],['Toddlers','1–2 years','11–14'],['Preschoolers','3–5 years','10–13'],\n ['School children','6–13 years','9–11'],['Teenagers','14–17 years','8–10'],['Adults','18–64 years','7–9'],['Older adults','65 and over','7–8']],[2.8,2.6,2.1],.5,.49,18)\nname(fr,'Table: recommended sleep by age','Table of recommended hours of sleep in 24 hours for eight age groups')\nfor c in range(3): cfill(t.cell(7,c),TC.ACCENT_1,TC.BACKGROUND_1); t.cell(7,c).text_frame.paragraphs[0].runs[0].font.bold=True\nput(P(s,13),['These are ranges, not targets',(1,'People of the same age differ'),'Signs you may need more',(1,'You rely on an alarm every day, or sleep much longer on days off'),'Older adults',(1,'They need almost as much sleep, but it is often lighter')])\nP(s,14).text_frame.text='Source: National Sleep Foundation, Hirshkowitz et al., 2015 (sources, item 5).'\n# 16\ns=slide('Text and Panel','Five habits that help, from morning to night','''The list follows the order of a day. Each habit works on one of the two forces from earlier.\n1 and 2 set the body clock. If you only change one thing, start with a fixed wake-up time.\n3 protects sleep pressure. In one study, caffeine taken six hours before bed still cut sleep by about an hour.\n4 keeps light from pushing the clock later.\n5 stops your brain linking the bed with lying awake. Do not watch the clock; 20 minutes is only a rough guide.\nThe panel matters too. Habits do not fix a sleep disorder. Loud snoring with pauses in breathing can be sleep apnoea, which can be treated. This talk is general information, not medical advice.''')\np=P(s,1); put(p,[[('Get up at the same time',True),(' every day, weekends included.',None)],[('Get outside light early.',True),(' It sets your body clock.',None)],[('Stop caffeine by early afternoon.',True),(' Its effect lasts for hours.',None)],\n  [('Dim the lights',True),(' and put screens away for the last hour.',None)],[('Still awake after about 20 minutes?',True),(' Get up, do something quiet, and go back when you feel sleepy.',None)]])\nfor q in p.text_frame.paragraphs:\n    pr=q._p.get_or_add_pPr(); pr.set('marL','457200'); pr.set('indent','-457200'); q.space_before=Pt(0); q.space_after=Pt(16)\n    pr.append(parse_xml(f'<a:buFont {NS} typeface=\"+mj-lt\"/>')); pr.append(parse_xml(f'<a:buAutoNum {NS} type=\"arabicPeriod\"/>'))\nput(P(s,13),['See a doctor if you:',(1,'snore loudly and stop breathing or gasp'),(1,'sleep badly at least 3 nights a week for 3 months'),(1,'fall asleep while driving, eating or talking')])\n# 17\ns=slide('Two Photos','Your bedroom can help you sleep or keep you awake','''Two historic bedrooms, two lessons.\nOn the left, a shared room at Hancock Shaker Village in Massachusetts. There are no curtains or shades on the windows, so summer sleepers would have had light very early. There are several beds and a cradle in one room, so noise was shared too. Today: blinds or an eye mask, and earplugs.\nOn the right, a bedroom in the Wolf House museum in Manhattan, Kansas. Look at the quilt and the layers. Body temperature needs to drop a little for sleep, so a cool room with bedding you can add or remove works well.\nPhotos: Carol M. Highsmith Archive, Library of Congress.''')\nfor idx,f,fx,fy,cid,a,b,alt in ((1,'shared-bedroom.jpg',.5,.55,13,'Light and noise: keep both low','A shared bedroom with bare windows, Hancock Shaker Village, Massachusetts','Room with several beds, two tall windows without curtains and a cradle'),\n    (2,'four-poster-bed.jpg',.5,.6,14,'Temperature: a cool room, warm covers','A bedroom in the Wolf House museum, Manhattan, Kansas','Four-poster bed with a fringed canopy and a flowered quilt')):\n    pic=P(s,idx).insert_picture(W+'media/'+f); crop_to(pic,1024,768,5.75,3.7,fx,fy); name(pic,'Photo: '+f[:-4].replace('-',' '),alt); put(P(s,cid),[a,(1,b)])\n# 18\ns=slide('Summary','What to remember','''Four points to take home. Read them out, then pause for questions.\nIf people remember only one thing, make it this: get up at the same time each day and get some morning light. That one habit supports everything else in this talk.\nGood question to close with: which one habit will you try this week?''')\nput(P(s,1),['Sleep is active',(1,'Your brain stays busy and moves through four stages.'),'A night runs in cycles',(1,'Each lasts about 90 minutes. Deep sleep comes early, REM comes late.'),\n 'Two forces set the timing',(1,'Sleep pressure builds while you are awake. Light sets your body clock.'),'Most adults need 7 to 9 hours',(1,'Start with a fixed wake-up time and morning light.')])\nP(s,1).text_frame.paragraphs[0].space_before=Pt(0)\n# 19\ns=slide('Text and Panel','Sources and further reading','''These are the sources behind the talk. Numbers match the references on earlier slides.\nItems 1 and 2 are free to read online and are written clearly enough for a non-specialist.\nFor everyday reading, start with the CDC page linked on the right.''')\np=P(s,1); src=['Patel AK et al. Physiology, Sleep Stages. StatPearls Publishing.','Institute of Medicine. Sleep Disorders and Sleep Deprivation. National Academies Press, 2006.',\n 'Borbély AA. A two process model of sleep regulation. Human Neurobiology, 1982.','Daan S, Beersma DG, Borbély AA. Timing of human sleep. American Journal of Physiology, 1984.',\n 'Hirshkowitz M et al. National Sleep Foundation’s sleep time duration recommendations. Sleep Health, 2015.','Drake C et al. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. Journal of Clinical Sleep Medicine, 2013.',\n 'Aserinsky E, Kleitman N. Regularly occurring periods of eye motility. Science, 1953.','Shakespeare W. Macbeth, Act 2, Scene 2.']\nput(p,src)\nfor q in p.text_frame.paragraphs:\n    pr=q._p.get_or_add_pPr(); pr.set('marL','400050'); pr.set('indent','-400050'); q.space_before=Pt(0); q.space_after=Pt(7); q.runs[0].font.size=Pt(16)\n    pr.append(parse_xml(f'<a:buFont {NS} typeface=\"+mj-lt\"/>')); pr.append(parse_xml(f'<a:buAutoNum {NS} type=\"arabicPeriod\"/>'))\np=P(s,13); put(p,['Read more online',(1,'')]); q=p.text_frame.paragraphs[1]; [q._p.remove(r._r) for r in list(q.runs)]\nr=q.add_run(); r.text='CDC: About Sleep'; r.hyperlink.address='https://www.cdc.gov/sleep/'\nr=q.add_run(); r.text='\\vPlain-language advice from the US public health agency'\nq=p.text_frame.add_paragraph(); r=q.add_run(); r.text='Photo credits'; q.space_before=Pt(26)\nq=p.text_frame.add_paragraph(); q.level=1; r=q.add_run(); r.text='Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.'\n\n# ---------- sections + metadata\nids=[x.get('id') for x in prs.slides._sldIdLst]\nsecs=[('Basics',0,5),('Part 1: A night inside your brain',5,11),('Part 2: Why you get sleepy',11,17),('Summary and sources',17,19)]\nx=''.join(f'<p14:section name=\"{n}\" id=\"{{0000000{i+1}-1111-4222-8333-444444444444}}\"><p14:sldIdLst>'+''.join(f'<p14:sldId id=\"{k}\"/>' for k in ids[a:b])+'</p14:sldIdLst></p14:section>' for i,(n,a,b) in enumerate(secs))\next=parse_xml(f'<p:extLst {NS}><p:ext uri=\"{{521415D9-36F7-43E2-AB2F-B90AF26B5E84}}\"><p14:sectionLst xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\">{x}</p14:sectionLst></p:ext></p:extLst>')\npe=prs.part._element; o=pe.find(qn('p:extLst')); \nif o is not None: pe.remove(o)\npe.append(ext)\ncp=prs.core_properties; cp.title='How sleep works'; cp.subject='An introduction to sleep for beginners'; cp.author=''; cp.keywords='sleep, REM, body clock'\n# unique shape ids per slide\nfor sl in prs.slides:\n    m={}; els=sl._element.xpath('.//p:cNvPr')\n    for n,e in enumerate(els,1): \n        m.setdefault(e.get('id'),str(n))\n        e.set('new',str(n))\n    seen={}\n    for e in els: seen[e.get('id')]=e.get('new')\n    for c in sl._element.iter(qn('a:stCxn'),qn('a:endCxn')): c.set('id',seen[c.get('id')])\n    for e in els: e.set('id',e.get('new')); del e.attrib['new']\nprs.save(W+'presentation.pptx'); print(len(prs.slides))\nEOF\ncat > render.sh <<'EOF'\npython3 build.py && rm -f out/* && soffice --headless --convert-to pdf --outdir out /home/agent/workspace/presentation.pptx >/dev/null 2>&1 && pdftoppm -r 80 -png out/presentation.pdf out/s && python3 - <<'P'\nfrom PIL import Image;import glob\nf=sorted(glob.glob('out/s-*.png'))\nfor k in range(0,len(f),4):\n    im=[Image.open(x) for x in f[k:k+4]]; w,h=im[0].size; c=Image.new('RGB',(2*w+10,2*h+10),'red')\n    for i,m in enumerate(im): c.paste(m,((i%2)*(w+10),(i//2)*(h+10)))\n    c.save(f'out/c{k//4}.png')\nP\nEOF\nmkdir -p out; bash render.sh; ls out"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": "bedtime 62.3 43.5 0.3017656500802568\n19\nc0.png\nc1.png\nc2.png\nc3.png\nc4.png\npresentation.pdf\ns-01.png\ns-02.png\ns-03.png\ns-04.png\ns-05.png\ns-06.png\ns-07.png\ns-08.png\ns-09.png\ns-10.png\ns-11.png\ns-12.png\ns-13.png\ns-14.png\ns-15.png\ns-16.png\ns-17.png\ns-18.png\ns-19.png\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c0.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c1.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c2.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c3.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c4.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-03.png"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-04.png"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-05.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-06.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "text",
+     "text": "The structure works. This pass fixes the line breaks, the overflowing Part 2 title, stray shadows, a value that didn't match between the cycle diagram and the chart, and some spacing."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/build && cat > patch.py <<'EOF'\ns=open('build.py').read()\ndef r(a,b,n=1):\n    global s\n    assert s.count(a)>=1,a\n    s=s.replace(a,b)\n# real line breaks\nr(\"            r=p.add_run(); r.text=run[0]; r.font.bold=run[1]\",\"\"\"            for k,part in enumerate(run[0].split('\\\\v')):\n                if k: p.add_line_break()\n                r=p.add_run(); r.text=part; r.font.bold=run[1]\"\"\")\nr(\"r=q.add_run(); r.text='\\\\vPlain-language advice from the US public health agency'\",\"q.add_line_break(); r=q.add_run(); r.text='Plain-language advice from the US public health agency (cdc.gov/sleep)'\")\n# no theme shadows\nr(\"# ---------- sections + metadata\",\"\"\"for sl in prs.slides:\n    for e in sl._element.iter(qn('a:effectRef')): e.set('idx','0')\n# ---------- sections + metadata\"\"\")\nr(\"Why you get sleepy, and how to sleep well\",\"Why you get sleepy\")\nr(\"What sets the timing of sleep, how much you need, and which habits help\",\"What sets the timing, how much you need, and what helps\")\nr(\"lvl(1,20,sb=9),ins=0.25\",\"lvl(1,20,sb=15),ins=0.25\")\n# slide 3\nr(\".runs[0].font.size=Pt(22)\",\".runs[0].font.size=Pt(24)\")\n# slide 5\nr(\"y=1.95+r*2.45\",\"y=1.95+r*2.4\"); r(\"E(4.08)\",\"E(3.82)\"); r(\"'Growth and repair'\",\"'Growth'\"); r(\"'Defence'\",\"'Immunity'\"); r(\"apnoea\",\"apnea\")\n# table 1\nr(\"Eyes roll slowly; muscles may twitch\",\"Slow eye movements, muscle twitches\"); r(\"You may say you were not asleep\",\"You may deny you were asleep\"); r(\"You are hard to wake, then groggy\",\"You are hard to wake, then groggy\")\nr(\"Eyes dart; most muscles are switched off\",\"Eyes dart, most muscles switched off\"); r(\"[2.5,1.9,3.9,3.533]\",\"[2.2,1.8,4.05,3.783]\")\nr('w=\"med\" len=\"med\"','w=\"lg\" len=\"med\"')\n# chart 1 consistent with diagram\nr(\"(45,35,20,10,None)\",\"(40,35,20,10,None)\"); r(\"(40,40,45,50,50)\",\"(45,40,45,50,50)\"); r(\"falls from 45 minutes\",\"falls from 40 minutes\")\n# timeline: axis ends today\nr(\"(9.15/88)\",\"((R-L-.12)/97)\")\nr(\"q=tb(s,x-.12,(ay-2.2)\",\"last=yr==2017; q=tb(s,x-.12 if not last else x+.12-2.35,(ay-2.2)\")\nr(\"MSO_ANCHOR.BOTTOM if up else MSO_ANCHOR.TOP); q.name\",\"MSO_ANCHOR.BOTTOM if up else MSO_ANCHOR.TOP,PP_ALIGN.RIGHT if last else None); q.name\")\nr(\"The dots are spaced to scale, so the gaps show real time.\",\"The dots are spaced to scale, and the line ends today, so the gaps show real time. Item 7 in the sources is the 1953 paper; item 3 is the 1982 paper.\")\n# slide 13\nr(\"In the evening it releases melatonin, the “night” hormone\",\"In the evening it triggers melatonin, the “night” hormone\")\nr(\"e=P(s,13)._element; e.getparent().remove(e)\",\"\"\"for q in P(s,1).text_frame.paragraphs:\n    q.space_before=Pt(9 if q.level else 24)\nP(s,1).text_frame.paragraphs[0].space_before=Pt(0)\ne=P(s,13)._element; e.getparent().remove(e)\"\"\")\nr(\"y=2.2+i*2.25;\",\"y=2.4+i*2.4;\"); r(\"tb(s,SX+1.6,y,2.35,1.4,[(a,18,False,TC.TEXT_1,False),(b,20,True,TC.TEXT_1,False)])\",\"tb(s,SX+1.6,y,2.35,1.1,[(a,18,False,TC.TEXT_1,False),(b,20,True,TC.TEXT_1,False)],MSO_ANCHOR.MIDDLE)\")\n# chart 2\nr(\"cd.add_series('Nap from 5 to 7 pm',n1)\",\"cd.add_series('Nap from 5 to 7 pm',[None]*10+n1[10:])\")\nr(\"cx_=ca._element\",\"cx_=ca._element; cx_.find('.//'+qn('a:bodyPr')).set('rot','0'); cx_.find('.//'+qn('a:bodyPr')).set('vert','horz')\")\n# slide 16\nr(\"q.space_before=Pt(0); q.space_after=Pt(16)\",\"q.space_before=Pt(0); q.space_after=Pt(22)\\n    for u in q.runs: u.font.size=Pt(22)\")\nr(\"(1,'fall asleep while driving, eating or talking')])\",\"\"\"(1,'fall asleep while driving, eating or talking')])\nfor q in P(s,13).text_frame.paragraphs[1:]:\n    pr=q._p.get_or_add_pPr(); pr.set('marL','228600'); pr.set('indent','-228600'); q.space_before=Pt(14)\n    pr.append(parse_xml(f'<a:buFont {NS} typeface=\"Arial\"/>')); pr.append(parse_xml(f'<a:buChar {NS} char=\"•\"/>'))\"\"\")\nr(\"In one study, caffeine\",\"In one study (item 6 in the sources), caffeine\")\n# summary\nr(\"Each lasts about 90 minutes. Deep sleep comes early, REM comes late.\",\"Each lasts about 90 minutes: deep sleep early, REM late.\")\nr(\"Sleep pressure builds while you are awake. Light sets your body clock.\",\"Sleep pressure builds all day. Light sets your body clock.\")\nr(\"lvl(1,24,'accent3',sb=20,font='mj')\",\"lvl(1,24,'accent3',sb=30,font='mj')\")\nopen('build.py','w').write(s)\nEOF\npython3 patch.py && bash render.sh\npython3 - <<'E'\nfrom pptx import Presentation\np=Presentation('/home/agent/workspace/presentation.pptx')\nfor i,s in enumerate(p.slides,1):\n    for x in s.placeholders:\n        if x.has_text_frame and not x.text_frame.text.strip(): print('EMPTY',i,x.name)\n    if len(s.notes_slide.notes_text_frame.text)<50: print('notes',i)\n    ids=[e.get('id') for e in s._element.xpath('.//p:cNvPr')]; assert len(ids)==len(set(ids))\n    if i==9:\n        n={x.shape_id:x.name for x in s.shapes}\n        for c in s._element.xpath('.//p:cNvCxnSpPr'): print([n[int(k.get('id'))]+':'+k.get('idx') for k in c])\nE"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": "bedtime 62.3 43.5 0.3017656500802568\n19\n['N1: drifting off:3', 'N2: light sleep:0']\n['N2: light sleep:3', 'N3: deep sleep:0']\n['N3: deep sleep:3', 'N2: light sleep:2']\n['N2: light sleep:3', 'REM: dreaming:2']\n['REM: dreaming:0', 'Repeat:3']\n['Repeat:1', 'N1: drifting off:0']\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-012",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c0.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-013",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c1.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-014",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c2.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-015",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c3.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-016",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/out/c4.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-012",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-07.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-013",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-08.png"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-014",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-09.png"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-015",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-10.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-016",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-11.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]",
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: its built-in system prompt, 5448 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
