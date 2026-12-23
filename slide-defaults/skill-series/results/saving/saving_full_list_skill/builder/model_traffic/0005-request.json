@@ -1,0 +1,517 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how saving and interest work. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 2451 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Skill",
+     "input": {
+      "skill": "pptx"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la . media; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: i=Image.open(f);print(f,i.size,i.mode,i.getexif().get(274))\n  except Exception as e: print(f,'-')\"; fc-list : family | sort -u | head -60"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "tool-001",
+     "content": "Launching skill: pptx"
+    },
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 23 08:07 .\ndrwx------ 1 agent agent 4096 Dec 23 08:07 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 23 07:56 media\n\nmedia:\ntotal 2132\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 .\ndrwxr-xr-x 1 agent agent   4096 Dec 23 08:07 ..\n-rw-r--r-- 1 agent agent    307 Dec 23 08:07 about.txt\n-rw-r--r-- 1 agent agent 662836 Dec 23 08:07 bank-vault.jpg\n-rw-r--r-- 1 agent agent 531122 Dec 23 08:07 city-savings-bank.jpg\n-rw-r--r-- 1 agent agent 972420 Dec 23 08:07 small-savings-bank.jpg\nbank-vault.jpg          An open bank vault\nsmall-savings-bank.jpg  The savings bank in Falls Village, Connecticut\ncity-savings-bank.jpg   The Burlington Savings Bank building, Burlington, Vermont, built in 1900\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt -\nmedia/bank-vault.jpg (1024, 778) RGB None\nmedia/city-savings-bank.jpg (982, 1024) RGB None\nmedia/small-savings-bank.jpg (1007, 1024) RGB None\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold",
+     "is_error": false
+    },
+    {
+     "type": "text",
+     "text": "Base directory for this skill: /home/agent/.claude/skills/pptx\n\n# PPTX creation, editing, and analysis\n\nIf this session offers a dedicated slide-deck artifact type or a separate slides skill, and the user has neither asked for a PowerPoint/.pptx file nor supplied a .pptx/.potx file to edit, fill in, or convert, build the deck with that type or skill instead. A .pptx/.potx file given only as source material or as an example for a new deck (\"make another deck like this one\") does not count as supplied: read it with this skill, then build the new deck with that type or skill. This skill remains the right tool for producing .pptx files and for reading, editing, templating, or converting existing .pptx/.potx files.\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n## Scripts\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too. `[Wingdings font: ü]` is a character that the font draws as another sign |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n## Creating with pptxgenjs — gotchas\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share one `shadow`/options object across two `add*` calls — build a fresh object each time.\n- **Shadow `offset` must be ≥ 0** — a negative offset corrupts the file. To cast a shadow upward, use `angle: 270` with a positive offset.\n- **`letterSpacing` is silently ignored** — the real option is `charSpacing`.\n- **Lists:** `bullet: true` on each item, never a literal `•` (renders double bullets). Set `breakLine: true` on every array item except the last. Space bulleted paragraphs with `paraSpaceAfter`, not `lineSpacing` (huge gaps).\n- **One `new pptxgen()` per output file** — never reuse an instance.\n- **`rectRadius` only works on `ROUNDED_RECTANGLE`**, not `RECTANGLE`.\n- **Gradient fills aren't supported** — use a gradient image as the background instead.\n- **Every `addText` call without a `placeholder` needs `isTextBox: true`** — without it the shape lacks `txBox=\"1\"`, so screen readers announce the text as a \"graphic\" instead of a text box. No visual change.\n- **Text boxes have built-in internal padding** — set `margin: 0` whenever text must align with a shape, line, or icon at the same x.\n- **Speaker notes go in `slide.addNotes(\"...\")`** (plain text, once per slide), never in a text box on the slide.\n- **Keep charts native.** Use `addChart()` for everything PowerPoint can chart (pass an array of `{type, data, options}` for combos). For PowerPoint-native features the library doesn't expose (trendlines, error bars), compute the extra series yourself or post-process the generated OOXML — do not fall back to a rendered image. Only chart types PowerPoint has no native form for (Sankey, network, chord) go in as images.\n- **Default charts render bare** — no title, no data labels, dated palette. Set `showTitle` + `title`, `showValue: true` + `dataLabelPosition`, `chartColors: [...]` from your palette, and quiet the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: \"none\" }`, `showLegend: false` for a single series).\n- **On a stacked bar or column chart, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.\n- **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` on the chart options, two entries each.** Without them pptxgenjs writes axis *ids* it never declares, and PowerPoint **discards that chart** and reports the file as corrupt. Supplying only `valAxes` is not enough.\n- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It reports many of the chart and slide-XML faults PowerPoint refuses or repairs, the two above among them, and names the fix for each. Fix them in your generator, not by hand-editing the packed XML.\n- **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` right after `<p:sldIdLst>` and points both masters at one theme part. PowerPoint reads that happily — move the element and the same deck becomes unopenable.\n- **Icons:** render `react-icons` to SVG (`ReactDOMServer.renderToStaticMarkup`), rasterize with `sharp` at ≥256px, and insert via `addImage({ data: \"image/png;base64,\" + buf.toString(\"base64\") })` — the `image/png;base64,` prefix is required (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled — `npm install react-icons react react-dom sharp` only if a require fails).\n- **`defineSlideMaster()` creates a slide *layout*, not a master** — one `slideLayoutN.xml` per call, under a single master you cannot change. Call them layouts when talking to the user.\n- **`pres.company` and a `defineSlideMaster()` `title` are written into the XML unescaped** — an `&` in either (`\"Harrow & Sons\"`) leaves `docProps/app.xml` or the layout unparseable, and `validate.py` fails. Write `&amp;` there, and in the matching `masterName`. `title`, `subject`, `author`, section titles, `objectName`, notes and slide text are escaped for you.\n\n### Structured decks\n\nA deck built on a theme, layouts, placeholders and sections can be restyled in one place and edited in PowerPoint without fighting it. Build every new deck this way unless the user asks for a quick throwaway.\n\n1. **Theme first:** `const THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1 … accent6, hlink, folHlink } }`, colors in hex. `pres.theme` takes the two fonts and nothing else. Name no font after that — titles get the heading font, other text the body font — except on chart text, which is hard-coded Arial: give its `*FontFace` options `\"+mn-lt\"` (theme body font; `\"+mj-lt\"` is the heading font).\n2. **`const C = pres.SchemeColor` for every color** — `C.text1`/`C.text2` are `dk1`/`dk2`, `C.background1`/`C.background2` are `lt1`/`lt2`. These take hex only, read from `THEME`: `valGridLine.color`, `catGridLine.color`, `shadow.color`, and on a one-series bar chart `invertedColors` or more than one `chartColors`. A scheme color there is written as `<a:srgbClr val=\"bg2\"/>` without complaint, and being hex, these will not follow a later change of theme.\n3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray \"Default-N\" section.\n4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.\n5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText(\"…\", { placeholder: \"title\" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1\" × 1\" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.\n6. **A layout is the frame, not the \"layout\" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.\n7. **Write, then apply the theme:** `await pres.writeFile({ fileName: \"deck.pptx\" })`, then `await applyTheme(\"deck.pptx\", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.\n\n## Editing existing decks and templates\n\nPick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` writes a labeled grid of every slide and prints the file(s) it created — `template-thumbs.jpg`, split into `template-thumbs-N.jpg` past 12 slides. **Always pass that second argument, named after the deck.** It defaults to `thumbnails`, so two decks thumbnailed in one directory silently overwrite each other's grids — the first deck's are simply gone (template analysis only — visual QA needs the full-resolution renders from [Converting to Images](#converting-to-images); it only accepts `.pptx`, so copy a `.potx` to a `.pptx` name first). Use it with `slide_text.py` to map each content section onto a template slide, and vary the layouts — don't put every section on the same title-and-bullets slide.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" deck.pptx\npython scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path\n# reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml\npython scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels\n# edit slide content in ppt/slides/slideN.xml\n(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)         # zip from INSIDE the dir; rm first or deleted parts survive\npython scripts/office/validate.py out.pptx --original deck.pptx\n```\n\n- **Do all structural work — add, delete, reorder — before editing any slide's content.** `add_slide.py` copies a slide file verbatim, so duplicating after you edit clones the edited content; and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.\n- **Never copy a slide file by hand** — `add_slide.py` does every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file: `add_slide.py deck.pptx slide2.xml -o out.pptx` — **pass `-o`, or it rewrites the input deck in place.** A duplicated slide still *references* its source's chart/SmartArt/embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.\n- **If you use `python-pptx`**, three things it won't do: duplicate a slide (its only entry point is `add_slide(layout)`), preserve formatting through `text_frame.text = \"...\"` (that collapses the paragraph to a single unstyled run — assign `run.text` instead), or read the SVG/EMF most template art uses (`add_picture` raises `UnidentifiedImageError`).\n- Legacy `.ppt` must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically — keep the `.potx` extension on the output.\n- To reuse a template icon or image, duplicate a slide or layout that already contains it.\n\nWhen filling in a template:\n\n- If you script an XML transform, parse with `defusedxml.minidom` — round-tripping OOXML through `xml.etree.ElementTree` rewrites namespace prefixes and corrupts the deck.\n- **Template slots ≠ source items.** If the template shows 4 team members and you have 3, delete the 4th member's entire group (image + text boxes), not just its text — then check for orphaned visuals in QA.\n- One `<a:p>` per list item — never concatenate items into a single paragraph. Copy the sibling `<a:pPr>` to preserve spacing, and put `b=\"1\"` on the `<a:rPr>` of titles, section headers, and inline labels (`Status:`, `Owner:`).\n- Let bullets inherit from the layout; only add `<a:buChar>`, `<a:buAutoNum>` (numbered), or `<a:buNone>` to override — never a literal `•` in the text.\n\n## Deck content and flow\n\n- **One message per slide.** A deck goes theme by theme, message by message.\n- **A common structure is the pyramid:** the main message up front, an executive summary that previews the sections, the sections themselves, then a conclusion, usually with next steps that act on the findings.\n- **Match the structure to the size of the deck.** A short deck might not need an introduction and a conclusion; a long deck might need dividers between topics.\n- **Build toward what the deck is for:** a decision, consensus, a celebration, resolving a disagreement, or opening a discussion.\n- **Build for how it will be used.** A live deck gets narration and possibly discussion; a pre-read has to carry the whole narrative itself. An executive audience in a live meeting needs few words and highly visual slides. Detailed, word-heavy slides are sometimes right for subject-matter experts or for a deck read offline. Analytical reports lean on charts and tables.\n- **Size a live deck to the talk:** about 1.5 to 2 minutes per slide, with time left for questions if there will be any.\n\n## Design Ideas\n\n**Don't create boring slides.** Plain bullets on a white background won't impress anyone. Consider ideas from this list for each slide.\n\n### Before Starting\n\n- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still \"work,\" you haven't made specific enough choices.\n- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.\n- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content (\"sandwich\" structure). Or commit to dark throughout for a premium feel.\n- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).\n\n### Color Palettes\n\nChoose colors that match your topic — don't default to generic blue. Use these palettes as inspiration:\n\n| Theme | Primary | Secondary | Accent |\n|-------|---------|-----------|--------|\n| **Midnight Executive** | `1E2761` (navy) | `CADCFC` (ice blue) | `FFFFFF` (white) |\n| **Forest & Moss** | `2C5F2D` (forest) | `97BC62` (moss) | `F5F5F5` (cream) |\n| **Coral Energy** | `F96167` (coral) | `F9E795` (gold) | `2F3C7E` (navy) |\n| **Warm Terracotta** | `B85042` (terracotta) | `E7E8D1` (sand) | `A7BEAE` (sage) |\n| **Ocean Gradient** | `065A82` (deep blue) | `1C7293` (teal) | `21295C` (midnight) |\n| **Charcoal Minimal** | `36454F` (charcoal) | `F2F2F2` (off-white) | `212121` (black) |\n| **Teal Trust** | `028090` (teal) | `00A896` (seafoam) | `02C39A` (mint) |\n| **Berry & Cream** | `6D2E46` (berry) | `A26769` (dusty rose) | `ECE2D0` (cream) |\n| **Sage Calm** | `84B59F` (sage) | `69A297` (eucalyptus) | `50808E` (slate) |\n| **Cherry Bold** | `990011` (cherry) | `FCF6F5` (off-white) | `2F3C7E` (navy) |\n\n### For Each Slide\n\n**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.\n\n**Layout options:**\n- Two-column (text left, illustration on right)\n- Icon + text rows (icon in colored circle, bold header, description below)\n- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)\n- Half-bleed image (full left or right side) with content overlay\n\n**Data display:**\n- Large stat callouts (big numbers 60-72pt with small labels below)\n- Comparison columns (before/after, pros/cons, side-by-side options)\n- Timeline or process flow (numbered steps, arrows)\n\n**Visual polish:**\n- Icons in small colored circles next to section headers\n- Italic accent text for key stats or taglines\n\n### Typography\n\n**Font names you write into the .pptx are rendered by the user's PowerPoint, not by this environment.** Your visual QA renders via LibreOffice, which substitutes fonts it doesn't have — and for some fonts the substitute has different widths, so your QA preview can show text overflow (or fit) that the real deck won't have. To keep your QA trustworthy:\n\n- **Safe fonts** (render true-to-width in QA *and* ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Use these for body text and anything where fit matters.\n- **Headers with personality at zero QA risk**: pair a safe-list serif header (Cambria, Bookman Old Style, Century Schoolbook) with a safe-list sans body (Calibri or Arial). You get visual contrast without giving up reliable overflow checks.\n- **If the user asks for a font outside the safe list** (e.g. Georgia or Trebuchet MS): use it where the user asked, but size those containers with extra slack (~10%) and don't trust QA text-fit on those elements — the preview of that font is approximate. If the user hasn't specified, prefer safe-list fonts for body text.\n- **QA-unreliable fonts** (substitute has different widths — overflow checks can be wrong): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype. Calibri Light substitution varies by environment; treat as QA-unreliable. Fine for titles/accents with slack; don't trust QA text-fit on these.\n- **Never default to Aptos** — Office's post-2023 default has no metric-compatible substitute here *and* is missing from older Office installs, so it's unreliable on both ends.\n\n| Element | Size |\n|---------|------|\n| Slide title | 36-44pt bold |\n| Section header | 20-24pt bold |\n| Body text | 14-16pt |\n| Captions | 10-12pt muted |\n\n### Spacing\n\n- 0.5\" minimum margins\n- 0.3-0.5\" between content blocks\n- Leave breathing room—don't fill every inch\n\n### Avoid (Common Mistakes)\n\n- **Don't repeat the same layout** — vary columns, cards, and callouts across slides\n- **Don't end a slide title with a period**\n- **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently\n- **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)\n- **Don't center body text** — left-align paragraphs and lists; center only titles\n- **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body\n- **Don't default to blue** — pick colors that reflect the specific topic\n- **Don't mix spacing randomly** — choose 0.3\" or 0.5\" gaps and use consistently\n- **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout\n- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets\n- **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding\n- **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds\n- **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead\n- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and \"single-side borders\" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.\n- **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`\n- **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes\n\n## QA (Required)\n\nYour first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop.\n\n### Content QA (required)\n\n```bash\npython scripts/slide_text.py output.pptx\n```\n\nCheck for missing content, typos, wrong order.\n\n**When using templates, check for leftover placeholder text:**\n\n```bash\npython scripts/slide_text.py output.pptx | grep -iE \"\\bx{3,}\\b|lorem|ipsum|\\bTODO|\\[insert|this.*(page|slide).*layout\"\n```\n\nIf grep returns results, fix them before declaring success.\n\n### File QA (required)\n\n```bash\npython scripts/office/validate.py output.pptx                      # built from scratch\npython scripts/office/validate.py output.pptx --original src.pptx  # built from a template\n```\n\n**If the deck came from a template, always pass `--original`.** A template may itself\ncontain parts the XSD rejects, so a bare run can report failures you never caused — and\na genuine regression can hide among them. `--original` baselines\nthe schema and slide checks against the template, suppressing errors it already had.\nThe structural checks — relationships, content types, charts — ignore `--original` and\nreport template-inherited problems either way, so read those on their own merits.\n\npptxgenjs emits chart XML PowerPoint refuses to open, and every other tool\naccepts: python-pptx opens those decks, LibreOffice renders them, the XSD\npasses them. Every failure names its fix. Fix it in the generator and rebuild.\n\n**A pass is not proof of a valid file:** `validate.py` does not catch everything PowerPoint repairs (a chart element repeated past its limit passes); when you delete an animated shape from a template slide, delete the slide's `<p:timing>` element too (its animations go with it), or PowerPoint offers to repair the deck.\n\n### Visual QA (required)\n\nConvert the slides to images (see [Converting to Images](#converting-to-images)) and inspect every one. After staring at the generating code you tend to see what you expect rather than what rendered, so look at the images fresh (a subagent works well for this if you have one). User-visible defects to look for:\n\n- **Text overflow or text cut off at a box or slide boundary — check this first.** It is the most common defect and always user-visible. (For a font the previewer renders unreliably per Typography, the preview is approximate: trust the ~10% slack you left, not its apparent fit.)\n- Overlapping elements (text through shapes, lines through words, stacked elements)\n- Source citations or footers colliding with content above\n- Elements too close (< 0.3\" gaps) or cards/sections nearly touching\n- Uneven gaps (large empty area in one place, cramped in another)\n- Insufficient margin from slide edges (< 0.5\")\n- Columns or similar elements not aligned consistently\n- Low-contrast text (e.g., light gray text on cream-colored background)\n- Template decoration mispositioned after text replacement — e.g., a title underline positioned for one line, but the replaced title wrapped to two\n- Low-contrast icons (e.g., dark icons on dark backgrounds without a contrasting circle)\n- Text boxes too narrow causing excessive wrapping\n- Titles at different heights, or chart labels that look different from chart to chart, across slides of the same type — compare slides with each other, not only each slide with itself\n- A word or number broken across two lines — a word split mid-word, or a figure separated from its unit (\"26\" on one line, \"M\" on the next)\n- Leftover placeholder content\n\n## Converting to Images\n\nConvert presentations to individual slide images for visual inspection:\n\n```bash\npython scripts/office/soffice.py --headless --convert-to pdf output.pptx\nrm -f slide-*.jpg\npdftoppm -jpeg -r 150 output.pdf slide\nls -1 \"$PWD\"/slide-*.jpg\n```\n\n**Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from prior runs. `pdftoppm` zero-pads based on page count: `slide-1.jpg` for decks under 10 pages, `slide-01.jpg` for 10-99, `slide-001.jpg` for 100+.\n\n**After fixes, rerun all four commands above** — the PDF must be regenerated from the edited `.pptx` before `pdftoppm` can reflect your changes.\n\n## Dependencies\n\n`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)\n"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/bank-vault.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/city-savings-bank.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/small-savings-bank.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Bash",
+     "input": {
+      "command": "cat /home/agent/.claude/skills/pptx/scripts/apply_theme.js | head -60; node -e \"const f=require('react-icons/fa6');console.log(['FaPiggyBank','FaBuildingColumns','FaHouse','FaCoins','FaSeedling','FaUmbrella','FaLock','FaPercent','FaClock','FaCalendarDays','FaCartShopping','FaScaleBalanced','FaHandHoldingDollar','FaShieldHalved','FaArrowTrendUp','FaBullseye'].map(k=>k+':'+!!f[k]).join(' '))\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": "// Give a deck pptxgenjs wrote its own theme colors and theme name. pptxgenjs sets the theme's\n// two fonts (pres.theme) but hard-codes Office's palette, so scheme colors resolve to Office\n// blue and orange until the deck's colors are written into ppt/theme/theme1.xml.\n//\n//   const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\");\n//   await pres.writeFile({ fileName: \"deck.pptx\" });\n//   await applyTheme(\"deck.pptx\", {\n//     name: \"Northwind\",\n//     colors: { dk1, lt1, dk2, lt2, accent1, accent2, accent3, accent4, accent5, accent6, hlink, folHlink },\n//   });   // extra keys (headFontFace, ...) are ignored, and the twelve colors may sit beside name instead\n//\n//   node scripts/apply_theme.js deck.pptx theme.json [out.pptx]     # the same, from a shell\n//\n// Colors are six hex digits, no \"#\". The deck is rewritten in place unless a third argument\n// names another file. It throws, changing nothing, if a color anywhere in the deck is not six\n// hex digits, which is what a scheme color passed to a hex-only option turns into.\n//\n// As the step that rewrites the deck after pres.writeFile(), it also handles two faults pptxgenjs writes\n// that make PowerPoint offer to repair the deck: it mends <c:crossesAt val=\"autoZero\"/>, and it\n// throws on a line dash that is not a dash style.\nconst fs = require(\"fs\");\n\n// jszip comes with pptxgenjs but is not always installed where a bare require(\"jszip\") finds\n// it, so it is loaded from beside pptxgenjs. Both are found the way any require() in this file\n// would find them: from this file's directory upward, then NODE_PATH and Node's global folders.\n// No search starts at the working directory or the calling script's directory.\nfunction loadJSZip() {\n\ttry {\n\t\treturn require(require.resolve(\"jszip\", { paths: [require.resolve(\"pptxgenjs\")] }));\n\t} catch {\n\t\tthrow new Error(`pptxgenjs and the jszip that comes with it cannot be found from ${__filename}. If pptxgenjs is installed beside your own script, run node with NODE_PATH set to that node_modules folder. Nothing was changed.`);\n\t}\n}\n\nconst SLOTS = [\"dk1\", \"lt1\", \"dk2\", \"lt2\", \"accent1\", \"accent2\", \"accent3\", \"accent4\", \"accent5\", \"accent6\", \"hlink\", \"folHlink\"];\n// A name or value from the deck, for an error a model reads: quoted, cut, and with nothing unprintable left raw.\nconst shown = (s) => JSON.stringify(String(s).slice(0, 80)).replace(/[\\p{C}\\u2028\\u2029]/gu, (c) => \"\\\\u{\" + c.codePointAt(0).toString(16) + \"}\");\nconst DASHES = [\"solid\", \"dot\", \"dash\", \"lgDash\", \"dashDot\", \"lgDashDot\", \"lgDashDotDot\", \"sysDash\", \"sysDot\", \"sysDashDot\", \"sysDashDotDot\"];\n\nfunction themeXml(xml, theme) {\n\tif (!theme || !theme.name) throw new Error(\"theme.name is required. Nothing was changed.\");\n\t// The name goes into XML attributes: drop control characters, escape & < > and the double quote.\n\tconst name = String(theme.name).replace(/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/g, \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");\n\tconst colors = theme.colors || theme; // { name, colors: {...} }, or flat { name, dk1, ... }\n\tfor (const k of SLOTS) {\n\t\tif (!/^[0-9A-Fa-f]{6}$/.test(String(colors[k]))) throw new Error(`theme.colors.${k} is ${JSON.stringify(colors[k])}; it must be six hex digits with no \"#\" (slots: ${SLOTS.join(\" \")}). Nothing was changed.`);\n\t}\n\tconst scheme = `<a:clrScheme name=\"${name}\">` + SLOTS.map((k) => `<a:${k}><a:srgbClr val=\"${String(colors[k]).toUpperCase()}\"/></a:${k}>`).join(\"\") + \"</a:clrScheme>\";\n\t// Function replacements, so a \"$\" in the name is not read as a replacement pattern.\n\t// The theme, its color scheme and its font scheme each carry a name; none should still say Office.\n\tconst out = xml\n\t\t.replace(/<a:clrScheme\\b[\\s\\S]*?<\\/a:clrScheme>/, () => scheme)\n\t\t.replace(/(<a:(?:theme|fontScheme)\\b[^>]*?\\bname=\")[^\"]*\"/g, (_, head) => `${head}${name}\"`);\n\tif (!out.includes(scheme)) throw new Error(\"ppt/theme/theme1.xml has no <a:clrScheme> to replace; this script expects the theme part pptxgenjs writes. Nothing was changed.\");\n\treturn out;\n}\n\nasync function applyTheme(deckPath, theme, outPath = deckPath) {\n\tconst zip = await loadJSZip().loadAsync(fs.readFileSync(deckPath));\n\tconst part = \"ppt/theme/theme1.xml\"; // the one theme part pptxgenjs writes; the slide master and the notes master share it\nFaPiggyBank:true FaBuildingColumns:true FaHouse:true FaCoins:true FaSeedling:true FaUmbrella:true FaLock:true FaPercent:true FaClock:true FaCalendarDays:true FaCartShopping:true FaScaleBalanced:true FaHandHoldingDollar:true FaShieldHalved:true FaArrowTrendUp:true FaBullseye:true",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "text",
+     "text": "The photos are checked. I'm building with python-pptx so the footers, slide numbers and placeholders are real ones, and the diagram's connectors stay attached to their shapes."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/build && cd /tmp/build\ncat > icons.js <<'E'\nconst f=require('react-icons/fa6'),R=require('react'),S=require('react-dom/server');const o={};\nfor(const k of ['FaUmbrella','FaBullseye','FaSeedling','FaCoins','FaPercent','FaClock','FaPiggyBank']){const s=S.renderToStaticMarkup(R.createElement(f[k]));\no[k]={vb:s.match(/viewBox=\"([^\"]+)\"/)[1].split(' ').map(Number),d:[...s.matchAll(/ d=\"([^\"]+)\"/g)].map(m=>m[1]).join(' ')}}\nrequire('fs').writeFileSync('icons.json',JSON.stringify(o));\nE\nNODE_PATH=${NODE_PATH:-$(npm root -g)} node icons.js && ls -la icons.json\ncat > build.py <<'E'\nimport copy, json, re\nfrom lxml import etree\nfrom pptx import Presentation\nfrom pptx.util import Inches, Pt, Emu\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as TC\nfrom pptx.enum.shapes import MSO_SHAPE as SH, MSO_CONNECTOR\nfrom pptx.enum.text import PP_ALIGN, MSO_ANCHOR\nfrom pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_TICK_MARK\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.opc.constants import RELATIONSHIP_TYPE as RT, CONTENT_TYPE as CT\nfrom pptx.opc.packuri import PackURI\nfrom pptx.parts.slide import SlideLayoutPart\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\nfrom fontTools.svgLib.path import parse_path\nfrom fontTools.pens.recordingPen import RecordingPen\n\nM='/home/agent/workspace/media/'\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"'\nE=lambda v:int(round(v*914400))\nFOOT='How saving and interest work'\nprs=Presentation(); prs.slide_width=E(13.333); prs.slide_height=E(7.5)\nmaster=prs.slide_master\n\n# ---------- theme ----------\nCOL=dict(dk1='1B2826',lt1='FFFFFF',dk2='0F3D3A',lt2='E9F2EF',accent1='1F7A6C',accent2='E3A21A',accent3='8FD0BE',\n         accent4='8A5A00',accent5='B5482A',accent6='566864',hlink='0B6480',folHlink='5B4B8A')\ntp=master.part.part_related_by(RT.THEME); t=tp.blob.decode('utf8')\nt=re.sub(r'<a:clrScheme.*?</a:clrScheme>','<a:clrScheme name=\"Passbook\">'+''.join(f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>' for k,v in COL.items())+'</a:clrScheme>',t,flags=re.S)\nt=re.sub(r'<a:fontScheme.*?</a:fontScheme>','<a:fontScheme name=\"Passbook\"><a:majorFont><a:latin typeface=\"Cambria\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/></a:majorFont><a:minorFont><a:latin typeface=\"Calibri\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/></a:minorFont></a:fontScheme>',t,flags=re.S)\nt=re.sub(r'(<a:theme\\b[^>]*name=\")[^\"]*',r'\\1Passbook',t); tp._blob=t.encode('utf8')\n\n# ---------- master + layouts ----------\ndef lvl(n,sz=None,color=None,b=None,marL=None,ind=None,bu=None,font=None,algn=None,after=None,line=None):\n    at=''.join(f' {k}=\"{v}\"' for k,v in (('marL',marL),('indent',ind),('algn',algn)) if v is not None)\n    inner=(f'<a:lnSpc><a:spcPct val=\"{line}\"/></a:lnSpc>' if line else '')+('<a:spcBef><a:spcPts val=\"0\"/></a:spcBef>' if after is not None else '')+(f'<a:spcAft><a:spcPts val=\"{after}\"/></a:spcAft>' if after is not None else '')\n    inner+= '<a:buNone/>' if bu=='none' else (f'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"{bu}\"/>' if bu else '')\n    rp=''.join(f' {k}=\"{v}\"' for k,v in (('sz',sz),('b',b)) if v is not None)\n    rp=f'<a:defRPr{rp}>'+(f'<a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill>' if color else '')+(f'<a:latin typeface=\"{font}\"/>' if font else '')+'</a:defRPr>'\n    return f'<a:lvl{n}pPr{at}>{inner}{rp}</a:lvl{n}pPr>'\ndef plain(sz,color='tx1',b=0,after=0,algn=None,font=None,line=None):\n    return ''.join(lvl(i,sz,color,b,0,0,'none',font,algn,after,line) for i in range(1,3))\ndef ph(id,name,typ,idx,box,prompt,lst='',body='',fill=None,geom=False):\n    x,y,w,h=box\n    a=(f' type=\"{typ}\"' if typ else '')+(f' idx=\"{idx}\"' if idx is not None else '')\n    f=f'<a:solidFill><a:schemeClr val=\"{fill}\"/></a:solidFill>' if fill else ''\n    g='<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom>' if (geom or fill) else ''\n    if typ=='sldNum': para='<a:p><a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld><a:endParaRPr lang=\"en-US\"/></a:p>'\n    else: para=''.join(f'<a:p>{\"<a:pPr lvl=%s/>\"%chr(34).join([\"\",str(i),\"\"]) if i else \"\"}<a:r><a:rPr lang=\"en-US\"/><a:t>{s}</a:t></a:r></a:p>' for i,s in enumerate(prompt.split('|')))\n    return f'''<p:sp><p:nvSpPr><p:cNvPr id=\"{id}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph{a}/></p:nvPr></p:nvSpPr>\n<p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm>{g}{f}</p:spPr><p:txBody><a:bodyPr {body}><a:normAutofit/></a:bodyPr><a:lstStyle>{lst}</a:lstStyle>{para}</p:txBody></p:sp>'''\nZ='lIns=\"0\" tIns=\"0\" rIns=\"0\" bIns=\"0\"'\nCARD='lIns=\"228600\" tIns=\"182880\" rIns=\"228600\" bIns=\"182880\"'\nTBOX=(.7,.5,11.93,.85)\ndef title(box=TBOX,lst='',body=Z+' anchor=\"b\"',typ='title'): return ph(2,'Title',typ,None,box,'Click to add title',lst,body)\ndef foot(dark=False):\n    c='accent3' if dark else 'accent6'\n    return ph(90,'Footer Placeholder','ftr',11,(.7,6.92,8,.3),FOOT,lvl(1,1200,c),Z+' anchor=\"ctr\"')+ph(91,'Slide Number Placeholder','sldNum',12,(11.63,6.92,1,.3),'',lvl(1,1200,c,algn='r'),Z+' anchor=\"ctr\"')\nGRP='<p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"0\" cy=\"0\"/><a:chOff x=\"0\" y=\"0\"/><a:chExt cx=\"0\" cy=\"0\"/></a:xfrm></p:grpSpPr>'\nNOTE=lambda w=11.93,x=.7:ph(20,'Note Placeholder','body',20,(x,6.4,w,.3),'Source or note',plain(1200,'accent6'),Z+' anchor=\"ctr\"')\n\nme=master._element\nold=me.cSld.spTree\nnew=parse_xml(f'<p:spTree {NS}>{GRP}'+title()+ph(3,'Text Placeholder','body',1,(.7,1.75,11.93,4.5),'First level|Second level',body=Z)+foot()+'</p:spTree>')\nme.cSld.replace(old,new)\nts=me.find(qn('p:txStyles'))\nts_new=parse_xml(f'<p:txStyles {NS}><p:titleStyle>'+lvl(1,3200,'tx2',1,font='+mj-lt',algn='l',line=95000)+'</p:titleStyle><p:bodyStyle>'\n  +lvl(1,2000,'tx1',0,285750,-285750,'•','+mn-lt','l',600)+lvl(2,1800,'accent6',0,628650,-285750,'–','+mn-lt','l',600)\n  +''.join(lvl(i,1600,'tx1',0,628650+(i-2)*285750,-285750,'•','+mn-lt','l',400) for i in range(3,10))\n  +'</p:bodyStyle><p:otherStyle>'+''.join(lvl(i,1800,'tx1',font='+mn-lt') for i in range(1,10))+'</p:otherStyle></p:txStyles>')\nme.replace(ts,ts_new)\n\nDARKT=lvl(1,None,'bg1')\nP1=(.7,1.75,5.8,4.6); P2=(6.83,1.75,5.8,4.6)\nLAY={\n'Title Slide':('title',True,title((.7,1.7,6.3,2.5),lvl(1,5000,'bg1'),typ='ctrTitle')+ph(3,'Subtitle','subTitle',1,(.7,4.45,5.9,1.3),'Click to add subtitle',plain(2200,'accent3'),Z)),\n'Section Header':('secHead',True,title((.7,2.75,6.6,1.1),lvl(1,5400,'bg1'))+ph(3,'Part Label','body',13,(.7,2.15,6.6,.5),'Part number',plain(2200,'accent2',1),Z+' anchor=\"b\"')+ph(4,'Section Summary','body',1,(.7,4.1,5.9,1.4),'What this part covers',plain(2200,'accent3'),Z)+foot(True)),\n'Agenda':('obj',False,title()+''.join(ph(10+2*i,f'Part {i+1} Heading','body',13+2*i,(.7,1.95+1.5*i,3.4,1.1),'Part name',plain(2800,'accent1',1,font='+mj-lt'),Z+' anchor=\"t\"')+ph(11+2*i,f'Part {i+1} Topics','body',14+2*i,(4.3,1.95+1.5*i,8.33,1.1),'Topics in this part',plain(2000,'tx1',0,300),Z+' anchor=\"t\"') for i in range(3))+foot()),\n'Title and Content':('obj',False,title()+ph(3,'Content Placeholder',None,1,(.7,1.75,11.93,4.5),'First level|Second level',body=Z)+foot()),\n'Title Only':('titleOnly',False,title()+NOTE()+foot()),\n'Text and Drawing':('obj',False,title()+ph(3,'Text Placeholder','body',1,(.7,1.85,6.1,4.5),'First level|Second level',body=Z)+foot()),\n'Table':('tbl',False,title()+ph(3,'Table Placeholder','tbl',13,(.7,1.75,11.93,4.3),'Click the icon to add a table',plain(1800),Z)+NOTE()+foot()),\n'Text and Picture':('obj',False,title()+ph(3,'Text Placeholder','body',1,(.7,1.75,4.9,4.45),'Text',plain(2000,after=1000),Z)+ph(4,'Picture Placeholder','pic',13,(6.43,1.75,5.8+.4,4.12),'Click the icon to add a photo',plain(1600),geom=True)+ph(5,'Caption Placeholder','body',14,(6.43,5.95,6.2,.35),'Photo caption',plain(1400,'accent6'),Z)+NOTE(4.9)+foot()),\n'Text and Two Pictures':('obj',False,title()+ph(3,'Text Placeholder','body',1,(.7,1.75,3.9,4.5),'Text',plain(2000,after=1000),Z)\n   +''.join(ph(4+2*i,f'Picture Placeholder {i+1}','pic',13+2*i,(5.03+3.95*i,1.75,3.65,3.75),'Click the icon to add a photo',plain(1600),geom=True)+ph(5+2*i,f'Caption Placeholder {i+1}','body',14+2*i,(5.03+3.95*i,5.62,3.65,.7),'Photo caption',plain(1400,'accent6'),Z) for i in range(2))+foot()),\n'Comparison':('twoTxTwoObj',False,title()+''.join(ph(3+2*i,f'{s} Heading','body',13+2*i,(.7+6.13*i,1.75,5.8,.7),'Heading',plain(2400,'bg1',1,font='+mj-lt'),'lIns=\"228600\" tIns=\"0\" rIns=\"228600\" bIns=\"0\" anchor=\"ctr\"',fill=f)+ph(4+2*i,f'{s} Content',None,14+2*i,(.7+6.13*i,2.45,5.8,3.7),'Content',plain(2000,after=900),CARD,fill='bg2') for i,(s,f) in enumerate((('Left','accent1'),('Right','accent4'))))+NOTE()+foot()),\n'Chart and Text':('chartAndTx',False,title()+ph(3,'Chart Placeholder','chart',13,(.7,1.65,8.1,4.65),'Click the icon to add a chart',plain(1600))+ph(4,'Text Placeholder','body',1,(9.2,1.95,3.43,4.2),'Text',plain(2000,after=1200),Z)+NOTE()+foot()),\n'Quote':('obj',False,title()+ph(3,'Quote Placeholder','body',13,(.7,2.0,6.6,2.7),'Quotation',plain(3200,'accent1',0,font='+mj-lt',line=105000),Z)+ph(4,'Attribution Placeholder','body',14,(.7,4.95,6.6,1.2),'Name and work',plain(1800,'accent6',after=300),Z)+NOTE()+foot()),\n'Closing Summary':('obj',True,title(lst=DARKT)+ph(3,'Summary Placeholder','body',1,(.7,1.85,7.4,4.6),'Key points',plain(2000,'bg1',after=1400),Z)+foot(True)),\n}\nfor l in list(prs.slide_layouts): prs.slide_layouts.remove(l)\nlst=me.find(qn('p:sldLayoutIdLst'))\nif lst is None:\n    lst=parse_xml(f'<p:sldLayoutIdLst {NS}/>'); me.find(qn('p:clrMap')).addnext(lst)\nfor i,(n,(typ,dark,body)) in enumerate(LAY.items(),1):\n    if typ in('chartAndTx',): typ='obj'\n    bg='<p:bg><p:bgPr><a:solidFill><a:schemeClr val=\"tx2\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>' if dark else ''\n    xml=f'<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><p:sldLayout {NS} type=\"{typ}\" preserve=\"1\"><p:cSld name=\"{n}\">{bg}<p:spTree>{GRP}{body}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>'\n    xml=xml.replace('type=\"obj\" preserve','preserve') if n not in('Title and Content',) else xml\n    part=SlideLayoutPart.load(PackURI(f'/ppt/slideLayouts/slideLayout{100+i}.xml'),CT.PML_SLIDE_LAYOUT,prs.part.package,xml.encode('utf8'))\n    part.relate_to(master.part,RT.SLIDE_MASTER); rid=master.part.relate_to(part,RT.SLIDE_LAYOUT)\n    lst.append(parse_xml(f'<p:sldLayoutId {NS} id=\"{2147483700+i}\" r:id=\"{rid}\"/>'))\nL={l.name:l for l in prs.slide_layouts}\n\n# ---------- helpers ----------\ndef clr(fmt,c): fmt.theme_color=c\ndef new(layout,ttl,notes):\n    s=prs.slides.add_slide(L[layout]); s.shapes.title.text_frame.text=ttl\n    s.notes_slide.notes_text_frame.text=notes\n    return s\ndef finish(s):\n    for sp in list(s.placeholders):\n        if sp.has_text_frame and not sp.text_frame.text.strip(): raise SystemExit(f'empty placeholder {sp.name} on {s.shapes.title.text}')\n    ids=max(int(x) for x in s._element.xpath('//p:cNvPr/@id'))\n    for l in s.slide_layout.placeholders:\n        if l._element.ph.get('type') in('ftr','sldNum'):\n            e=copy.deepcopy(l._element); ids+=1; e.nvSpPr.cNvPr.set('id',str(ids))\n            sp=e.find(qn('p:spPr')); [sp.remove(c) for c in list(sp)]\n            ls=e.find(qn('p:txBody')).find(qn('a:lstStyle')); [ls.remove(c) for c in list(ls)]\n            bp=e.find(qn('p:txBody')).find(qn('a:bodyPr')); bp.attrib.clear(); [bp.remove(c) for c in list(bp)]\n            s.shapes._spTree.append(e)\ndef P(s,i): return next(p for p in s.placeholders if p.placeholder_format.idx==i)\ndef put(shape,paras):\n    \"\"\"paras: str | (level,str) | list of (text,{b,color,size,font,link}) runs\"\"\"\n    tf=shape.text_frame\n    for i,p in enumerate(paras):\n        para=tf.paragraphs[0] if i==0 else tf.add_paragraph()\n        if isinstance(p,tuple): para.level=p[0]; p=p[1]\n        for t,o in ([(p,{})] if isinstance(p,str) else p):\n            r=para.add_run(); r.text=t\n            if 'b' in o: r.font.bold=o['b']\n            if 'size' in o: r.font.size=Pt(o['size'])\n            if 'color' in o: clr(r.font.color,o['color'])\n            if 'font' in o: r.font.name=o['font']\n            if 'link' in o: r.hyperlink.address=o['link']\n    return tf\ndef drop(s,i): P(s,i)._element.getparent().remove(P(s,i)._element)\ndef alt(sh,text,name=None):\n    c=sh._element.xpath('.//p:cNvPr')[0]; c.set('descr',text)\n    if name: c.set('name',name)\ndef tb(s,box,paras,size=18,color=TC.TEXT_1,align=PP_ALIGN.LEFT,anchor=MSO_ANCHOR.TOP,after=0,name=None,b=None):\n    t=s.shapes.add_textbox(*[E(v) for v in box]); tf=put(t,paras); fmt(t,size,color,align,anchor,after,b)\n    tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0\n    if name: t.name=name\n    return t\ndef fmt(t,size,color,align,anchor,after,b=None):\n    tf=t.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor\n    for p in tf.paragraphs:\n        p.alignment=align; p.space_after=Pt(after)\n        for r in p.runs:\n            if r.font.size is None: r.font.size=Pt(size)\n            if r.font.color.type is None and not r.hyperlink.address: clr(r.font.color,color)\n            if b is not None and r.font.bold is None: r.font.bold=b\ndef box(s,kind,b,fill,name=None,line=None,parent=None):\n    sh=(parent or s).shapes.add_shape(kind,*[E(v) for v in b])\n    st=sh._element.find(qn('p:style')); \n    if st is not None: sh._element.remove(st)\n    sh.fill.solid(); clr(sh.fill.fore_color,fill)\n    if line: clr(sh.line.color,line); sh.line.width=Pt(1)\n    else: sh.line.fill.background()\n    if name: sh.name=name\n    return sh\ndef card(s,b,fill=TC.BACKGROUND_2,name='Card'):\n    sh=box(s,SH.ROUNDED_RECTANGLE,b,fill,name); sh.adjustments[0]=.12/min(b[2],b[3]); return sh\nICON=json.load(open('icons.json'))\ndef icon(s,key,x,y,d,fill=TC.ACCENT_1,fg='bg1',desc=''):\n    g=s.shapes.add_group_shape(); box(s,SH.OVAL,(x,y,d,d),fill,'Circle',parent=g)\n    ic=ICON[key]; vb=ic['vb']; pen=RecordingPen(); parse_path(ic['d'],pen)\n    k=100; pt=lambda q:f'<a:pt x=\"{int((q[0]-vb[0])*k)}\" y=\"{int((q[1]-vb[1])*k)}\"/>'\n    out=''\n    for op,a in pen.value:\n        if op=='moveTo': out+=f'<a:moveTo>{pt(a[0])}</a:moveTo>'\n        elif op=='lineTo': out+=f'<a:lnTo>{pt(a[0])}</a:lnTo>'\n        elif op=='curveTo': out+='<a:cubicBezTo>'+''.join(map(pt,a))+'</a:cubicBezTo>'\n        elif op=='qCurveTo': assert len(a)==2; out+='<a:quadBezTo>'+''.join(map(pt,a))+'</a:quadBezTo>'\n        elif op=='closePath': out+='<a:close/>'\n    h=d*.5; w=h*vb[2]/vb[3]\n    if w>d*.56: h*=d*.56/w; w=d*.56\n    sh=box(s,SH.RECTANGLE,(x+(d-w)/2,y+(d-h)/2,w,h),TC.BACKGROUND_1,'Icon',parent=g)\n    sh.fill.fore_color.theme_color={'bg1':TC.BACKGROUND_1,'tx2':TC.TEXT_2}[fg]\n    pg=sh._element.spPr.find(qn('a:prstGeom'))\n    pg.getparent().replace(pg,parse_xml(f'<a:custGeom {NS}><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"{int(vb[2]*k)}\" h=\"{int(vb[3]*k)}\">{out}</a:path></a:pathLst></a:custGeom>'))\n    alt(g,desc or key[2:]+' icon',key[2:]+' icon'); return g\ndef coins(s,x,base,stacks,desc,w=.9,gap=.18,h=.27,step=.32,dep=TC.ACCENT_1,inte=TC.ACCENT_2):\n    g=s.shapes.add_group_shape()\n    for i,(d,n) in enumerate(stacks):\n        for j in range(d+n):\n            c=box(s,SH.ROUNDED_RECTANGLE,(x+i*(w+gap),base-h-j*step,w,h),dep if j<d else inte,'Deposit coin' if j<d else 'Interest coin',parent=g); c.adjustments[0]=.5\n    alt(g,desc,'Coin stacks'); return g\nmoney=lambda v:f'${v:,.0f}'\n\n# ---------- numbers ----------\nyrs=list(range(31)); simple=[1000*(1+.05*y) for y in yrs]; comp=[round(1000*1.05**y,2) for y in yrs]\ndef fv(y): i=.05/12; return 100*((1+i)**(12*y)-1)/i\nT=[10,20,30]; deps=[1200*y for y in T]; ints=[round(fv(y)-1200*y) for y in T]\nprint(simple[-1],comp[3],comp[-1],deps,ints)\n\n# ---------- 1 title ----------\ns=new('Title Slide','How saving and interest work','Welcome. This talk assumes no background in finance. By the end you should be able to say what saving is for, explain why a bank pays you interest, and work out roughly how a sum of money grows.\\n\\nThe drawing on the right is the whole talk in one picture: the pale coins are what you put in, and the gold coins are the interest added on top. The same two colors come back later in the deck.\\n\\nExamples are in US dollars and describe US rules.')\nput(P(s,1),['A beginner’s guide to putting money aside and watching it grow'])\ncoins(s,7.6,6.2,[(1,0),(2,1),(3,2),(4,4),(5,8)],'Five stacks of coins growing from left to right. Pale coins are deposits and gold coins are interest, and the gold share grows fastest.',dep=TC.ACCENT_3); finish(s)\n\n# ---------- 2 agenda ----------\ns=new('Agenda','What we will cover','There are two parts. The first is about saving itself: why people do it, how to begin, where the money can sit and how it is protected. The second is about interest: where it comes from, how it is worked out, and why time matters so much.\\n\\nPlease ask questions as we go. If a word is new to you it is probably new to someone else too.')\nfor i,(h,tt) in enumerate([('1  Saving',['Why people save and how to start','Where to keep the money, and what protects it']),('2  Interest',['Why a bank pays you, and how the sum is worked out','Simple and compound interest, inflation, and choosing an account']),('To finish',['The main points on one slide','Sources and photo credits'])]):\n    put(P(s,13+2*i),[h]); put(P(s,14+2*i),tt)\n    if i:\n        ln=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,E(.7),E(1.7+1.5*i),E(12.63),E(1.7+1.5*i)); clr(ln.line.color,TC.ACCENT_3); ln.line.width=Pt(1); alt(ln,'Divider line','Divider')\nfinish(s)\n\n# ---------- 3 section ----------\ndef section(part,ttl,sub,stack,labels,notes,desc):\n    s=new('Section Header',ttl,notes); put(P(s,13),[part]); put(P(s,1),[sub])\n    coins(s,8.0,5.6,stack,desc,w=1.7,h=.42,step=.5,dep=TC.ACCENT_3)\n    for y,t,c in labels: tb(s,(9.95,y,2.7,.4),[t],20,c,anchor=MSO_ANCHOR.MIDDLE,name='Coin label')\n    finish(s)\nsection('Part 1','Saving','Why people save, how to start, and where the money can go',[(4,0)],[(4.38,'What you put in',TC.ACCENT_3)],'We start with saving on its own, before any interest is added. The stack on the right is only the money you put in yourself.','A stack of four pale coins standing for money you put in')\n\n# ---------- 4 why save ----------\ns=new('Text and Drawing','Saving means keeping some money for later','Read the definition in your own words, then go through the three reasons.\\n\\nA surprise might be a car repair or a week without work. A goal has a price and a date, such as a course or a trip. Later in life can mean decades away, which is where interest does the most work.\\n\\nAsk the audience: which of the three would matter most to you this year?')\nput(P(s,1),['Saving is choosing not to spend part of your money now, so that you can use it later. The amount can be small. What matters most at the start is doing it regularly, because regular amounts add up and because money left alone in the right place can earn a little extra on its own. That extra is called interest, and it is the subject of Part 2.'])\np=P(s,1).text_frame.paragraphs[0]; pp=p._p.get_or_add_pPr(); pp.set('marL','0'); pp.set('indent','0'); pp.append(parse_xml(f'<a:buNone {NS}/>')); p.line_spacing=1.15\nP(s,1).left,P(s,1).top,P(s,1).width,P(s,1).height=E(.7),E(1.95),E(5.3),E(4.2)\nfor i,(k,h,d) in enumerate([('FaUmbrella','For surprises','A repair, a medical bill, or a gap between jobs'),('FaBullseye','For goals','Something with a price and a date, such as a course'),('FaSeedling','For later in life','Money you will not need for many years')]):\n    y=1.95+1.45*i; icon(s,k,6.9,y,1.0,TC.ACCENT_1); tb(s,(8.2,y+.05,4.43,1.0),[[(h,{'b':True,'size':22,'color':TC.TEXT_2})],d],18,name=h)\nfinish(s)\n\n# ---------- 5 steps ----------\ns=new('Text and Drawing','Five steps start a saving habit','Walk through the steps in order; each one depends on the one before.\\n\\nThe example on the right uses steps 2 and 3. A $600 laptop, wanted in 12 months, means $50 a month. If $50 is too much, move the date rather than giving up: over 20 months it is $30 a month.\\n\\nStep 4 matters because a transfer that happens on payday does not rely on remembering.')\nput(P(s,1),['List what comes in and what goes out each month','Pick one goal, with a price and a date','Divide the price by the number of months','Set up an automatic transfer for payday','Check every few months and adjust the amount'])\nfor p in P(s,1).text_frame.paragraphs:\n    pp=p._p.get_or_add_pPr(); pp.set('marL','457200'); pp.set('indent','-457200'); p.space_after=Pt(18); pp.append(parse_xml(f'<a:buFont {NS} typeface=\"+mj-lt\"/>')); pp.append(parse_xml(f'<a:buAutoNum {NS} type=\"arabicPeriod\"/>'))\n    p.runs[0].font.size=Pt(22)\ncard(s,(7.5,1.85,5.13,4.1),name='Example card')\ntb(s,(7.85,2.1,4.43,.4),['Example: a laptop'],20,TC.TEXT_2,b=True,name='Example heading')\ntb(s,(7.85,2.65,4.43,1.3),[[('Price\\t$600',{})],[('Months until you want it\\t12',{})]],20,after=8,name='Example inputs')\ntb(s,(7.85,4.0,4.43,1.65),[[('$50',{'b':True,'size':60,'color':TC.ACCENT_1,'font':'+mj-lt'})],'to put aside each month'],20,name='Example result')\nfor p in [x for x in s.shapes if x.name=='Example inputs'][0].text_frame.paragraphs:\n    p._p.get_or_add_pPr().append(parse_xml(f'<a:tabLst {NS}><a:tab pos=\"{E(4.4)}\" algn=\"r\"/></a:tabLst>'))\nfinish(s)\n\n# ---------- 6 table ----------\ns=new('Table','Easy access and higher interest usually pull apart','Read down the second and third columns together. As money becomes harder to take out, the interest usually improves.\\n\\nA certificate of deposit, or CD, is a deposit you agree to leave alone for a set time, such as one year. In return the rate is usually fixed. Many countries have the same thing under the name fixed-term deposit.\\n\\nMost people use more than one of these: checking for bills, savings for emergencies, and perhaps a CD for money with a known date.')\nrows=[('Where','Taking money out','Interest','Often suits'),('Cash at home','Any time','None','Small everyday needs'),('Checking account','Any time, by card or transfer','Little or none','Bills and daily spending'),('Savings account','Usually within a day or so','Yes, but the rate can change','Emergency money and goals'),('Certificate of deposit (CD)','At the end of a set term; leaving early usually costs a penalty','Yes, usually fixed for the term','Money needed on a known date')]\ngf=P(s,13).insert_table(5,4); tbl=gf.table\nfor c,w in enumerate((2.75,3.7,2.74,2.74)): tbl.columns[c].width=E(w)\nfor r,row in enumerate(rows):\n    tbl.rows[r].height=E(.6 if r==0 else .85)\n    for c,v in enumerate(row):\n        ce=tbl.cell(r,c); ce.text=v; ce.vertical_anchor=MSO_ANCHOR.MIDDLE; ce.margin_left=ce.margin_right=E(.15)\n        f=ce.text_frame.paragraphs[0].runs[0].font; f.size=Pt(18); f.bold=(r==0 or c==0)\ntbl.first_col=False\nalt(gf,'Table comparing cash at home, a checking account, a savings account and a certificate of deposit by access, interest and use','Table: where to keep savings')\nput(P(s,20),['Typical features. Terms differ between banks, so check the account details.']); finish(s)\n\n# ---------- 7 insurance ----------\ns=new('Text and Picture','Insurance protects your balance, not the vault','People often picture their savings as cash behind a heavy door. In practice a balance is a record of what the bank owes you, and most of the money has been lent out. What protects you if the bank fails is deposit insurance.\\n\\nIn the United States the FDIC covers banks and the NCUA covers credit unions, both up to $250,000 per depositor, per institution, for each ownership category. Ownership category means, for example, an account in your name only versus a joint account.\\n\\nInvestments such as shares and funds are not covered, even when a bank sells them. If your audience is outside the US, swap in the local limit.')\nput(P(s,1),[[('$250,000',{'b':True,'size':54,'color':TC.ACCENT_1,'font':'+mj-lt'})],'covered for each depositor, at each insured bank, in each ownership category',[('If the bank fails: ',{'b':True}),('deposits within the limit are repaid.',{})],[('Not covered: ',{'b':True}),('shares and funds, even if a bank sells them.',{})]])\npic=P(s,13).insert_picture(M+'bank-vault.jpg'); alt(pic,'A round steel bank vault door standing open beside a barred entrance','Photo: bank vault')\nput(P(s,14),['An open bank vault']); put(P(s,20),['US rules. Source: FDIC, Deposit Insurance.']); finish(s)\n\n# ---------- 8 timeline ----------\ns=new('Title Only','Protection for savers grew over two centuries','You do not need to remember these dates. The point is the direction: first a place for small savers, then protection if a bank fails, then clear information about rates.\\n\\n1810: Henry Duncan, a parish minister, opened a savings bank in Ruthwell, Scotland, for people with little money.\\n1900: the Burlington Savings Bank building in Vermont. We will see a photo of it shortly.\\n1933: after thousands of US bank failures, the Banking Act of 1933 created the FDIC.\\n1991: the Truth in Savings Act led to the APY figure you now see on every US account.\\n2008: the insurance limit went from $100,000 to $250,000 during the financial crisis. It was made permanent in 2010.\\n\\nThe spacing on the line is even, not to scale.')\nev=[('1810','A savings bank for people with little money opens in Ruthwell, Scotland'),('1900','The Burlington Savings Bank building goes up in Vermont'),('1933','The US creates the FDIC to insure bank deposits'),('1991','A US law sets one standard way to state savings rates'),('2008','The US insurance limit rises from $100,000 to $250,000')]\ncw=2.2; gp=(11.93-5*cw)/4; ly=3.15; prev=None\nfor i,(y,d) in enumerate(ev):\n    x=.7+i*(cw+gp)\n    dot=box(s,SH.OVAL,(x,ly-.14,.28,.28),TC.ACCENT_2 if i==4 else TC.ACCENT_1,f'Marker {y}'); alt(dot,f'Timeline marker for {y}')\n    if prev is not None:\n        c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,1,1); c.begin_connect(prev,6); c.end_connect(dot,2); clr(c.line.color,TC.ACCENT_1); c.line.width=Pt(3); alt(c,'Timeline line',f'Line to {y}')\n    prev=dot\n    tb(s,(x,2.2,cw,.65),[y],36,TC.TEXT_2,b=True,anchor=MSO_ANCHOR.BOTTOM,name=f'Year {y}').text_frame.paragraphs[0].runs[0].font.name='+mj-lt'\n    tb(s,(x,3.6,cw,2.0),[d],18,name=f'Event {y}')\nput(P(s,20),['Evenly spaced, not to scale. Sources: Savings Banks Museum; FDIC; Truth in Savings Act; Library of Congress.']); finish(s)\n\n# ---------- 9 section ----------\nsection('Part 2','Interest','Where the extra money comes from, and what makes it grow',[(4,3)],[(4.38,'What you put in',TC.ACCENT_3),(2.63,'Interest on top',TC.ACCENT_2)],'Same stack as before, with gold on top. The gold is interest: money added to your savings that you did not put there yourself. This part explains where it comes from.','The same four pale coins with three gold coins on top standing for interest')\n\n# ---------- 10 photos ----------\ns=new('Text and Two Pictures','A bank account is a loan from you to the bank','This is the idea that surprises most beginners. When you deposit money you are the lender and the bank is the borrower. Interest is what it pays you for the loan.\\n\\nThe photos show two savings banks: a small one in Falls Village, Connecticut, and a city one in Burlington, Vermont, built in 1900, which was on the timeline. The size is different but the business is the same: gather deposits and lend them out.')\nput(P(s,1),['When you put money in a savings account, you are lending it to the bank. The bank uses it, and pays you interest in return. This works the same way in a village bank and in a large city one: many small deposits are gathered together and lent to people who need to borrow.'])\nP(s,1).text_frame.paragraphs[0].line_spacing=1.15\nfor i,(f,a,c) in enumerate([('small-savings-bank.jpg','A small white building with the words Savings Bank above its porch','The savings bank in Falls Village, Connecticut'),('city-savings-bank.jpg','A red brick corner building with a tall conical tower','The Burlington Savings Bank building in Burlington, Vermont, built in 1900')]):\n    alt(P(s,13+2*i).insert_picture(M+f),a,'Photo: '+f[:-4]); put(P(s,14+2*i),[c])\nfinish(s)\n\n# ---------- 11 process ----------\ns=new('Title Only','Interest reaches you in four steps','Follow the arrows from left to right, then back to the start.\\n\\nThe bank charges borrowers a higher rate than it pays savers. The gap covers its running costs, loans that are never repaid, and its profit.\\n\\nThis is a simplified picture. A bank does not hand your particular dollars to one borrower, and it keeps some money available so that savers can withdraw. But the flow is right: borrowers pay interest, and a share of it comes to you.')\nbw,bh=2.45,2.35; gp=(11.93-4*bw)/3; bx=[]\nfor i,(h,d) in enumerate([('You deposit','Your money goes into a savings account'),('The bank lends','It lends to people buying homes or running businesses'),('Borrowers pay','They repay the loan with interest added'),('You are paid','The bank passes on part of that interest')]):\n    last=i==3; sh=card(s,(.7+i*(bw+gp),2.1,bw,bh),TC.ACCENT_2 if last else TC.ACCENT_1,f'Step {i+1}'); fg=TC.TEXT_1 if last else TC.BACKGROUND_1\n    put(sh,[[(f'{i+1}  {h}',{'b':True,'size':22})],d]); fmt(sh,18,fg,PP_ALIGN.LEFT,MSO_ANCHOR.MIDDLE,6)\n    sh.text_frame.margin_left=sh.text_frame.margin_right=E(.18); bx.append(sh)\ndef arrow(c):\n    clr(c.line.color,TC.TEXT_2); c.line.width=Pt(2.5); c.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd {NS} type=\"triangle\" w=\"med\" len=\"med\"/>'))\nfor i in range(3):\n    c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,1,1); c.begin_connect(bx[i],3); c.end_connect(bx[i+1],1); arrow(c); alt(c,f'Arrow from step {i+1} to step {i+2}',f'Arrow {i+1} to {i+2}')\nc=s.shapes.add_connector(MSO_CONNECTOR.ELBOW,0,0,1,1); c.begin_connect(bx[3],2); c.end_connect(bx[0],2); arrow(c); alt(c,'Arrow from step 4 back to step 1','Arrow 4 to 1')\nx1=bx[0].left+bx[0].width//2; x4=bx[3].left+bx[3].width//2; yb=bx[0].top+bx[0].height; W=12700; H=x4-x1\nxf=c._element.spPr.find(qn('a:xfrm')); xf.attrib.clear(); xf.set('rot','5400000')\nxf.off.set('x',str((x1+x4)//2-W//2)); xf.off.set('y',str(yb-H//2)); xf.ext.set('cx',str(W)); xf.ext.set('cy',str(H))\ng=c._element.spPr.find(qn('a:prstGeom')); [g.remove(k) for k in list(g)]; g.append(parse_xml(f'<a:avLst {NS}><a:gd name=\"adj1\" fmla=\"val {int(E(.65)/W*100000)}\"/></a:avLst>'))\ntb(s,(3.2,5.3,6.93,.4),['Leave the interest in, and next time the bank pays you on a larger balance'],18,TC.TEXT_2,PP_ALIGN.CENTER,name='Loop label')\nput(P(s,20),['Simplified. The bank keeps the rest of the interest to cover costs, unpaid loans and profit.']); finish(s)\n\n# ---------- 12 formula ----------\ns=new('Title Only','Three things decide how much interest you get','Interest for one year is the amount multiplied by the rate. The rate is a percentage: 5% means 5 out of every 100, so $1,000 earns 10 lots of $5, which is $50.\\n\\nThe starting amount has a proper name, the principal. You will see that word in bank documents.\\n\\nIncrease any one of the three and the interest goes up. We use 5% all the way through because it keeps the sums easy. It is not a forecast; real rates may be much lower and they change.')\ncw=2.5; op=(11.93-4*cw)/3\nfor i,(k,v,h,d) in enumerate([('FaCoins','$1,000','Amount','What you put in, also called the principal'),('FaPercent','5%','Rate','The share paid to you each year'),('FaClock','1 year','Time','How long you leave the money alone'),('FaPiggyBank','$50','Interest','What is added to your savings')]):\n    x=.7+i*(cw+op); last=i==3\n    card(s,(x,1.95,cw,3.95),TC.BACKGROUND_2,h+' card')\n    icon(s,k,x+.25,2.2,.9,TC.ACCENT_2 if last else TC.ACCENT_1,'tx2' if last else 'bg1')\n    tb(s,(x+.25,3.3,cw-.4,.75),[v],36,TC.ACCENT_4 if last else TC.ACCENT_1,b=True,anchor=MSO_ANCHOR.MIDDLE,name=h+' value').text_frame.paragraphs[0].runs[0].font.name='+mj-lt'\n    tb(s,(x+.25,4.15,cw-.45,1.6),[[(h,{'b':True,'size':20,'color':TC.TEXT_2})],d],18,name=h)\n    if not last: tb(s,(x+cw,3.35,op,.65),['=' if i==2 else '×'],36,TC.TEXT_2,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE,b=True,name='Operator')\nput(P(s,20),['The 5% rate is an example used throughout this presentation. Real rates vary and change.']); finish(s)\n\n# ---------- 13 comparison ----------\ns=new('Comparison','Compound interest pays interest on your interest','Both columns start with $1,000 at 5% for three years. In year 1 they are identical.\\n\\nIn year 2 the compound account pays 5% of $1,050, not of $1,000, so you get $52.50. In year 3 it pays 5% of $1,102.50, which is $55.13.\\n\\nAfter three years the difference is only $7.63. That looks like nothing, and it is fair to say so. The next slide shows what happens when you wait longer.\\n\\nMost savings accounts pay compound interest, as long as you leave the interest in.')\nfor i,(h,d,r,tot) in enumerate([('Simple interest','Paid only on the money you first put in.',('$50.00','$50.00','$50.00'),'$1,150.00'),('Compound interest','Paid on your money and on the interest already added.',('$50.00','$52.50','$55.13'),'$1,157.63')]):\n    put(P(s,13+2*i),[h]); b=P(s,14+2*i)\n    put(b,[d]+[f'Year {n+1} interest\\t{v}' for n,v in enumerate(r)]+[[(f'You end with\\t{tot}',{'b':True,'size':24,'color':TC.ACCENT_1 if i==0 else TC.ACCENT_4})]])\n    for p in b.text_frame.paragraphs[1:]: p._p.get_or_add_pPr().append(parse_xml(f'<a:tabLst {NS}><a:tab pos=\"{E(5.25)}\" algn=\"r\"/></a:tabLst>'))\n    b.text_frame.paragraphs[0].space_after=Pt(16); b.text_frame.paragraphs[3].space_after=Pt(16)\nput(P(s,20),['Example: $1,000 left for three years at 5% a year, with interest added once a year.']); finish(s)\n\n# ---------- charts ----------\ndef style_axis(ax,numfmt=None,grid=False):\n    ax.tick_labels.font.size=Pt(14); clr(ax.tick_labels.font.color,TC.ACCENT_6); ax.major_tick_mark=XL_TICK_MARK.NONE\n    ax.has_major_gridlines=grid\n    if grid: clr(ax.major_gridlines.format.line.color,TC.BACKGROUND_2); ax.major_gridlines.format.line.width=Pt(1); ax.format.line.fill.background()\n    else: clr(ax.format.line.color,TC.ACCENT_6)\n    if numfmt: ax.tick_labels.number_format=numfmt; ax.tick_labels.number_format_is_linked=False\ndef axt(ax,t):\n    ax.has_title=True; ax.axis_title.text_frame.text=t; f=ax.axis_title.text_frame.paragraphs[0].runs[0].font; f.size=Pt(14); f.bold=False; clr(f.color,TC.ACCENT_6)\n# ---------- 14 line ----------\ns=new('Chart and Text','Given time, compounding pulls well ahead','This is the same $1,000 at 5%, left alone for 30 years. Nothing more is added.\\n\\nWith simple interest you gain $50 every year, so the line is straight and ends at $2,500. With compound interest each year adds a little more than the one before, so the line bends upward and ends at about $4,322.\\n\\nFor the first ten years the lines are close together. Most of the gap opens in the second half, which is why time matters more than people expect.')\ncd=CategoryChartData(number_format='\"$\"#,##0'); cd.categories=[str(y) for y in yrs]; cd.add_series('Compound interest',comp); cd.add_series('Simple interest',simple)\ngf=P(s,13).insert_chart(XL_CHART_TYPE.LINE,cd); ch=gf.chart; ch.has_legend=False; ch.has_title=False; ch.font.size=Pt(14)\nstyle_axis(ch.value_axis,'\"$\"#,##0',True); style_axis(ch.category_axis); ch.value_axis.maximum_scale=5000; ch.value_axis.minimum_scale=0; ch.value_axis.major_unit=1000; axt(ch.category_axis,'Years')\nca=ch.category_axis._element\nfor tag in('c:tickLblSkip','c:tickMarkSkip'):\n    ca.find(qn('c:noMultiLvlLbl')).addprevious(parse_xml(f'<{tag} xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" val=\"5\"/>'))\nch.value_axis._element.find(qn('c:crossBetween')).set('val','midCat')\nfor sr,c,tc in zip(ch.plots[0].series,(TC.ACCENT_2,TC.ACCENT_1),(TC.ACCENT_4,TC.ACCENT_1)):\n    sr.smooth=False; sr.format.line.width=Pt(3.5); clr(sr.format.line.color,c); sr.marker.style=None\n    from pptx.enum.chart import XL_MARKER_STYLE; sr.marker.style=XL_MARKER_STYLE.NONE\n    dl=sr.points[30].data_label; dl.position=XL_LABEL_POSITION.RIGHT; dl.font.size=Pt(14); dl.font.bold=True; clr(dl.font.color,tc)\n    d=sr._element.xpath('.//c:dLbl')[0]\n    for k,v in(('showLegendKey',0),('showVal',1),('showCatName',0),('showSerName',1),('showPercent',0),('showBubbleSize',0)):\n        e=d.find(qn('c:'+k)); e.set('val',str(v))\n    d.append(parse_xml('<c:separator xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\">\\n</c:separator>'))\ndef plot(ch,x,y,w,h):\n    pa=ch._chartSpace.chart.plotArea; l=pa.find(qn('c:layout'))\n    n=parse_xml(f'<c:layout xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\"><c:manualLayout><c:layoutTarget val=\"inner\"/><c:xMode val=\"edge\"/><c:yMode val=\"edge\"/><c:x val=\"{x}\"/><c:y val=\"{y}\"/><c:w val=\"{w}\"/><c:h val=\"{h}\"/></c:manualLayout></c:layout>')\n    if l is not None: pa.replace(l,n)\n    else: pa.insert(0,n)\nplot(ch,.09,.04,.68,.78)\nalt(gf,'Line chart of $1,000 at 5% over 30 years. Simple interest reaches $2,500 and compound interest reaches about $4,322.','Chart: simple and compound growth')\nput(P(s,1),[[('$1,822',{'b':True,'size':44,'color':TC.ACCENT_4,'font':'+mj-lt'})],'more after 30 years, from the same $1,000 and the same rate',[('For the first ten years the two lines stay close. The gap needs time.',{})]])\nput(P(s,20),['Example: one deposit of $1,000 at 5% a year, interest added once a year, before any tax.']); finish(s)\n\n# ---------- 15 quote ----------\ns=new('Quote','Franklin described compounding in 1748','Benjamin Franklin wrote this in a short letter of advice to a young tradesman. \"Beget\" is an old word for having children. So: money has children, and the children have children.\\n\\nThat is compound interest in one sentence. In the drawing, the first pale coin is the money, the gold coins are its offspring, and then the offspring of the offspring.\\n\\nThe better known line \"a penny saved is a penny earned\" is often credited to Franklin, but he did not write it in that form.')\nput(P(s,13),['“Money can beget Money, and its Offspring can beget more, and so on.”']); put(P(s,14),[[('Benjamin Franklin',{'b':True,'color':TC.TEXT_1})],'“Advice to a Young Tradesman,” 1748'])\ng=coins(s,8.2,4.55,[(1,0),(1,2),(1,6)],'Three stacks of coins: one pale coin alone, then with two gold coins on top, then with six',w=1.25,gap=.34,h=.32,step=.38)\nfor i,l in enumerate(['Money','Its offspring','And so on']): tb(s,(8.2-.12+i*1.59,4.72,1.49,.4),[l],18,TC.TEXT_2,PP_ALIGN.CENTER,name='Stack label')\nput(P(s,20),['Source: Founders Online, US National Archives. “Beget” means to bring into being.']); finish(s)\n\n# ---------- 16 column ----------\ns=new('Chart and Text','Small regular deposits can end up mostly interest','Now a more realistic case: $100 every month at 5%, with interest added monthly.\\n\\nAfter 10 years, almost all of the money is what you put in. After 20 years interest is catching up. After 30 years you have put in $36,000, and interest has added about $47,000.\\n\\nStarting early is worth more than starting big, because the early deposits have the longest time to grow. Remember that 5% is only an example and that this ignores tax and inflation. Inflation is next.')\ncd=CategoryChartData(number_format='\"$\"#,##0'); cd.categories=[f'After {y} years' for y in T]; cd.add_series('What you put in',deps); cd.add_series('Interest',ints)\ngf=P(s,13).insert_chart(XL_CHART_TYPE.COLUMN_STACKED,cd); ch=gf.chart; ch.has_title=False; ch.font.size=Pt(14)\nch.has_legend=True; ch.legend.position=XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout=False; ch.legend.font.size=Pt(14); clr(ch.legend.font.color,TC.TEXT_1)\nstyle_axis(ch.value_axis,'\"$\"#,##0',True); style_axis(ch.category_axis); ch.value_axis.maximum_scale=100000; ch.value_axis.minimum_scale=0; ch.value_axis.major_unit=20000\nch.plots[0].gap_width=60; ch.plots[0].overlap=100\nfor sr,c,tc in zip(ch.plots[0].series,(TC.ACCENT_1,TC.ACCENT_2),(TC.BACKGROUND_1,TC.TEXT_1)):\n    sr.format.fill.solid(); clr(sr.format.fill.fore_color,c)\n    dl=sr.data_labels; dl.show_value=True; dl.number_format='\"$\"#,##0'; dl.number_format_is_linked=False; dl.position=XL_LABEL_POSITION.CENTER; dl.font.size=Pt(14); dl.font.bold=True; clr(dl.font.color,tc)\n# the first interest segment is thinner than its label: lift the label above the column\ndls=ch.plots[0].series[1]._element.find(qn('c:dLbls'))\nC='xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"'\ndls.insert(0,parse_xml(f'<c:dLbl {C}><c:idx val=\"0\"/><c:layout><c:manualLayout><c:x val=\"0\"/><c:y val=\"-0.045\"/></c:manualLayout></c:layout><c:dLblPos val=\"ctr\"/><c:showLegendKey val=\"0\"/><c:showVal val=\"1\"/><c:showCatName val=\"0\"/><c:showSerName val=\"0\"/><c:showPercent val=\"0\"/><c:showBubbleSize val=\"0\"/></c:dLbl>'))\nalt(gf,'Stacked column chart of saving $100 a month at 5%. '+'; '.join(f'after {y} years {money(d)} put in and {money(n)} interest' for y,d,n in zip(T,deps,ints)),'Chart: monthly saving')\nput(P(s,1),[[(money(deps[2]+ints[2]),{'b':True,'size':44,'color':TC.ACCENT_4,'font':'+mj-lt'})],'after 30 years of saving $100 a month','More than half of that is interest. After 10 years, most of the money is still your own.'])\nput(P(s,20),['Example: $100 at the end of each month, 5% a year added monthly, before any tax. Rounded to the dollar.']); finish(s)\n\n# ---------- 17 inflation ----------\ns=new('Title Only','Inflation decides what your interest is worth','Inflation means that prices in general go up over time. It matters to savers because a balance is only worth what it can buy.\\n\\nTake $1,000 at 5% for a year: you have $1,050. If prices rose 3%, a basket of shopping that cost $1,000 now costs $1,030. So you are really $20 better off, not $50.\\n\\nIf prices rise by more than your interest rate, the number in your account still goes up but it buys less. Cash at home has the same problem with no interest to soften it.')\ncols=[(.7,3.4,'$1,050','Your $1,000 after a year at 5% interest',TC.ACCENT_1),(4.75,3.4,'$1,030','The price of $1,000 worth of shopping after 3% inflation',TC.ACCENT_5),(8.8,3.83,'$20','What you have really gained',TC.ACCENT_4)]\nfor x,w,v,d,c in cols:\n    tb(s,(x,2.0,w,1.1),[v],60,c,b=True,anchor=MSO_ANCHOR.BOTTOM,name=v).text_frame.paragraphs[0].runs[0].font.name='+mj-lt'; tb(s,(x,3.2,w-.3,1.0),[d],20,name=v+' label')\nfor x,o in((4.05,'−'),(8.1,'=')): tb(s,(x,2.1,.5,.95),[o],44,TC.TEXT_2,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE,b=True,name='Operator')\nk=card(s,(.7,4.7,11.93,1.2),name='Takeaway'); put(k,[[('If prices rise faster than your rate, ',{'b':True}),('your balance still grows, but it buys less than before.',{})]]); fmt(k,22,TC.TEXT_2,PP_ALIGN.LEFT,MSO_ANCHOR.MIDDLE,0); k.text_frame.margin_left=E(.3)\nput(P(s,20),['Example figures: 5% interest and 3% inflation over one year.']); finish(s)\n\n# ---------- 18 checklist ----------\nURL='https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator'\ns=new('Text and Drawing','Check four things before you open an account','Use this as a checklist when comparing accounts.\\n\\nThe most useful term is APY, annual percentage yield. It already includes the effect of compounding, so two APY figures can be compared directly. Outside the US look for the local equivalent, such as AER in the UK.\\n\\nThe link opens a free calculator on Investor.gov, run by the US Securities and Exchange Commission. If you are online, open it and try the numbers on the card. The answer should be close to the $83,000 on the earlier chart.')\nput(P(s,1),['Rate',(1,'Compare the APY, which includes compounding'),(1,'Ask whether it is fixed or can change'),'Access',(1,'Look for limits or penalties on withdrawals'),'Cost',(1,'Look for monthly fees and minimum balances'),'Safety',(1,'Confirm that deposits are insured, and the limit')])\nfor p in P(s,1).text_frame.paragraphs:\n    if p.level==0: p.runs[0].font.bold=True; p.runs[0].font.size=Pt(22)\n    p.space_after=Pt(4)\n    if p.level==0 and p.text!='Rate': p.space_before=Pt(10)\ncard(s,(7.5,1.85,5.13,4.1),name='Try it card')\ntb(s,(7.85,2.1,4.43,.4),['Try it yourself'],22,TC.TEXT_2,b=True,name='Try it heading')\ntb(s,(7.85,2.65,4.43,.8),[[('Compound interest calculator on Investor.gov',{'link':URL})]],20,name='Website link')\nt=tb(s,(7.85,3.6,4.43,2.2),['Start with\\t$0','Add each month\\t$100','Years\\t30','Rate, added monthly\\t5%'],20,after=8,name='Values to try')\nfor p in t.text_frame.paragraphs: p._p.get_or_add_pPr().append(parse_xml(f'<a:tabLst {NS}><a:tab pos=\"{E(4.4)}\" algn=\"r\"/></a:tabLst>'))\nfinish(s)\n\n# ---------- 19 summary ----------\ns=new('Closing Summary','What to remember','Go back over the four points and ask someone to explain compound interest in their own words.\\n\\nThen suggest one small action for this week: choose a goal, divide it by the months, and set up the first transfer. The amount matters less than starting.\\n\\nLeave time here for questions.')\nG={'b':True,'color':TC.ACCENT_2,'size':22}\nput(P(s,1),[[('Save a little, regularly. ',G),('Give the money a goal and a date, and make the transfer automatic.',{})],[('Keep it somewhere insured. ',G),('Then weigh easy access against a better rate.',{})],[('Leave the interest in. ',G),('Compounding pays you interest on interest, and time does most of the work.',{})],[('Compare the APY with inflation. ',G),('That shows whether your money will buy more or less later.',{})]])\ncoins(s,8.9,6.1,[(2,1),(3,3),(4,8)],'Three growing stacks of coins, pale for deposits and gold for interest',w=1.05,gap=.24,dep=TC.ACCENT_3); finish(s)\n\n# ---------- 20 sources ----------\ns=new('Title and Content','Sources','These are the places to go for more detail. Rules, limits and rates change, so check the FDIC and NCUA sites for current figures before relying on them.\\n\\nAll the growth figures in the charts and examples were calculated for this presentation.')\nsrc=[('Deposit insurance and its history: ','Federal Deposit Insurance Corporation (FDIC), “Deposit Insurance,” fdic.gov'),('Credit union cover: ','National Credit Union Administration (NCUA), “Share Insurance Coverage,” ncua.gov'),('APY and savings disclosures: ','Truth in Savings Act of 1991; Regulation DD, 12 CFR Part 1030, consumerfinance.gov'),('Ruthwell savings bank, 1810: ','Savings Banks Museum, Ruthwell, Scotland'),('Quotation: ','Benjamin Franklin, “Advice to a Young Tradesman,” 1748, Founders Online, founders.archives.gov'),('Calculator: ','US Securities and Exchange Commission, Investor.gov'),('Photos: ','Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.'),('Charts and worked examples: ','calculated for this presentation')]\nput(P(s,1),[[(a,{'b':True}),(b,{})] for a,b in src])\nfor p in P(s,1).text_frame.paragraphs:\n    p.space_after=Pt(9)\n    for r in p.runs: r.font.size=Pt(18)\nfinish(s)\n\n# ---------- package ----------\nids=[x.get('id') for x in prs.part._element.sldIdLst]\nsecs=[('Introduction',0,2),('Saving',2,8),('Interest',8,18),('Close',18,20)]\nx='<p:extLst '+NS+'><p:ext uri=\"{521415D9-36F7-43E2-AB2F-B90AF26B5E84}\"><p14:sectionLst xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\">'\nfor n,(nm,a,b) in enumerate(secs,1): x+=f'<p14:section name=\"{nm}\" id=\"{{1A2B3C4D-0000-4000-8000-00000000000{n}}}\"><p14:sldIdLst>'+''.join(f'<p14:sldId id=\"{i}\"/>' for i in ids[a:b])+'</p14:sldIdLst></p14:section>'\npe=prs.part._element; o=pe.find(qn('p:extLst'))\nif o is not None: pe.remove(o)\npe.append(parse_xml(x+'</p14:sectionLst></p:ext></p:extLst>')); pe.set('showSpecialPlsOnTitleSld','0')\ncp=prs.core_properties; cp.title=FOOT; cp.subject='An introduction to saving and interest for beginners'; cp.author=''; cp.keywords='saving, interest, compound interest'; cp.comments=''; cp.last_modified_by=''\nprs.save('/home/agent/workspace/presentation.pptx')\nE\ncat > render.sh <<'E'\nset -e\nS=/home/agent/.claude/skills/pptx/scripts\npython3 build.py; python3 $S/office/validate.py /home/agent/workspace/presentation.pptx\npython3 $S/office/soffice.py --headless --convert-to pdf --outdir /tmp/build /home/agent/workspace/presentation.pptx >/dev/null\nrm -f s-*.jpg; pdftoppm -jpeg -r 80 presentation.pdf s\nfor i in 0 1 2 3; do a=$((i*6+1)); f=(); for n in $(seq $a $((a+5))); do p=$(printf s-%02d.jpg $n); [ -f $p ] && f+=($p); done; [ ${#f[@]} -gt 0 ] && montage \"${f[@]}\" -tile 2x -geometry +6+6 -background gray m$i.jpg; done; ls m*.jpg\nE\nbash render.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "content": "Exit code 1\n-rw-r--r-- 1 agent agent 3956 Dec 23 08:12 icons.json\n2500.0 1157.63 4321.94 [12000, 24000, 36000] [3528, 17103, 47226]\nTraceback (most recent call last):\n  File \"/tmp/build/build.py\", line 271, in <module>\n    c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,1,1); c.begin_connect(prev,6); c.end_connect(dot,2); clr(c.line.color,TC.ACCENT_1); c.line.width=Pt(3); alt(c,'Timeline line',f'Line to {y}')\n                                                              ~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pptx/shapes/connector.py\", line 43, in begin_connect\n    self._move_begin_to_cxn(shape, cxn_pt_idx)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/pptx/shapes/connector.py\", line 279, in _move_begin_to_cxn\n    self.begin_x, self.begin_y = {\n                                 ~\n    ...<3 lines>...\n        3: (x + cx, int(y + cy / 2)),\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    }[cxn_pt_idx]\n    ~^^^^^^^^^^^^\nKeyError: 6",
+     "is_error": true,
+     "tool_use_id": "tool-007"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/build\npython3 - <<'E'\ns=open('build.py').read()\ns=s.replace(\"c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,1,1); c.begin_connect(prev,6); c.end_connect(dot,2); clr(c.line.color,TC.ACCENT_1)\",\n\"c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,prev.left+prev.width,prev.top+prev.height//2,dot.left,dot.top+dot.height//2); c._connect_begin_to(prev,6); c._connect_end_to(dot,2); clr(c.line.color,TC.ACCENT_1)\")\nopen('build.py','w').write(s)\nE\nbash render.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "content": "Exit code 1\n2500.0 1157.63 4321.94 [12000, 24000, 36000] [3528, 17103, 47226]\nTraceback (most recent call last):\n  File \"/tmp/build/build.py\", line 345, in <module>\n    ch.value_axis._element.find(qn('c:crossBetween')).set('val','midCat')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'set'",
+     "is_error": true,
+     "tool_use_id": "tool-008",
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: its built-in system prompt, 5613 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Skill",
+   "description": "[Text from Claude Code left out: description of the tool Skill, 1417 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "skill": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 71 characters]",
+      "type": "string"
+     },
+     "args": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "skill"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
