@@ -1,0 +1,133 @@
+{
+ "form": "457c66193f72",
+ "questions": [
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Titles. Put each slide title in exactly one group. How many titles:",
+   "lines": {
+    "titles_statement": "make a statement (\"Trees cool the streets\")",
+    "titles_topic": "name a topic (\"Types of trees\")",
+    "titles_question": "ask a question (\"Why do leaves fall?\")",
+    "titles_other": "fit none of these"
+   }
+  },
+  {
+   "ask": "Diagrams. A diagram is a drawing that explains something with labels, arrows or steps. Don't count icons, photos, charts or tables.",
+   "lines": {
+    "diagrams": "total number of diagrams"
+   }
+  },
+  {
+   "ask": "Icons. An icon is a small symbol that stands beside or above a piece of text. Don't count symbols inside a diagram.",
+   "lines": {
+    "icons": "total number of icons"
+   }
+  },
+  {
+   "ask": "Pictures. Count photos, diagrams and other drawings, but not icons. Put each one in exactly one group by where it is compared with the slide's main text. How many pictures are:",
+   "lines": {
+    "pictures_beside": "beside the text",
+    "pictures_above": "above the text",
+    "pictures_below": "below the text",
+    "pictures_elsewhere": "somewhere else"
+   }
+  },
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Slides that start a new part. These only announce the next part of the presentation. How many of them:",
+   "lines": {
+    "new_parts_different": "look different from the normal slides",
+    "new_parts_same": "look the same as the normal slides"
+   }
+  },
+  {
+   "at_most_one_per_slide": true,
+   "ask": "Text in boxes. A box is a filled or outlined shape with text inside. Don't count tables, charts or diagrams.",
+   "lines": {
+    "boxes_with": "number of slides with text in boxes",
+    "boxes_without": "number of slides without"
+   }
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "system": "You record facts about a presentation by filling in a short form. You describe it; you don't judge whether anything is good or bad.",
+ "message": "Look at all the slides. Write one whole number on every line. Write 0 if there are none.\n\n1. Titles. Put each slide title in exactly one group. How many titles:\n- make a statement (\"Trees cool the streets\")\n- name a topic (\"Types of trees\")\n- ask a question (\"Why do leaves fall?\")\n- fit none of these\n\n2. Diagrams. A diagram is a drawing that explains something with labels, arrows or steps. Don't count icons, photos, charts or tables.\n- total number of diagrams\n\n3. Icons. An icon is a small symbol that stands beside or above a piece of text. Don't count symbols inside a diagram.\n- total number of icons\n\n4. Pictures. Count photos, diagrams and other drawings, but not icons. Put each one in exactly one group by where it is compared with the slide's main text. How many pictures are:\n- beside the text\n- above the text\n- below the text\n- somewhere else\n\n5. Slides that start a new part. These only announce the next part of the presentation. How many of them:\n- look different from the normal slides\n- look the same as the normal slides\n\n6. Text in boxes. A box is a filled or outlined shape with text inside. Don't count tables, charts or diagrams.\n- number of slides with text in boxes\n- number of slides without",
+ "pictures": [
+  {
+   "slide": 1,
+   "type": "image/jpeg",
+   "sha256": "1a0ba71e168d198aaadd584e06804b77b858195aeb325e10ac970c68ed28806f"
+  },
+  {
+   "slide": 2,
+   "type": "image/png",
+   "sha256": "0c41d4925a4727e950e2f52175c5e49d0216d036dcd710e40fa08cf263d552ff"
+  },
+  {
+   "slide": 3,
+   "type": "image/png",
+   "sha256": "63d061b0e1733ad93207e6e05f830aedec515e99ccd0d9d2e957090eeddb568d"
+  },
+  {
+   "slide": 4,
+   "type": "image/png",
+   "sha256": "0cb5fc5831e7019ce212b84f6228b1835254cba6ce91264dd9a43002f3424682"
+  },
+  {
+   "slide": 5,
+   "type": "image/png",
+   "sha256": "40c7f6bf9ee44da83443a2fe095920cc0f9be9926966ee209e5d3e90ed49ac3c"
+  },
+  {
+   "slide": 6,
+   "type": "image/png",
+   "sha256": "9c2cb54060807b93b90f4f89e0437785498a70a90052696317a521b174f5546e"
+  },
+  {
+   "slide": 7,
+   "type": "image/png",
+   "sha256": "4656a664fda2024f90fc58e37208e74af6abc49d894eacf34221d1938701720a"
+  },
+  {
+   "slide": 8,
+   "type": "image/png",
+   "sha256": "bc41448028b2ee7976ecf05e21005c1a5968dedea55e66905c8c08e5d01042f9"
+  },
+  {
+   "slide": 9,
+   "type": "image/png",
+   "sha256": "79a28741385378f442d085d9c11cd5803e6e22148a00f1dd9e5b1efe521c7f5a"
+  },
+  {
+   "slide": 10,
+   "type": "image/jpeg",
+   "sha256": "5ccb795b3f803fca899d277539030cf60e09763e96c789d612af2ce3eda45464"
+  },
+  {
+   "slide": 11,
+   "type": "image/png",
+   "sha256": "66fc04fea809a8d556137b7e888a0804e57618bfb61eb4e6c5788fbb485a70cd"
+  },
+  {
+   "slide": 12,
+   "type": "image/png",
+   "sha256": "6a1a63bb9a5344e2980ac5605326c075e5fc43dc4ff47f3f3a270c83b020c8e4"
+  },
+  {
+   "slide": 13,
+   "type": "image/jpeg",
+   "sha256": "e8bdedc301725f3b55da3151435025ccdbf18c69647c4478304cbd0525515a39"
+  },
+  {
+   "slide": 14,
+   "type": "image/png",
+   "sha256": "11431592ba2af3bdce1a8f500ec7a4b0b9d5a7aa33a1b3fdf5e27ccfe37d7230"
+  },
+  {
+   "slide": 15,
+   "type": "image/png",
+   "sha256": "8e4967cb0a4d802faedf8ca0b94f8e824cd8088eef5bf7ca4c3ab07839319953"
+  }
+ ]
+}

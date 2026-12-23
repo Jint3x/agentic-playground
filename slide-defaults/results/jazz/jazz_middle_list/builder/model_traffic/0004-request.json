@@ -1,0 +1,431 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how jazz began. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR . | head -50; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: i=Image.open(f);print(f,i.size,i.mode)\n  except Exception as e: print(f,'x')\"; fc-list : family | sort -u | head -80; npm ls -g 2>/dev/null; python3 -c \"import pptx;print(pptx.__version__)\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:31 .\ndrwx------ 1 agent agent 4096 Dec 22 19:31 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:29 media\n\n./media:\ntotal 1472\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:29 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:31 ..\n-rw-r--r-- 1 agent agent    325 Dec 22 19:31 about.txt\n-rw-r--r-- 1 agent agent 512647 Dec 22 19:31 band.jpg\n-rw-r--r-- 1 agent agent 417950 Dec 22 19:31 mural.jpg\n-rw-r--r-- 1 agent agent 556260 Dec 22 19:31 saxophone-player.jpg\nband.jpg              A jazz band playing on Bourbon Street, New Orleans, Louisiana\nsaxophone-player.jpg  A saxophone player in Mobile, Alabama\nmural.jpg             A mural of Louis Armstrong by Randy Spicer, Eureka, California\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt x\nmedia/band.jpg (1024, 803) RGB\nmedia/mural.jpg (1024, 546) RGB\nmedia/saxophone-player.jpg (767, 1024) RGB\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold\nNoto Looped Lao,Noto Looped Lao Regular\nNoto Looped Thai,Noto Looped Thai Bold\nNoto Looped Thai,Noto Looped Thai Regular\nNoto Mono\nNoto Music\nNoto Naskh Arabic\nNoto Nastaliq Urdu\nNoto Rashi Hebrew\nNoto Sans\nNoto Sans Adlam\nNoto Sans Adlam Unjoined\nNoto Sans Anatolian Hieroglyphs,Noto Sans AnatoHiero\nNoto Sans Arabic\nNoto Sans Armenian\nNoto Sans Avestan\nNoto Sans Balinese\nNoto Sans Bamum\nNoto Sans Bassa Vah\nNoto Sans Batak\nNoto Sans Bengali\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\n1.0.2",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/band.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/mural.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/saxophone-player.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/jazz/media/mural.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Bash",
+     "input": {
+      "command": "fc-match Georgia; fc-match \"Georgia:bold\"; fc-match Calibri; mkdir -p /tmp/build; cat > /tmp/build/base.py <<'E'\nimport copy, re\nfrom pptx import Presentation\nfrom pptx.util import Inches, Pt, Emu\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\nNS=('xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" '\n    'xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" '\n    'xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"')\nE=lambda v:int(round(v*914400))\n_id=[100]\ndef nid(): _id[0]+=1; return _id[0]\ndef lvl(n,sz=None,color=None,b=None,i=None,font=None,bu=None,mar=0,ind=0,algn=None,before=None,ln=None,tabs=''):\n    a=f'marL=\"{E(mar)}\" indent=\"{E(ind)}\"'+(f' algn=\"{algn}\"' if algn else '')\n    s=f'<a:lvl{n}pPr {a}>'\n    if ln: s+=f'<a:lnSpc><a:spcPct val=\"{ln*1000}\"/></a:lnSpc>'\n    if before is not None: s+=f'<a:spcBef><a:spcPts val=\"{before*100}\"/></a:spcBef>'\n    s+= '<a:buNone/>' if bu is None else (f'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"{bu}\"/>')\n    if tabs: s+=tabs\n    r=(f' sz=\"{int(sz*100)}\"' if sz else '')+(f' b=\"{int(b)}\"' if b is not None else '')+(f' i=\"{int(i)}\"' if i is not None else '')\n    s+=f'<a:defRPr{r}>'\n    if color: s+=f'<a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill>'\n    if font: s+=f'<a:latin typeface=\"{font}\"/>'\n    return s+f'</a:defRPr></a:lvl{n}pPr>'\ndef ph(name,typ,idx,box,styles='',anchor=None,prompt='Click to edit text',fld=None):\n    x,y,w,h=box\n    t=(f' type=\"{typ}\"' if typ else '')+(f' idx=\"{idx}\"' if idx is not None else '')\n    run=(f'<a:fld id=\"{{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld>' if fld\n         else f'<a:r><a:rPr lang=\"en-US\"/><a:t>{prompt}</a:t></a:r>')\n    anc=f' anchor=\"{anchor}\"' if anchor else ''\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{nid()}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph{t}/></p:nvPr></p:nvSpPr>'\n      f'<p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></p:spPr>'\n      f'<p:txBody><a:bodyPr lIns=\"0\" tIns=\"0\" rIns=\"0\" bIns=\"0\"{anc}><a:normAutofit/></a:bodyPr><a:lstStyle>{styles}</a:lstStyle><a:p>{run}</a:p></p:txBody></p:sp>')\ndef deco(name,box,color,geom='rect'):\n    x,y,w,h=box\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{nid()}\" name=\"{name}\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"{geom}\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=\"en-US\"/></a:p></p:txBody></p:sp>')\nFOOT='How jazz began: an introduction'\ndef foot(color='accent4',fx=.7,nx=11.63):\n    st=lambda al:lvl(1,12,color,algn=al)\n    return [ph('Footer Placeholder','ftr',11,(fx,6.95,6,.3),st('l'),'ctr',FOOT),\n            ph('Slide Number Placeholder','sldNum',12,(nx,6.95,1,.3),st('r'),'ctr',fld=1)]\ndef setbg(csld,color):\n    old=csld.find(qn('p:bg'))\n    if old is not None: csld.remove(old)\n    csld.insert(0,parse_xml(f'<p:bg {NS}><p:bgPr><a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))\ndef fill(part,name,shapes,bg=None,typ=None):\n    cs=part._element.find(qn('p:cSld'))\n    if name: cs.set('name',name)\n    tree=cs.find(qn('p:spTree'))\n    for c in list(tree)[2:]: tree.remove(c)\n    for s in shapes: tree.append(s)\n    if bg: setbg(cs,bg)\n    if typ: part._element.set('type',typ)\n    elif 'type' in part._element.attrib: del part._element.attrib['type']\nTB=(.7,.5,11.93,.85)\ndef title(**k): return ph('Title','title',None,TB,k.get('st',''),'b','Click to edit title')\ndef make():\n    prs=Presentation(); prs.slide_width=E(13.333); prs.slide_height=E(7.5)\n    m=prs.slide_master\n    # theme\n    tp=[r.target_part for r in m.part.rels.values() if r.reltype.endswith('/theme')][0]\n    x=tp.blob.decode()\n    C=dict(dk1='1C2430',lt1='FFFFFF',dk2='10243E',lt2='EDF2F7',accent1='A8213F',accent2='D9A233',accent3='2D78AD',accent4='586779',accent5='8FB9D6',accent6='7A5A12',hlink='1D66A0',folHlink='6B4C8A')\n    cs='<a:clrScheme name=\"Mural\">'+''.join(f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>' for k,v in C.items())+'</a:clrScheme>'\n    x=re.sub(r'<a:clrScheme.*?</a:clrScheme>',cs,x,flags=re.S)\n    fs='<a:fontScheme name=\"Mural\">'+''.join(f'<a:{k}><a:latin typeface=\"{f}\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/></a:{k}>' for k,f in(('majorFont','Georgia'),('minorFont','Calibri')))+'</a:fontScheme>'\n    x=re.sub(r'<a:fontScheme.*?</a:fontScheme>',fs,x,flags=re.S)\n    x=re.sub(r'(<a:theme [^>]*name=\")[^\"]*',r'\\1How Jazz Began',x)\n    tp._blob=x.encode()\n    # master\n    fill(m,None,[ph('Title Placeholder','title',None,TB,'','b','Click to edit title'),\n                 ph('Text Placeholder','body',1,(.7,1.75,11.93,4.85))]+\n         [ph('Footer Placeholder','ftr',3,(.7,6.95,6,.3),lvl(1,12,'accent4',algn='l'),'ctr',FOOT),\n          ph('Slide Number Placeholder','sldNum',4,(11.63,6.95,1,.3),lvl(1,12,'accent4',algn='r'),'ctr',fld=1)],'bg1')\n    ts=m._element.find(qn('p:txStyles'))\n    new=parse_xml(f'<p:txStyles {NS}><p:titleStyle>'+lvl(1,30,'tx2',b=1,font='+mj-lt',ln=95)+'</p:titleStyle><p:bodyStyle>'\n        +lvl(1,20,'tx1',bu='•',mar=.28,ind=-.28,before=12)+lvl(2,18,'tx1',bu='–',mar=.6,ind=-.25,before=4)\n        +lvl(3,16,'tx1',bu='•',mar=.9,ind=-.25,before=4)+'</p:bodyStyle><p:otherStyle>'+lvl(1,18,'tx1')+'</p:otherStyle></p:txStyles>')\n    ts.getparent().replace(ts,new)\n    L=list(prs.slide_layouts)\n    plain=lambda sz,**k:lvl(1,sz,k.pop('color','tx1'),**k)\n    head=lvl(1,20,'accent1',b=1,font='+mj-lt')\n    pic=lambda n,i,b:ph(n,'pic',i,b,plain(14),prompt='Click icon to add picture')\n    fill(L[0],'Title Slide',[pic('Photo',13,(0,0,13.333,4.55)),\n        ph('Title','ctrTitle',None,(.7,4.8,11.93,.95),lvl(1,48,'bg1',b=1,font='+mj-lt'),'b','Click to edit title'),\n        ph('Subtitle','subTitle',1,(.7,5.85,11.93,.5),lvl(1,22,'accent2')),\n        ph('Photo caption','body',14,(.7,6.9,11.93,.3),plain(12,color='accent5'),'ctr')],'tx2','title')\n    keys=[]; kh=7.5/7; X=9.6\n    for i in range(7): keys.append(deco(f'White key {i+1}',(X,i*kh+.025,13.333-X,kh-.05),'accent2' if i==4 else 'bg1'))\n    for i in (1,2,4,5,6): keys.append(deco(f'Black key {i}',(X,i*kh-.31,2.2,.62),'tx2'))\n    fill(L[1],'Section Header',keys+[ph('Title','title',None,(.7,2.3,8.2,1.9),lvl(1,40,'bg1',b=1,font='+mj-lt'),'b','Click to edit title'),\n        ph('Section text','body',1,(.7,4.4,8.2,1.4),plain(20,color='accent5'))]+foot('accent5',nx=7.9),'tx2','secHead')\n    fill(L[2],'Title and Content',[title(),ph('Content','',1,(.7,1.75,11.93,4.85))]+foot(),None,'obj')\n    lab=lambda pos,t='':lvl(1,20,'tx1',mar=pos,ind=-pos,before=0,tabs=t)\n    fill(L[3],'Labelled Rows',[title(),ph('Rows','body',1,(.7,1.85,11.93,4.7),lab(2.6,f'<a:tabLst><a:tab pos=\"{E(2.6)}\" algn=\"l\"/><a:tab pos=\"{E(11.9)}\" algn=\"r\"/></a:tabLst>'))]+foot())\n    b=lambda i,x:ph(f'Comparison text {i}','body',i,(x,2.5,5.6,4.1),lvl(1,18,'tx1',before=11))\n    h=lambda i,x:ph(f'Comparison heading {i}','body',i,(x,1.75,5.6,.5),lvl(1,24,'accent1' if i==1 else 'accent3',b=1,font='+mj-lt'),'b')\n    fill(L[4],'Comparison',[title(),deco('Divider',(6.655,1.85,.02,4.65),'accent5'),h(1,.7),b(2,.7),h(3,7.03),b(4,7.03)]+foot(),None,'twoTxTwoObj')\n    fill(L[5],'Title Only',[title()]+foot(),None,'titleOnly')\n    side=lambda:[deco('Side panel',(8.75,1.75,3.88,4.85),'bg2'),ph('Side heading','body',14,(9.05,2.0,3.3,.4),head,'t'),\n        ph('Side text','body',15,(9.05,2.5,3.3,3.9),lvl(1,18,'tx1',before=9))]\n    fill(L[6],'Text with Side Panel',[title(),ph('Text','body',1,(.7,1.75,7.55,4.85),lvl(1,22,'tx1',ln=108,before=10))]+side()+foot())\n    fill(L[7],'Chart with Side Panel',[title(),ph('Chart','chart',13,(.7,1.75,7.75,4.85),prompt='Click icon to add chart')]+side()+foot())\n    fill(L[8],'Table',[title(),ph('Table','tbl',13,(.7,1.75,11.93,4.85),prompt='Click icon to add table')]+foot())\n    fill(L[9],'Quotation',[title(),deco('Quote bar',(.7,2.05,.09,2.6),'accent2'),\n        ph('Quotation','body',1,(1.15,2.0,10.9,2.7),lvl(1,34,'tx2',i=1,font='+mj-lt',ln=105),'ctr'),\n        ph('Attribution','body',14,(1.15,4.95,10.9,.45),plain(20,color='accent1',b=1)),\n        ph('Explanation','body',15,(1.15,5.5,10.9,.9),plain(20))]+foot(),'bg2')\n    fill(L[10],'Two Photos',[title(),pic('Photo 1',13,(.7,1.75,6.3,4.0)),ph('Caption 1','body',14,(.7,5.85,6.3,.8),plain(14)),\n        pic('Photo 2',15,(7.35,1.75,2.0,4.0)),ph('Caption 2','body',16,(7.35,5.85,2.0,.8),plain(14)),\n        ph('Text','body',17,(9.7,1.75,2.93,4.85),lvl(1,18,'tx1',before=8))]+foot())\n    return prs,{l.name:l for l in prs.slide_layouts}\ndef add_foot(slide):\n    for s in slide.slide_layout.placeholders:\n        if s.placeholder_format.type in (15,13): # FOOTER, SLIDE_NUMBER\n            c=copy.deepcopy(s._element)\n            sp=c.find(qn('p:spPr'))\n            for k in list(sp): sp.remove(k)\n            ls=c.find(qn('p:txBody')).find(qn('a:lstStyle'))\n            for k in list(ls): ls.remove(k)\n            bp=c.find(qn('p:txBody')).find(qn('a:bodyPr'))\n            for k in list(bp): bp.remove(k)\n            for k in list(bp.attrib): del bp.attrib[k]\n            c.find(qn('p:nvSpPr')).find(qn('p:cNvPr')).set('id',str(max(int(i) for i in slide.shapes._spTree.xpath('.//p:cNvPr/@id'))+1))\n            slide.shapes._spTree.append(c)\nE\ncat > /tmp/build/icons.py <<'E'\nfrom pptx.util import Emu\nfrom pptx.enum.shapes import MSO_SHAPE as S\nfrom pptx.oxml import parse_xml\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nimport re\nA='http://schemas.openxmlformats.org/drawingml/2006/main'\nN,B,W,R=T.TEXT_2,T.ACCENT_2,T.BACKGROUND_1,T.ACCENT_1\ndef icon(slide,kind,x,y,size,alt):\n    \"\"\"Native vector icon on a 100x100 grid.\"\"\"\n    u=size*914400/100; g=slide.shapes.add_group_shape(); g.name=f'Icon: {kind}'\n    ox,oy=x*914400,y*914400\n    def shp(t,a,b,w,h,c,rot=0,adj=None):\n        s=g.shapes.add_shape(t,Emu(int(ox+a*u)),Emu(int(oy+b*u)),Emu(int(w*u)),Emu(int(h*u)))\n        s.fill.solid(); s.fill.fore_color.theme_color=c; s.line.fill.background(); s.shadow.inherit=False; s.rotation=rot\n        if adj is not None: s.adjustments[0]=adj\n        return s\n    def path(d,c,line=None):\n        s=shp(S.RECTANGLE,0,0,100,100,c)\n        toks=re.findall(r'[MLCZ]|-?[\\d.]+',d); out='';i=0\n        while i<len(toks):\n            k=toks[i]; i+=1\n            if k=='Z': out+='<a:close/>'; continue\n            n={'M':1,'L':1,'C':3}[k]\n            pts=''.join(f'<a:pt x=\"{int(float(toks[i+2*j])*1000)}\" y=\"{int(float(toks[i+2*j+1])*1000)}\"/>' for j in range(n)); i+=2*n\n            t={'M':'moveTo','L':'lnTo','C':'cubicBezTo'}[k]; out+=f'<a:{t}>{pts}</a:{t}>'\n        sp=s._element.spPr; pg=sp.find(f'{{{A}}}prstGeom')\n        nofill=' fill=\"none\"' if line else ''\n        sp.replace(pg,parse_xml(f'<a:custGeom xmlns:a=\"{A}\"><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"100000\" h=\"100000\"{nofill}>{out}</a:path></a:pathLst></a:custGeom>'))\n        if line: s.line.color.theme_color=c; s.line.width=Emu(int(line*u))\n        return s\n    rot=0\n    if kind=='drum':\n        path('M22 20 L78 20 C80 45 72 52 68 66 L72 92 L28 92 L32 66 C28 52 20 45 22 20 Z',N)\n        path('M24 26 L36 58 L43 30 L50 60 L57 30 L64 58 L76 26',B,3.2)\n        shp(S.OVAL,18,8,64,22,N); shp(S.OVAL,23,11,54,15,B)\n        shp(S.RECTANGLE,31,64,38,5,B)\n    elif kind=='church':\n        path('M8 58 L50 34 L92 58 L92 94 L8 94 Z',N)\n        path('M34 42 L50 18 L66 42 L66 94 L34 94 Z',N)\n        shp(S.RECTANGLE,48,2,4,18,N); shp(S.RECTANGLE,43,7,14,4,N)\n        shp(S.ROUND_2_SAME_RECTANGLE,42,68,16,26,B,adj=.5); shp(S.OVAL,44,46,12,12,B)\n        for a in (16,74): shp(S.ROUND_2_SAME_RECTANGLE,a,66,10,16,B,adj=.5)\n    elif kind=='guitar':\n        rot=38\n        path('M50 40 C60 40 67 44 67 52 C67 58 63 60 65 65 C68 70 74 73 74 82 C74 94 63 100 50 100 C37 100 26 94 26 82 C26 73 32 70 35 65 C37 60 33 58 33 52 C33 44 40 40 50 40 Z',N)\n        shp(S.OVAL,41,56,18,18,B); shp(S.RECTANGLE,46,10,8,56,N); shp(S.RECTANGLE,48.8,14,2.4,68,B)\n        shp(S.ROUNDED_RECTANGLE,43,-6,14,18,N,adj=.2); shp(S.RECTANGLE,40,82,20,4.5,B)\n        for a in (-3,4): shp(S.OVAL,38,a,5,5,N); shp(S.OVAL,57,a,5,5,N)\n    elif kind=='piano':\n        shp(S.ROUNDED_RECTANGLE,4,14,92,72,N,adj=.08)\n        for i in range(5): shp(S.RECTANGLE,10+i*16.2,30,15,50,B if i==3 else W)\n        for i in (1,2,4): shp(S.RECTANGLE,10+i*16.2-5.5,30,10,30,N)\n    elif kind=='trumpet':\n        path('M100 14 C94 34 82 41 62 42 L6 42 L6 50 L62 50 C82 51 94 58 100 78 Z',N)\n        path('M30 46 C12 46 12 74 30 74 L62 74 C78 74 78 48 62 46',N,6)\n        shp(S.RECTANGLE,0,39,7,14,B)\n        for a in (32,43,54): shp(S.ROUNDED_RECTANGLE,a,32,8,48,N,adj=.2); shp(S.RECTANGLE,a+2.5,24,3,9,N); shp(S.OVAL,a-.5,19,9,7,B)\n    elif kind=='maracas':\n        for a,c,r in ((14,N,-28),(52,N,28)):\n            sg=None\n            import math\n            cx,cy=50,62; t=math.radians(r)\n            def place(dx,dy,w,h,col,t_=S.OVAL):\n                px=cx+dx*math.cos(t)-dy*math.sin(t); py=cy+dx*math.sin(t)+dy*math.cos(t)\n                shp(t_,px-w/2,py-h/2,w,h,col,rot=r)\n            place(0,8,6,60,c,S.ROUNDED_RECTANGLE); place(0,-34,34,44,c); place(0,-30,31,6,B,S.RECTANGLE); place(0,-40,29,4,B,S.RECTANGLE)\n    if rot: g.rotation=rot\n    g._element.nvGrpSpPr.cNvPr.set('descr',alt)\n    return g\nE"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": "gelasio-latin-400-normal.ttf: \"Gelasio\" \"Regular\"\ngelasio-latin-700-normal.ttf: \"Gelasio\" \"Bold\"\nCarlito-Regular.ttf: \"Carlito\" \"Regular\"",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are an assistant that completes tasks on a computer, using the tools you are given. The person who gave you the task is not watching while you work.\n\nWorking through a task\n- Read the whole request, and any files that come with it, before you start. Note every requirement, including the small ones.\n- If the work has several parts, make a short plan and update it as you learn more.\n- Do the whole task yourself. If something is unclear, choose the most likely reading, carry on, and mention the choice at the end. Do not stop to ask questions, and do not hand over only a plan.\n- Stay within what was asked. Do not leave behind extra files that nobody requested.\n\nUsing tools\n- Check which tools and files are there instead of assuming.\n- Combine small steps where you can, because every action takes time.\n- When something fails, read the error and find the cause before you try again. If the same approach fails twice, try a different one.\n- Do not change the files you were given, unless that is the task.\n\nGetting it right\n- Be accurate. Do not invent facts, figures, quotations or sources, and say so when you are unsure.\n- Before you finish, open the result and compare it with the request, point by point. Fix whatever is missing or wrong.\n- Do not say that something works unless you have checked it.\n\nReporting back\n- End with a short summary in plain words: what you made, where it is, which choices you made, and anything you could not do.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}

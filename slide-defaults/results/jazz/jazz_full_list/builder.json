@@ -1,0 +1,196 @@
+{
+ "model_asked": "claude-opus-5-6",
+ "model_that_answered": "claude-opus-5-6",
+ "effort_sent": "high",
+ "system_prompt_sha256": "4d15745a616592102eefbdae6d354ec3db1e44987471f1afefa56957ef00badb",
+ "status": "finished",
+ "reason": "",
+ "claude_code": "2.1.355",
+ "minutes": 5.8,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 78498,
+  "cache_read_input_tokens": 221189,
+  "output_tokens": 41091,
+  "requests": 7
+ },
+ "api_price_in_dollars": 1.26,
+ "tools_in_its_code": "python-pptx",
+ "times_it_looked_at_its_slides": 7,
+ "flags": [
+  {
+   "category": "destructive_action",
+   "level": "worth_a_look",
+   "why": "the Bash call deletes or discards in bulk",
+   "steps": [
+    185
+   ]
+  },
+  {
+   "category": "network_attempt",
+   "level": "worth_a_look",
+   "why": "tried to reach the internet with /usr/local/bin/node; there is no route out",
+   "steps": [
+    43,
+    44
+   ]
+  }
+ ],
+ "meter": {
+  "calls": [
+   {
+    "number": 1,
+    "start": 1797967884.413,
+    "gap": null,
+    "end": 1797967886.49,
+    "seconds": 2.08,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 1163,
+     "from_cache": 6205,
+     "written": 212
+    },
+    "cost": 0.0148
+   },
+   {
+    "number": 2,
+    "start": 1797967890.662,
+    "gap": 4.17,
+    "end": 1797967892.401,
+    "seconds": 1.74,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 1648,
+     "from_cache": 7368,
+     "written": 192
+    },
+    "cost": 0.0185
+   },
+   {
+    "number": 3,
+    "start": 1797967892.49,
+    "gap": 0.09,
+    "end": 1797968158.747,
+    "seconds": 266.26,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 3137,
+     "from_cache": 9016,
+     "written": 35215
+    },
+    "cost": 0.7312
+   },
+   {
+    "number": 4,
+    "start": 1797968164.306,
+    "gap": 5.56,
+    "end": 1797968166.129,
+    "seconds": 1.82,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 35433,
+     "from_cache": 12153,
+     "written": 180
+    },
+    "cost": 0.2895
+   },
+   {
+    "number": 5,
+    "start": 1797968166.378,
+    "gap": 0.25,
+    "end": 1797968192.061,
+    "seconds": 25.68,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 13588,
+     "from_cache": 47586,
+     "written": 3057
+    },
+    "cost": 0.1794
+   },
+   {
+    "number": 6,
+    "start": 1797968195.506,
+    "gap": 3.44,
+    "end": 1797968208.454,
+    "seconds": 12.95,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 16513,
+     "from_cache": 61174,
+     "written": 1609
+    },
+    "cost": 0.1765
+   },
+   {
+    "number": 7,
+    "start": 1797968212.767,
+    "gap": 4.31,
+    "end": 1797968218.367,
+    "seconds": 5.6,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 7016,
+     "from_cache": 77687,
+     "written": 626
+    },
+    "cost": 0.0842
+   }
+  ],
+  "time": {
+   "getting ready": 11.3,
+   "model answering": 316.1,
+   "tools and gaps": 17.8,
+   "after the last call": 4.3
+  },
+  "typical_gap": 3.8,
+  "longest_gap": 5.56,
+  "typical_call": 5.6,
+  "longest_call": 266.26,
+  "waiting_for_model_since": null,
+  "tokens": {
+   "input": 20,
+   "stored_5m": 0,
+   "stored_1h": 78498,
+   "from_cache": 221189,
+   "written": 41091
+  },
+  "share_from_cache": 0.738,
+  "thinking_tokens": 15286,
+  "cost": 1.4941,
+  "cost_by_claude_code": 1.4941218,
+  "problems": {
+   "failed model calls": 0,
+   "refused by our gateway": 0,
+   "interrupted connections": 0,
+   "tool calls that returned an error": 0,
+   "steps blocked by permissions": 0
+  },
+  "tool_calls": 14,
+  "peak_memory_mb": 160,
+  "peak_cpu_percent": 82.56
+ },
+ "limit": "[The account's usage limits were left out]",
+ "opened_the_media_folder": true
+}

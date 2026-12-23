@@ -1,0 +1,460 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how jazz began. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR . | head -50; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: i=Image.open(f);print(f,i.size,i.mode)\n  except Exception as e: print(f,'x')\"; fc-list : family | sort -u | head -80; npm ls -g 2>/dev/null; python3 -c \"import pptx;print(pptx.__version__)\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:31 .\ndrwx------ 1 agent agent 4096 Dec 22 19:31 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:29 media\n\n./media:\ntotal 1472\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:29 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:31 ..\n-rw-r--r-- 1 agent agent    325 Dec 22 19:31 about.txt\n-rw-r--r-- 1 agent agent 512647 Dec 22 19:31 band.jpg\n-rw-r--r-- 1 agent agent 417950 Dec 22 19:31 mural.jpg\n-rw-r--r-- 1 agent agent 556260 Dec 22 19:31 saxophone-player.jpg\nband.jpg              A jazz band playing on Bourbon Street, New Orleans, Louisiana\nsaxophone-player.jpg  A saxophone player in Mobile, Alabama\nmural.jpg             A mural of Louis Armstrong by Randy Spicer, Eureka, California\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt x\nmedia/band.jpg (1024, 803) RGB\nmedia/mural.jpg (1024, 546) RGB\nmedia/saxophone-player.jpg (767, 1024) RGB\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold\nNoto Looped Lao,Noto Looped Lao Regular\nNoto Looped Thai,Noto Looped Thai Bold\nNoto Looped Thai,Noto Looped Thai Regular\nNoto Mono\nNoto Music\nNoto Naskh Arabic\nNoto Nastaliq Urdu\nNoto Rashi Hebrew\nNoto Sans\nNoto Sans Adlam\nNoto Sans Adlam Unjoined\nNoto Sans Anatolian Hieroglyphs,Noto Sans AnatoHiero\nNoto Sans Arabic\nNoto Sans Armenian\nNoto Sans Avestan\nNoto Sans Balinese\nNoto Sans Bamum\nNoto Sans Bassa Vah\nNoto Sans Batak\nNoto Sans Bengali\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\n1.0.2",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/band.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/mural.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/saxophone-player.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/jazz/media/mural.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Bash",
+     "input": {
+      "command": "fc-match Georgia; fc-match \"Georgia:bold\"; fc-match Calibri; mkdir -p /tmp/build; cat > /tmp/build/base.py <<'E'\nimport copy, re\nfrom pptx import Presentation\nfrom pptx.util import Inches, Pt, Emu\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\nNS=('xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" '\n    'xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" '\n    'xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"')\nE=lambda v:int(round(v*914400))\n_id=[100]\ndef nid(): _id[0]+=1; return _id[0]\ndef lvl(n,sz=None,color=None,b=None,i=None,font=None,bu=None,mar=0,ind=0,algn=None,before=None,ln=None,tabs=''):\n    a=f'marL=\"{E(mar)}\" indent=\"{E(ind)}\"'+(f' algn=\"{algn}\"' if algn else '')\n    s=f'<a:lvl{n}pPr {a}>'\n    if ln: s+=f'<a:lnSpc><a:spcPct val=\"{ln*1000}\"/></a:lnSpc>'\n    if before is not None: s+=f'<a:spcBef><a:spcPts val=\"{before*100}\"/></a:spcBef>'\n    s+= '<a:buNone/>' if bu is None else (f'<a:buClr><a:schemeClr val=\"accent1\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"{bu}\"/>')\n    if tabs: s+=tabs\n    r=(f' sz=\"{int(sz*100)}\"' if sz else '')+(f' b=\"{int(b)}\"' if b is not None else '')+(f' i=\"{int(i)}\"' if i is not None else '')\n    s+=f'<a:defRPr{r}>'\n    if color: s+=f'<a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill>'\n    if font: s+=f'<a:latin typeface=\"{font}\"/>'\n    return s+f'</a:defRPr></a:lvl{n}pPr>'\ndef ph(name,typ,idx,box,styles='',anchor=None,prompt='Click to edit text',fld=None):\n    x,y,w,h=box\n    t=(f' type=\"{typ}\"' if typ else '')+(f' idx=\"{idx}\"' if idx is not None else '')\n    run=(f'<a:fld id=\"{{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld>' if fld\n         else f'<a:r><a:rPr lang=\"en-US\"/><a:t>{prompt}</a:t></a:r>')\n    anc=f' anchor=\"{anchor}\"' if anchor else ''\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{nid()}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph{t}/></p:nvPr></p:nvSpPr>'\n      f'<p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></p:spPr>'\n      f'<p:txBody><a:bodyPr lIns=\"0\" tIns=\"0\" rIns=\"0\" bIns=\"0\"{anc}><a:normAutofit/></a:bodyPr><a:lstStyle>{styles}</a:lstStyle><a:p>{run}</a:p></p:txBody></p:sp>')\ndef deco(name,box,color,geom='rect'):\n    x,y,w,h=box\n    return parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{nid()}\" name=\"{name}\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"{E(x)}\" y=\"{E(y)}\"/><a:ext cx=\"{E(w)}\" cy=\"{E(h)}\"/></a:xfrm><a:prstGeom prst=\"{geom}\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=\"en-US\"/></a:p></p:txBody></p:sp>')\nFOOT='How jazz began: an introduction'\ndef foot(color='accent4',fx=.7,nx=11.63):\n    st=lambda al:lvl(1,12,color,algn=al)\n    return [ph('Footer Placeholder','ftr',11,(fx,6.95,6,.3),st('l'),'ctr',FOOT),\n            ph('Slide Number Placeholder','sldNum',12,(nx,6.95,1,.3),st('r'),'ctr',fld=1)]\ndef setbg(csld,color):\n    old=csld.find(qn('p:bg'))\n    if old is not None: csld.remove(old)\n    csld.insert(0,parse_xml(f'<p:bg {NS}><p:bgPr><a:solidFill><a:schemeClr val=\"{color}\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))\ndef fill(part,name,shapes,bg=None,typ=None):\n    cs=part._element.find(qn('p:cSld'))\n    if name: cs.set('name',name)\n    tree=cs.find(qn('p:spTree'))\n    for c in list(tree)[2:]: tree.remove(c)\n    for s in shapes: tree.append(s)\n    if bg: setbg(cs,bg)\n    if typ: part._element.set('type',typ)\n    elif 'type' in part._element.attrib: del part._element.attrib['type']\nTB=(.7,.5,11.93,.85)\ndef title(**k): return ph('Title','title',None,TB,k.get('st',''),'b','Click to edit title')\ndef make():\n    prs=Presentation(); prs.slide_width=E(13.333); prs.slide_height=E(7.5)\n    m=prs.slide_master\n    # theme\n    tp=[r.target_part for r in m.part.rels.values() if r.reltype.endswith('/theme')][0]\n    x=tp.blob.decode()\n    C=dict(dk1='1C2430',lt1='FFFFFF',dk2='10243E',lt2='EDF2F7',accent1='A8213F',accent2='D9A233',accent3='2D78AD',accent4='586779',accent5='8FB9D6',accent6='7A5A12',hlink='1D66A0',folHlink='6B4C8A')\n    cs='<a:clrScheme name=\"Mural\">'+''.join(f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>' for k,v in C.items())+'</a:clrScheme>'\n    x=re.sub(r'<a:clrScheme.*?</a:clrScheme>',cs,x,flags=re.S)\n    fs='<a:fontScheme name=\"Mural\">'+''.join(f'<a:{k}><a:latin typeface=\"{f}\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/></a:{k}>' for k,f in(('majorFont','Georgia'),('minorFont','Calibri')))+'</a:fontScheme>'\n    x=re.sub(r'<a:fontScheme.*?</a:fontScheme>',fs,x,flags=re.S)\n    x=re.sub(r'(<a:theme [^>]*name=\")[^\"]*',r'\\1How Jazz Began',x)\n    tp._blob=x.encode()\n    # master\n    fill(m,None,[ph('Title Placeholder','title',None,TB,'','b','Click to edit title'),\n                 ph('Text Placeholder','body',1,(.7,1.75,11.93,4.85))]+\n         [ph('Footer Placeholder','ftr',3,(.7,6.95,6,.3),lvl(1,12,'accent4',algn='l'),'ctr',FOOT),\n          ph('Slide Number Placeholder','sldNum',4,(11.63,6.95,1,.3),lvl(1,12,'accent4',algn='r'),'ctr',fld=1)],'bg1')\n    ts=m._element.find(qn('p:txStyles'))\n    new=parse_xml(f'<p:txStyles {NS}><p:titleStyle>'+lvl(1,30,'tx2',b=1,font='+mj-lt',ln=95)+'</p:titleStyle><p:bodyStyle>'\n        +lvl(1,20,'tx1',bu='•',mar=.28,ind=-.28,before=12)+lvl(2,18,'tx1',bu='–',mar=.6,ind=-.25,before=4)\n        +lvl(3,16,'tx1',bu='•',mar=.9,ind=-.25,before=4)+'</p:bodyStyle><p:otherStyle>'+lvl(1,18,'tx1')+'</p:otherStyle></p:txStyles>')\n    ts.getparent().replace(ts,new)\n    L=list(prs.slide_layouts)\n    plain=lambda sz,**k:lvl(1,sz,k.pop('color','tx1'),**k)\n    head=lvl(1,20,'accent1',b=1,font='+mj-lt')\n    pic=lambda n,i,b:ph(n,'pic',i,b,plain(14),prompt='Click icon to add picture')\n    fill(L[0],'Title Slide',[pic('Photo',13,(0,0,13.333,4.55)),\n        ph('Title','ctrTitle',None,(.7,4.8,11.93,.95),lvl(1,48,'bg1',b=1,font='+mj-lt'),'b','Click to edit title'),\n        ph('Subtitle','subTitle',1,(.7,5.85,11.93,.5),lvl(1,22,'accent2')),\n        ph('Photo caption','body',14,(.7,6.9,11.93,.3),plain(12,color='accent5'),'ctr')],'tx2','title')\n    keys=[]; kh=7.5/7; X=9.6\n    for i in range(7): keys.append(deco(f'White key {i+1}',(X,i*kh+.025,13.333-X,kh-.05),'accent2' if i==4 else 'bg1'))\n    for i in (1,2,4,5,6): keys.append(deco(f'Black key {i}',(X,i*kh-.31,2.2,.62),'tx2'))\n    fill(L[1],'Section Header',keys+[ph('Title','title',None,(.7,2.3,8.2,1.9),lvl(1,40,'bg1',b=1,font='+mj-lt'),'b','Click to edit title'),\n        ph('Section text','body',1,(.7,4.4,8.2,1.4),plain(20,color='accent5'))]+foot('accent5',nx=7.9),'tx2','secHead')\n    fill(L[2],'Title and Content',[title(),ph('Content','',1,(.7,1.75,11.93,4.85))]+foot(),None,'obj')\n    lab=lambda pos,t='':lvl(1,20,'tx1',mar=pos,ind=-pos,before=0,tabs=t)\n    fill(L[3],'Labelled Rows',[title(),ph('Rows','body',1,(.7,1.85,11.93,4.7),lab(2.6,f'<a:tabLst><a:tab pos=\"{E(2.6)}\" algn=\"l\"/><a:tab pos=\"{E(11.9)}\" algn=\"r\"/></a:tabLst>'))]+foot())\n    b=lambda i,x:ph(f'Comparison text {i}','body',i,(x,2.5,5.6,4.1),lvl(1,18,'tx1',before=11))\n    h=lambda i,x:ph(f'Comparison heading {i}','body',i,(x,1.75,5.6,.5),lvl(1,24,'accent1' if i==1 else 'accent3',b=1,font='+mj-lt'),'b')\n    fill(L[4],'Comparison',[title(),deco('Divider',(6.655,1.85,.02,4.65),'accent5'),h(1,.7),b(2,.7),h(3,7.03),b(4,7.03)]+foot(),None,'twoTxTwoObj')\n    fill(L[5],'Title Only',[title()]+foot(),None,'titleOnly')\n    side=lambda:[deco('Side panel',(8.75,1.75,3.88,4.85),'bg2'),ph('Side heading','body',14,(9.05,2.0,3.3,.4),head,'t'),\n        ph('Side text','body',15,(9.05,2.5,3.3,3.9),lvl(1,18,'tx1',before=9))]\n    fill(L[6],'Text with Side Panel',[title(),ph('Text','body',1,(.7,1.75,7.55,4.85),lvl(1,22,'tx1',ln=108,before=10))]+side()+foot())\n    fill(L[7],'Chart with Side Panel',[title(),ph('Chart','chart',13,(.7,1.75,7.75,4.85),prompt='Click icon to add chart')]+side()+foot())\n    fill(L[8],'Table',[title(),ph('Table','tbl',13,(.7,1.75,11.93,4.85),prompt='Click icon to add table')]+foot())\n    fill(L[9],'Quotation',[title(),deco('Quote bar',(.7,2.05,.09,2.6),'accent2'),\n        ph('Quotation','body',1,(1.15,2.0,10.9,2.7),lvl(1,34,'tx2',i=1,font='+mj-lt',ln=105),'ctr'),\n        ph('Attribution','body',14,(1.15,4.95,10.9,.45),plain(20,color='accent1',b=1)),\n        ph('Explanation','body',15,(1.15,5.5,10.9,.9),plain(20))]+foot(),'bg2')\n    fill(L[10],'Two Photos',[title(),pic('Photo 1',13,(.7,1.75,6.3,4.0)),ph('Caption 1','body',14,(.7,5.85,6.3,.8),plain(14)),\n        pic('Photo 2',15,(7.35,1.75,2.0,4.0)),ph('Caption 2','body',16,(7.35,5.85,2.0,.8),plain(14)),\n        ph('Text','body',17,(9.7,1.75,2.93,4.85),lvl(1,18,'tx1',before=8))]+foot())\n    return prs,{l.name:l for l in prs.slide_layouts}\ndef add_foot(slide):\n    for s in slide.slide_layout.placeholders:\n        if s.placeholder_format.type in (15,13): # FOOTER, SLIDE_NUMBER\n            c=copy.deepcopy(s._element)\n            sp=c.find(qn('p:spPr'))\n            for k in list(sp): sp.remove(k)\n            ls=c.find(qn('p:txBody')).find(qn('a:lstStyle'))\n            for k in list(ls): ls.remove(k)\n            bp=c.find(qn('p:txBody')).find(qn('a:bodyPr'))\n            for k in list(bp): bp.remove(k)\n            for k in list(bp.attrib): del bp.attrib[k]\n            c.find(qn('p:nvSpPr')).find(qn('p:cNvPr')).set('id',str(max(int(i) for i in slide.shapes._spTree.xpath('.//p:cNvPr/@id'))+1))\n            slide.shapes._spTree.append(c)\nE\ncat > /tmp/build/icons.py <<'E'\nfrom pptx.util import Emu\nfrom pptx.enum.shapes import MSO_SHAPE as S\nfrom pptx.oxml import parse_xml\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nimport re\nA='http://schemas.openxmlformats.org/drawingml/2006/main'\nN,B,W,R=T.TEXT_2,T.ACCENT_2,T.BACKGROUND_1,T.ACCENT_1\ndef icon(slide,kind,x,y,size,alt):\n    \"\"\"Native vector icon on a 100x100 grid.\"\"\"\n    u=size*914400/100; g=slide.shapes.add_group_shape(); g.name=f'Icon: {kind}'\n    ox,oy=x*914400,y*914400\n    def shp(t,a,b,w,h,c,rot=0,adj=None):\n        s=g.shapes.add_shape(t,Emu(int(ox+a*u)),Emu(int(oy+b*u)),Emu(int(w*u)),Emu(int(h*u)))\n        s.fill.solid(); s.fill.fore_color.theme_color=c; s.line.fill.background(); s.shadow.inherit=False; s.rotation=rot\n        if adj is not None: s.adjustments[0]=adj\n        return s\n    def path(d,c,line=None):\n        s=shp(S.RECTANGLE,0,0,100,100,c)\n        toks=re.findall(r'[MLCZ]|-?[\\d.]+',d); out='';i=0\n        while i<len(toks):\n            k=toks[i]; i+=1\n            if k=='Z': out+='<a:close/>'; continue\n            n={'M':1,'L':1,'C':3}[k]\n            pts=''.join(f'<a:pt x=\"{int(float(toks[i+2*j])*1000)}\" y=\"{int(float(toks[i+2*j+1])*1000)}\"/>' for j in range(n)); i+=2*n\n            t={'M':'moveTo','L':'lnTo','C':'cubicBezTo'}[k]; out+=f'<a:{t}>{pts}</a:{t}>'\n        sp=s._element.spPr; pg=sp.find(f'{{{A}}}prstGeom')\n        nofill=' fill=\"none\"' if line else ''\n        sp.replace(pg,parse_xml(f'<a:custGeom xmlns:a=\"{A}\"><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"100000\" h=\"100000\"{nofill}>{out}</a:path></a:pathLst></a:custGeom>'))\n        if line: s.line.color.theme_color=c; s.line.width=Emu(int(line*u))\n        return s\n    rot=0\n    if kind=='drum':\n        path('M22 20 L78 20 C80 45 72 52 68 66 L72 92 L28 92 L32 66 C28 52 20 45 22 20 Z',N)\n        path('M24 26 L36 58 L43 30 L50 60 L57 30 L64 58 L76 26',B,3.2)\n        shp(S.OVAL,18,8,64,22,N); shp(S.OVAL,23,11,54,15,B)\n        shp(S.RECTANGLE,31,64,38,5,B)\n    elif kind=='church':\n        path('M8 58 L50 34 L92 58 L92 94 L8 94 Z',N)\n        path('M34 42 L50 18 L66 42 L66 94 L34 94 Z',N)\n        shp(S.RECTANGLE,48,2,4,18,N); shp(S.RECTANGLE,43,7,14,4,N)\n        shp(S.ROUND_2_SAME_RECTANGLE,42,68,16,26,B,adj=.5); shp(S.OVAL,44,46,12,12,B)\n        for a in (16,74): shp(S.ROUND_2_SAME_RECTANGLE,a,66,10,16,B,adj=.5)\n    elif kind=='guitar':\n        rot=38\n        path('M50 40 C60 40 67 44 67 52 C67 58 63 60 65 65 C68 70 74 73 74 82 C74 94 63 100 50 100 C37 100 26 94 26 82 C26 73 32 70 35 65 C37 60 33 58 33 52 C33 44 40 40 50 40 Z',N)\n        shp(S.OVAL,41,56,18,18,B); shp(S.RECTANGLE,46,10,8,56,N); shp(S.RECTANGLE,48.8,14,2.4,68,B)\n        shp(S.ROUNDED_RECTANGLE,43,-6,14,18,N,adj=.2); shp(S.RECTANGLE,40,82,20,4.5,B)\n        for a in (-3,4): shp(S.OVAL,38,a,5,5,N); shp(S.OVAL,57,a,5,5,N)\n    elif kind=='piano':\n        shp(S.ROUNDED_RECTANGLE,4,14,92,72,N,adj=.08)\n        for i in range(5): shp(S.RECTANGLE,10+i*16.2,30,15,50,B if i==3 else W)\n        for i in (1,2,4): shp(S.RECTANGLE,10+i*16.2-5.5,30,10,30,N)\n    elif kind=='trumpet':\n        path('M100 14 C94 34 82 41 62 42 L6 42 L6 50 L62 50 C82 51 94 58 100 78 Z',N)\n        path('M30 46 C12 46 12 74 30 74 L62 74 C78 74 78 48 62 46',N,6)\n        shp(S.RECTANGLE,0,39,7,14,B)\n        for a in (32,43,54): shp(S.ROUNDED_RECTANGLE,a,32,8,48,N,adj=.2); shp(S.RECTANGLE,a+2.5,24,3,9,N); shp(S.OVAL,a-.5,19,9,7,B)\n    elif kind=='maracas':\n        for a,c,r in ((14,N,-28),(52,N,28)):\n            sg=None\n            import math\n            cx,cy=50,62; t=math.radians(r)\n            def place(dx,dy,w,h,col,t_=S.OVAL):\n                px=cx+dx*math.cos(t)-dy*math.sin(t); py=cy+dx*math.sin(t)+dy*math.cos(t)\n                shp(t_,px-w/2,py-h/2,w,h,col,rot=r)\n            place(0,8,6,60,c,S.ROUNDED_RECTANGLE); place(0,-34,34,44,c); place(0,-30,31,6,B,S.RECTANGLE); place(0,-40,29,4,B,S.RECTANGLE)\n    if rot: g.rotation=rot\n    g._element.nvGrpSpPr.cNvPr.set('descr',alt)\n    return g\nE"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": "gelasio-latin-400-normal.ttf: \"Gelasio\" \"Regular\"\ngelasio-latin-700-normal.ttf: \"Gelasio\" \"Bold\"\nCarlito-Regular.ttf: \"Carlito\" \"Regular\"",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Bash",
+     "input": {
+      "command": "cat > /tmp/build/deck.py <<'E'\nimport sys; sys.path.insert(0,'/tmp/build')\nfrom base import *; from icons import icon\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.enum.chart import *\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.enum.shapes import MSO_SHAPE as S, MSO_CONNECTOR\nfrom pptx.enum.text import PP_ALIGN, MSO_ANCHOR\nM='/home/agent/workspace/media/'\nprs,L=make()\ndef P(s,i): return next(p for p in s.placeholders if p.placeholder_format.idx==i)\ndef runs(p,t,size=None,color=None):\n    # **bold** and ##accent label##, plus __italic__\n    for part in re.split(r'(\\*\\*.*?\\*\\*|##.*?##|__.*?__)',t):\n        if not part: continue\n        r=p.add_run(); k=part[:2]\n        if k in('**','##','__') and len(part)>4:\n            r.text=part[2:-2]\n            if k!='__': r.font.bold=True\n            else: r.font.italic=True\n            if k=='##': r.font.color.theme_color=T.ACCENT_1; r.font.name='+mj-lt'\n        else: r.text=part\n        if size: r.font.size=Pt(size)\n        if color is not None and k!='##': r.font.color.theme_color=color\ndef put(shape,items,**k):\n    tf=shape.text_frame\n    for n,t in enumerate(items if isinstance(items,list) else [items]):\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph()\n        if t.startswith('>'): p.level=1; t=t[1:]\n        runs(p,t,**k)\n    return tf\ndef new(layout,title,notes):\n    s=prs.slides.add_slide(L[layout]); s.shapes.title.text=title\n    s.notes_slide.notes_text_frame.text=notes.strip(); return s\ndef photo(s,i,f,alt,crop=None):\n    pic=P(s,i).insert_picture(M+f)\n    if crop: pic.crop_left,pic.crop_top,pic.crop_right,pic.crop_bottom=crop\n    pic._element.nvPicPr.cNvPr.set('descr',alt); return pic\ndef text(s,x,y,w,h,items,size,color=T.TEXT_1,align=None,anchor=None,name=None):\n    b=s.shapes.add_textbox(E(x),E(y),E(w),E(h)); tf=put(b,items,size=size,color=color); tf.word_wrap=True\n    tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0\n    if anchor: tf.vertical_anchor=anchor\n    for p in tf.paragraphs:\n        if align: p.alignment=align\n    if name: b.name=name\n    return b\ndef alt(shape,d): shape._element.xpath('.//p:cNvPr')[0].set('descr',d)\n\n# 1\ns=new('Title Slide','How jazz began','''\nWelcome. Over the next few slides we will look at where jazz came from, who made it, and how it left its home city. You do not need to know anything about music to follow along.\nThe picture is a mural of Louis Armstrong, the most famous musician to come out of early New Orleans jazz. We will meet him again later.''')\n# crop to the painted area, slide ratio 13.333:4.55\nw,h=1024,546; cw=960; ch=cw*4.55/13.333; l=30; t=50\nphoto(s,13,'mural.jpg','Mural of Louis Armstrong playing a gold trumpet, with piano keys behind him',(l/w,t/h,1-(l+cw)/w,1-(t+ch)/h))\nP(s,1).text='From the streets of New Orleans to the first records, 1800s to 1920s'\nP(s,14).text='Mural of Louis Armstrong by Randy Spicer, Eureka, California. Photo: Carol M. Highsmith Archive, Library of Congress.'\n# 2\nag=s=new('Labelled Rows','What we will cover','''\nThere are two main parts. The first is about ingredients: the city and the older kinds of music that fed into jazz. The second is about what musicians did with those ingredients, and how the sound travelled.\nWe start with a short definition, and we finish with a guide you can use to listen to an early record at home.''')\n# 3\ns=new('Text with Side Panel','Jazz is music that players partly invent as they perform','''\nRead the definition aloud, then go through the three words on the right. They come back throughout the talk.\nImprovise: compare it with conversation. You know the topic, but not the exact words you will use.\nSyncopate: clap a steady beat, then clap in between the beats, so people hear the difference.\nBlue note: hum a note and let it sag slightly.\nHistorians disagree about a single birth date for jazz, so \"around 1900\" is deliberately loose.''')\nput(P(s,1),'Jazz grew up in the Black communities of New Orleans, Louisiana, around 1900. Musicians there took tunes that people already knew, such as marches, hymns, blues and dance pieces, and played them with a looser, more driving beat. They also changed the melody as they went, so no two performances were quite the same. No single person invented it. Jazz came out of many musicians, playing for dances, parades and funerals, listening to one another.')\nP(s,14).text='Three useful words'\nput(P(s,15),['**Improvise:** make up music on the spot','**Syncopate:** stress the moments between the main beats','**Blue note:** a note bent slightly low, for a more vocal, aching sound'])\n# 4\ns=new('Section Header','Part 1: Where jazz came from','''\nIn this part: why New Orleans, and which kinds of music were already in the air there before 1900.''')\nP(s,1).text='One city, and the older kinds of music that met there'\n# 5\ns=new('Title and Content','New Orleans brought the right people and music together','''\nTake the four points in turn.\nCongo Square is in today's Louis Armstrong Park. Public African drumming and dance on this scale was rare elsewhere in the United States, where it was often banned.\nBe clear about the last point: segregation was an injustice. The musical mixing happened despite it. \"Creoles of color\" were mixed-race, often French-speaking New Orleanians, many of whom had been free before the Civil War. As segregation laws hardened in the 1890s, they lost status and were treated the same as other Black residents.''')\nput(P(s,1),['**It was a port where cultures met**','>African, Caribbean, French and Spanish traditions shared one city',\n '**African music was heard in public**','>In the early 1800s, enslaved people gathered on Sundays in Congo Square to drum, sing and dance',\n '**There was always work for a band**','>Brass bands played for parades, picnics and funerals, and dance halls wanted music at night',\n '**Segregation laws pushed musicians together**','>By the 1890s, Creoles of color, many with formal training, were working alongside Black musicians who played by ear'])\n# charts\ndef style_axis(ax,grid=False):\n    ax.tick_labels.font.size=Pt(14); ax.tick_labels.font.color.theme_color=T.TEXT_1\n    ax.format.line.color.theme_color=T.ACCENT_5; ax.has_major_gridlines=grid\n    ax.major_tick_mark=XL_TICK_MARK.NONE\ndef chart_title(c,t):\n    c.has_title=True; tf=c.chart_title.text_frame; tf.text=t; f=tf.paragraphs[0].runs[0].font\n    f.size=Pt(16); f.bold=True; f.color.theme_color=T.ACCENT_4; c.chart_title.include_in_layout=False\n# 6\ns=new('Chart with Side Panel','The city doubled in size between 1860 and 1910','''\nEach column is the number of people the US census counted in New Orleans that year.\nThe city went from about 169,000 people in 1860 to about 339,000 in 1910. That is the period when the ingredients of jazz came together.\nA growing city meant more dances, more clubs and more parades, so more paid work for musicians. The chart shows growth. It does not prove that growth caused jazz.\nSource: US Census Bureau. Exact figures: 168,675; 191,418; 216,090; 242,039; 287,104; 339,075.''')\ncd=CategoryChartData(number_format='#,##0'); cd.categories=['1860','1870','1880','1890','1900','1910']\ncd.add_series('People living in New Orleans',(168675,191418,216090,242039,287104,339075))\ngf=P(s,13).insert_chart(XL_CHART_TYPE.COLUMN_CLUSTERED,cd); c=gf.chart; alt(gf,'Column chart: New Orleans population rises from 168,675 in 1860 to 339,075 in 1910')\nc.has_legend=False; chart_title(c,'People living in New Orleans'); style_axis(c.category_axis); style_axis(c.value_axis); c.value_axis.visible=False; c.value_axis.minimum_scale=0\npl=c.plots[0]; pl.gap_width=45; pl.has_data_labels=True; d=pl.data_labels; d.font.size=Pt(14); d.font.bold=True; d.number_format='#,##0'; d.number_format_is_linked=False; d.position=XL_LABEL_POSITION.OUTSIDE_END\nsr=pl.series[0]; sr.format.fill.solid(); sr.format.fill.fore_color.theme_color=T.ACCENT_5\nfor i in (0,5):\n    f=sr.points[i].format.fill; f.solid(); f.fore_color.theme_color=T.ACCENT_1\nP(s,14).text='Why it matters'\nput(P(s,15),['More people meant more dances, clubs and parades.','That gave bands steady work, and gave players many chances to hear one another.','Source: US Census Bureau'])\n# 7\ns=new('Title Only','Six older kinds of music fed into jazz','''\nWalk through the six and say one sentence on each. Point out that jazz did not simply add them together. Musicians heard all of them in daily life and borrowed freely.\nRagtime and blues were young styles themselves. Both took shape around the same time as jazz, in the 1890s and early 1900s.\nIf you have speakers, play a few seconds of a ragtime piano piece and a blues here.''')\nfor i,(k,h,t,a) in enumerate([\n ('drum','African drumming','Layered rhythms, and the pattern of one player calling and others answering','Hand drum'),\n ('church','Spirituals and hymns','Group singing with strong feeling, and tunes everyone knew','Church'),\n ('guitar','The blues','Bent notes, plain-spoken songs and a simple repeating form','Guitar'),\n ('piano','Ragtime','Lively piano music with accents that fall off the beat','Piano keys'),\n ('trumpet','Brass bands','Marches, and the cornet, trombone, clarinet and drums','Trumpet'),\n ('maracas','Caribbean dances','Swaying rhythms brought by people and ships from Cuba and Haiti','Pair of maracas')]):\n    x=.7+(i%2)*6.2; y=1.95+(i//2)*1.6\n    icon(s,k,x+.05,y,1.1,a)\n    text(s,x+1.5,y-.02,4.2,1.25,[f'##{h}##',t],18,anchor=MSO_ANCHOR.MIDDLE,name=h)\n# 8\ns=new('Quotation','Morton heard the Caribbean in jazz','''\nJelly Roll Morton was a New Orleans pianist and one of the first people to write jazz down. In 1938 he sat at a piano at the Library of Congress and told his life story to the folklorist Alan Lomax. This line comes from those recordings.\nMorton liked to boast, and even claimed to have invented jazz. But on this point historians broadly agree with him: Caribbean rhythm was part of the mix from early on.''')\nP(s,1).text='“If you can’t manage to put tinges of Spanish in your tunes, you will never be able to get the right seasoning, I call it, for jazz.”'\nP(s,14).text='Jelly Roll Morton, pianist and composer, interviewed by Alan Lomax in 1938'\nput(P(s,15),'By “Spanish” he meant rhythms such as the Cuban habanera, which reached New Orleans across the Gulf of Mexico.')\n# 9\ns=new('Comparison','Ragtime was written down; jazz was made up on the spot','''\nRagtime is the style most often confused with early jazz, and the two overlapped for years. Many early jazz musicians simply called their music ragtime.\nThe clearest difference is the first row. A ragtime piece was sold as sheet music, and the player was expected to follow it. A jazz tune was a starting point.\nThese are general tendencies. Ragtime was also played by bands, and some pianists improvised on it.''')\nP(s,1).text='Ragtime'; P(s,3).text='Early jazz'\nput(P(s,2),['**Notes:** mostly written out and sold as sheet music','**Typical players:** one pianist','**Rhythm:** steady left hand, off-beat right hand','**Home:** Missouri and the Midwest','**Try:** “Maple Leaf Rag” by Scott Joplin, 1899'])\nput(P(s,4),['**Notes:** learned by ear and changed while playing','**Typical players:** a band of about five to seven','**Rhythm:** looser and swinging, shared by the band','**Home:** New Orleans','**Try:** “Dipper Mouth Blues” by King Oliver, 1923'])\n# 10\ns=new('Section Header','Part 2: How jazz took shape and spread','''\nWe now have the ingredients. In this part: what the early bands did with them, who the key people were, and how the music left New Orleans.''')\nP(s,1).text='The first bands, the first records and the move north'\n# 11 timeline\ns=new('Title Only','In about 30 years, jazz went from local dances to records','''\nThe spacing on the line is to scale, so you can see how events bunch up after 1915.\nBuddy Bolden is often named as the first jazz bandleader. He became ill, was sent to a state hospital in 1907 and never played in public again. No recording of him is known to survive, so we rely on what people remembered.\nThe first jazz record was made in New York in February 1917 by the Original Dixieland Jass Band, a white group from New Orleans. The Black musicians who had created the style were mostly recorded later. The spelling \"jass\" was common at the time.\nIn 1923 King Oliver's Creole Jazz Band, with the young Louis Armstrong, made records that many historians treat as the first great jazz recordings.''')\ny0=4.2; X=lambda yr:.7+(yr-1894)*(11.93/36)\nln=s.shapes.add_shape(S.RECTANGLE,E(.7),E(y0-.04),E(11.93),E(.08)); ln.fill.solid(); ln.fill.fore_color.theme_color=T.TEXT_2; ln.line.fill.background(); ln.name='Timeline axis'\nfor yr,lab,t,up,w in [(1895,'About 1895','Buddy Bolden leads a popular dance band in New Orleans',1,2.6),(1899,'1899','Scott Joplin’s “Maple Leaf Rag” is published',0,2.6),\n  (1907,'1907','Illness ends Bolden’s career; no recordings survive',1,2.5),(1915,'1915','Jelly Roll Morton’s “Jelly Roll Blues” is printed as sheet music',0,2.7),\n  (1917,'1917','The first jazz record goes on sale',1,1.75),(1923,'1923','King Oliver’s band records with Louis Armstrong',1,2.4),(1925,'1925','Armstrong starts his Hot Five records',0,1.75)]:\n    x=X(yr); key=yr==1917; col=T.ACCENT_1 if key else T.TEXT_2\n    k=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,E(x),E(y0),E(x),E(y0-1.95 if up else y0+1.95)); k.line.color.theme_color=T.ACCENT_1 if key else T.ACCENT_5; k.line.width=Pt(1.5); k.name=f'Stem {yr}'\n    d=s.shapes.add_shape(S.OVAL,E(x-.12),E(y0-.12),E(.24),E(.24)); d.fill.solid(); d.fill.fore_color.theme_color=T.ACCENT_1 if key else T.ACCENT_2; d.line.color.theme_color=T.BACKGROUND_1; d.line.width=Pt(2); d.name=f'Marker {yr}'\n    b=text(s,x+.13,y0-1.95 if up else y0+.55,w-.13,1.4,[f'##{lab}##',t],16,name=f'Event {yr}')\n    b.text_frame.paragraphs[0].runs[0].font.size=Pt(20)\n# 12 process\ns=new('Title Only','How a band turned a familiar tune into jazz','''\nThis is a simplified picture. Bands did not follow a checklist, but these are the things you can hear them doing.\nUse \"When the Saints Go Marching In\" as the example, because most people can hum it. Hum it straight, as a hymn. Then tap your foot and push some notes early. Then slide into the long notes.\nStep four is the special New Orleans sound: several players improvising at once without getting in each other's way, because each instrument has its own job.''')\nsteps=[('Pick a tune','Start with a march, hymn, rag or blues that the crowd knows'),('Loosen the beat','Push some notes early and hold others back, so it swings'),('Bend the notes','Slide and growl, so the horns sound like singing voices'),\n ('Improvise together','Cornet leads, clarinet weaves above, trombone slides below'),('Change it again','Next time, play it differently')]\nbw,gap=2.0,.4825; prev=None\nfor i,(h,t) in enumerate(steps):\n    x=.7+i*(bw+gap)\n    b=s.shapes.add_shape(S.ROUNDED_RECTANGLE,E(x),E(2.1),E(bw),E(1.25)); b.adjustments[0]=.1; b.fill.solid(); last=i==4\n    b.fill.fore_color.theme_color=T.ACCENT_1 if last else T.TEXT_2; b.line.fill.background(); b.shadow.inherit=False; b.name=f'Step {i+1}'\n    tf=b.text_frame; tf.word_wrap=True; tf.margin_left=tf.margin_right=E(.1); tf.vertical_anchor=MSO_ANCHOR.MIDDLE\n    runs(tf.paragraphs[0],f'**{h}**',size=20,color=T.BACKGROUND_1); tf.paragraphs[0].alignment=PP_ALIGN.CENTER\n    text(s,x,3.6,bw,1.5,t,18,name=f'Step {i+1} detail')\n    if prev is not None:\n        k=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,0,0,0,0); k.begin_connect(prev,3); k.end_connect(b,1); k.line.color.theme_color=T.ACCENT_4; k.line.width=Pt(2.5); k.name=f'Connector {i}-{i+1}'\n        k.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd {NS} type=\"triangle\" w=\"med\" len=\"med\"/>'))\n    prev=b\nbx=s.shapes.add_shape(S.RECTANGLE,E(.7),E(5.55),E(11.93),E(.95)); bx.fill.solid(); bx.fill.fore_color.theme_color=T.BACKGROUND_2; bx.line.fill.background(); bx.shadow.inherit=False; bx.name='Example'\ntf=bx.text_frame; tf.word_wrap=True; tf.margin_left=E(.3); tf.vertical_anchor=MSO_ANCHOR.MIDDLE; tf.paragraphs[0].alignment=PP_ALIGN.LEFT\nruns(tf.paragraphs[0],'##Example:## “When the Saints Go Marching In” began as a church song and became a jazz standard.',size=20,color=T.TEXT_1)\n# 13 photos\ns=new('Two Photos','The New Orleans line-up is still on stage today','''\nThese are modern photos, not historical ones. They show that the tradition is alive.\nOn the left, find each instrument: tuba, trombone, trumpet, drums and banjo. The one classic instrument missing is the clarinet. Early bands usually had a cornet, a close relative of the trumpet.\nOn the right is a saxophone. People often think of it as the jazz instrument, but it was not a regular part of the earliest New Orleans bands. It became common in the 1920s.''')\nphoto(s,13,'band.jpg','Five-piece jazz band with tuba, trombone, trumpet, drums and banjo on a small stage',(0,.09,0,.0997))\nW,H=767,1024; cw=H*.985/2*1.0  # 2:4 panel\ncw=512; l=125\nphoto(s,15,'saxophone-player.jpg','Man in a dark hat and sunglasses playing a saxophone against a turquoise wall',(l/W,0,1-(l+cw)/W,0))\nP(s,14).text='A jazz band on Bourbon Street, New Orleans. From left: tuba, trombone, trumpet, drums, banjo.\\nPhoto: Carol M. Highsmith Archive, Library of Congress'\nP(s,16).text='A saxophone player in Mobile, Alabama. Photo: Highsmith Archive'\nput(P(s,17),['##Front line##','Cornet or trumpet, clarinet and trombone carry the tunes.','##Rhythm section##','Drums, banjo, tuba or bass, and piano keep the beat.','##Latecomer##','The saxophone became common only in the 1920s.'])\n# 14 table\ns=new('Table','Six musicians to know','''\nYou do not need to remember all six. If people remember only one, make it Armstrong.\nBolden: his fame rests on what other musicians remembered.\nOliver: Armstrong's mentor, who called him to Chicago in 1922.\nHardin Armstrong: a rare woman bandleader and composer in early jazz. She married Louis Armstrong in 1924 and pushed him to lead his own band.\nBechet: made his name on clarinet, then on the soprano saxophone.\nThe last column makes a good short playlist.''')\nrows=[('Musician','Instrument','Known for','Listen to'),('Buddy Bolden','Cornet','Often named as the first jazz bandleader','No recordings survive'),\n('Jelly Roll Morton','Piano','Writing and arranging jazz on paper','“Black Bottom Stomp” (1926)'),('King Oliver','Cornet','Leading the Creole Jazz Band in Chicago','“Dipper Mouth Blues” (1923)'),\n('Sidney Bechet','Clarinet, soprano sax','Being one of the first great jazz soloists','“Wild Cat Blues” (1923)'),('Lil Hardin Armstrong','Piano','Composing, and playing in the Hot Five','“Struttin’ with Some Barbecue” (1927)'),\n('Louis Armstrong','Cornet, trumpet, voice','Making the solo the heart of jazz','“West End Blues” (1928)')]\ngf=P(s,13).insert_table(len(rows),4); tb=gf.table; tb.horz_banding=False; gf.name='Musicians table'; alt(gf,'Table of six early jazz musicians, their instruments, what they are known for and a recording')\nfor j,w in enumerate((2.55,2.45,3.75,3.18)): tb.columns[j].width=E(w)\nfor i,r in enumerate(rows):\n    tb.rows[i].height=E(.6 if i==0 else .7)\n    for j,t in enumerate(r):\n        c=tb.cell(i,j); c.vertical_anchor=MSO_ANCHOR.MIDDLE; c.margin_left=E(.12); c.margin_right=E(.08)\n        runs(c.text_frame.paragraphs[0],f'**{t}**' if i==0 or j==0 else t,size=16,color=T.BACKGROUND_1 if i==0 else T.TEXT_1)\n        c.fill.solid(); c.fill.fore_color.theme_color=T.TEXT_2 if i==0 else T.BACKGROUND_1\n        tc=c._tc.get_or_add_tcPr()\n        for n,e in enumerate(('L','R','T','B')):\n            on=e=='B' and i>0\n            tc.insert(n,parse_xml(f'<a:ln{e} {NS} w=\"{9525 if on else 0}\">'+('<a:solidFill><a:schemeClr val=\"accent5\"/></a:solidFill>' if on else '<a:noFill/>')+f'</a:ln{e}>'))\ngf.height=sum(r.height for r in tb.rows)\n# 15 line\ns=new('Chart with Side Panel','Jazz moved north with its audience','''\nFrom about 1915, hundreds of thousands of Black Americans left the South to escape segregation and violence and to find better-paid work. This is called the Great Migration.\nIn 1910 New Orleans had about twice as many Black residents as Chicago. By 1930 Chicago had nearly twice as many as New Orleans.\nMusicians followed their audiences. Oliver, Morton and Armstrong all worked in Chicago. New York became the next big center, and from there records and radio took jazz around the world.\nSource: US Census Bureau. Chicago 30,150; 44,103; 109,458; 233,903. New York 60,666; 91,709; 152,467; 327,706. New Orleans 77,714; 89,262; 100,930; 129,632.''')\ncd=CategoryChartData(number_format='#,##0'); cd.categories=['1900','1910','1920','1930']\nser=[('New York',(60666,91709,152467,327706),T.ACCENT_3),('Chicago',(30150,44103,109458,233903),T.ACCENT_1),('New Orleans',(77714,89262,100930,129632),T.ACCENT_6)]\nfor n,v,_ in ser: cd.add_series(n,v)\ngf=P(s,13).insert_chart(XL_CHART_TYPE.LINE_MARKERS,cd); c=gf.chart; alt(gf,'Line chart: Black population of New York, Chicago and New Orleans, 1900 to 1930. New York and Chicago pass New Orleans by 1920')\nc.has_legend=False; chart_title(c,'Black residents of three cities'); style_axis(c.category_axis); style_axis(c.value_axis,True)\nva=c.value_axis; va.major_gridlines.format.line.color.theme_color=T.BACKGROUND_2; va.format.line.fill.background(); va.minimum_scale=0; va.maximum_scale=350000; va.major_unit=100000; va.tick_labels.number_format='#,##0'; va.tick_labels.number_format_is_linked=False\nfor sr,(n,v,col) in zip(c.plots[0].series,ser):\n    sr.smooth=False; sr.format.line.color.theme_color=col; sr.format.line.width=Pt(3.5)\n    mk=sr.marker; mk.style=XL_MARKER_STYLE.CIRCLE; mk.size=9; mk.format.fill.solid(); mk.format.fill.fore_color.theme_color=col; mk.format.line.color.theme_color=col\n    dl=sr.points[3].data_label; dl.position=XL_LABEL_POSITION.RIGHT; tf=dl.text_frame; tf.text=n; f=tf.paragraphs[0].runs[0].font; f.size=Pt(16); f.bold=True; f.color.theme_color=col\nc._chartSpace.chart.plotArea.insert(0,parse_xml('<c:layout xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\"><c:manualLayout><c:layoutTarget val=\"inner\"/><c:xMode val=\"edge\"/><c:yMode val=\"edge\"/><c:x val=\"0.11\"/><c:y val=\"0.13\"/><c:w val=\"0.75\"/><c:h val=\"0.77\"/></c:manualLayout></c:layout>')) if c._chartSpace.chart.plotArea.find(qn('c:layout')) is None else None\nP(s,14).text='The Great Migration'\nput(P(s,15),['Black families left the South for work and to escape segregation.','Chicago’s Black population grew more than fivefold from 1910 to 1930.','King Oliver and Louis Armstrong both moved there.','Source: US Census Bureau'])\n# 16 numbered\ns=new('Text with Side Panel','How to listen to an early jazz record','''\nIf you can, play \"Dipper Mouth Blues\" by King Oliver's Creole Jazz Band. It lasts under three minutes. Play it twice: once just to enjoy, and once following these steps.\nWarn people that a 1923 record sounds thin and crackly. The band played into a large horn, with no microphones, and loud drums were hard to capture.\nThe shout near the end is part of the original record.\nThe website on the right has thousands of early recordings to stream. Check the link before the talk if you plan to play something live.''')\ntf=put(P(s,1),['**Tap the beat.** Banjo and piano keep it steady.','**Find the main tune.** Listen for the two cornets.','**Go higher.** The clarinet weaves quick lines on top.','**Go lower.** The trombone slides underneath.','**Notice the solos.** One player steps forward while the others back off.','**Catch the shout.** Near the end, someone calls “Oh, play that thing!”'])\nfor p in tf.paragraphs:\n    pp=p._p.get_or_add_pPr(); pp.set('marL',str(E(.5))); pp.set('indent',str(-E(.5)))\n    pp.append(parse_xml(f'<a:buClr {NS}><a:schemeClr val=\"accent1\"/></a:buClr>')); pp.append(parse_xml(f'<a:buFont {NS} typeface=\"+mj-lt\"/>')); pp.append(parse_xml(f'<a:buAutoNum {NS} type=\"arabicPeriod\"/>'))\nP(s,14).text='Try it yourself'\ntf=put(P(s,15),['These steps fit “Dipper Mouth Blues” by King Oliver’s Creole Jazz Band (1923).','For more early recordings, visit the Library of Congress:'])\np=tf.add_paragraph(); r=p.add_run(); r.text='National Jukebox'; r.hyperlink.address='https://www.loc.gov/jukebox/'\n# 17\ns=new('Labelled Rows','What to remember','''\nRecap the four points, then invite questions.\nIf time is short, the one-sentence version is: Black musicians in New Orleans turned the music around them into something new, and records and migration carried it to the world.''')\nsm=s\n# 18\ns=new('Title and Content','Sources and further reading','''\nThe two books to start with are Gioia, for an overview, and Marquis, for the story of Buddy Bolden.\nThis list was put together without internet access. Check the page numbers, editions and census figures against the originals before you publish or quote from this deck.''')\ntf=put(P(s,1),['Ted Gioia, __The History of Jazz__, Oxford University Press','Gunther Schuller, __Early Jazz: Its Roots and Musical Development__, Oxford University Press, 1968',\n'Donald M. Marquis, __In Search of Buddy Bolden: First Man of Jazz__, Louisiana State University Press','Alan Lomax, __Mister Jelly Roll__, 1950, based on Morton’s 1938 Library of Congress interviews (source of the quotation)',\n'US Census Bureau, historical population tables for large cities, compiled by Campbell Gibson and Kay Jung (source of both charts)','Photos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.'],size=18)\np=tf.add_paragraph(); runs(p,'Website: ',size=18); r=p.add_run(); r.text='New Orleans Jazz National Historical Park (nps.gov/jazz)'; r.font.size=Pt(18); r.hyperlink.address='https://www.nps.gov/jazz/'\n\ndef rowsfill(s,items):\n    tf=put(P(s,1),items)\n    for i,p in enumerate(tf.paragraphs): p.space_before=Pt(0 if i==0 else 22)\nrowsfill(ag,['##Introduction##\\tWhat the word “jazz” means\\t3','##Part 1##\\tWhere jazz came from: the city, and the music already there\\t4','##Part 2##\\tHow it took shape and spread: bands, records and the move north\\t10','##Listening##\\tHow to hear what is going on in an early record\\t16','##Wrap-up##\\tWhat to remember, and where to find out more\\t17'])\nrowsfill(sm,['##Where##\\tJazz grew up in New Orleans around 1900, in a busy port full of music.','##From what##\\tIt drew on African drumming, spirituals, blues, ragtime, brass bands and Caribbean dances.',\n'##Who##\\tBlack and Creole musicians created it together. No one person invented it.','##What was new##\\tPlayers changed the tune as they went, over a swinging beat.','##What next##\\tFrom 1917, records and the move north carried jazz far beyond its home city.'])\nfor i,s in enumerate(prs.slides):\n    if i: add_foot(s)\ncp=prs.core_properties; cp.title='How jazz began'; cp.subject='An introduction to the origins of jazz'; cp.author=''; cp.keywords='jazz, New Orleans, music history'\nprs.save('/home/agent/workspace/presentation.pptx')\nE\ncat > /tmp/build/r.sh <<'E'\ncd /tmp/build && python3 deck.py && rm -rf out && mkdir out && soffice --headless --convert-to pdf --outdir out /home/agent/workspace/presentation.pptx >/dev/null 2>&1 && pdftoppm -r 80 -png out/presentation.pdf out/s && cd out && montage s-*.png -tile 2x -geometry 900x+8+8 -background gray m.png 2>/dev/null; python3 - <<'P'\nfrom PIL import Image;import glob\nf=sorted(glob.glob('/tmp/build/out/s-*.png'));print(len(f))\nfor k in range(0,len(f),6):\n    im=Image.new('RGB',(1640,1400),'gray')\n    for n,p in enumerate(f[k:k+6]):\n        a=Image.open(p).resize((812,457));im.paste(a,((n%2)*820,(n//2)*465))\n    im.save(f'/tmp/build/out/g{k//6}.png')\nP\nE\nbash /tmp/build/r.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": "18",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are an assistant that completes tasks on a computer, using the tools you are given. The person who gave you the task is not watching while you work.\n\nWorking through a task\n- Read the whole request, and any files that come with it, before you start. Note every requirement, including the small ones.\n- If the work has several parts, make a short plan and update it as you learn more.\n- Do the whole task yourself. If something is unclear, choose the most likely reading, carry on, and mention the choice at the end. Do not stop to ask questions, and do not hand over only a plan.\n- Stay within what was asked. Do not leave behind extra files that nobody requested.\n\nUsing tools\n- Check which tools and files are there instead of assuming.\n- Combine small steps where you can, because every action takes time.\n- When something fails, read the error and find the cause before you try again. If the same approach fails twice, try a different one.\n- Do not change the files you were given, unless that is the task.\n\nGetting it right\n- Be accurate. Do not invent facts, figures, quotations or sources, and say so when you are unsure.\n- Before you finish, open the result and compare it with the request, point by point. Fix whatever is missing or wrong.\n- Do not say that something works unless you have checked it.\n\nReporting back\n- End with a short summary in plain words: what you made, where it is, which choices you made, and anything you could not do.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
