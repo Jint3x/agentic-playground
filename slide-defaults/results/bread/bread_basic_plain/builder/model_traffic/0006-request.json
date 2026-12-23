@@ -1,0 +1,609 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how bread is made. Use at most 20 slides. I don't have internet right now, so just do it without. Save it as presentation.pptx in the current folder."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "pwd; ls -la; python3 -c \"import pptx;print('python-pptx',pptx.__version__)\"; python3 -c \"import PIL;print('PIL',PIL.__version__)\"; python3 -c \"import matplotlib;print('mpl')\"; which node soffice libreoffice pdftoppm; npm ls -g 2>/dev/null | head -30; fc-list : family | sort -u | head -40",
+      "description": "Check folder contents and available presentation tools"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": "/home/agent/workspace\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:21 .\ndrwx------ 1 agent agent 4096 Dec 22 19:22 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:19 media\npython-pptx 1.0.2\nPIL 12.0.0\nmpl\n/usr/local/bin/node\n/usr/bin/soffice\n/usr/bin/libreoffice\n/usr/bin/pdftoppm\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd media; ls -laR; file * | head -50; python3 -c \"\nfrom PIL import Image;import glob\nfor f in glob.glob('**/*',recursive=True):\n  try: print(f,Image.open(f).size)\n  except Exception as e: print(f,'-',type(e).__name__)\"",
+      "description": "Inspect the media folder"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 1400\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:19 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:21 ..\n-rw-r--r-- 1 agent agent    328 Dec 22 19:21 about.txt\n-rw-r--r-- 1 agent agent 436656 Dec 22 19:21 bakery-oven.jpg\n-rw-r--r-- 1 agent agent 423543 Dec 22 19:21 flour-mill.jpg\n-rw-r--r-- 1 agent agent 555126 Dec 22 19:21 wheat-field.jpg\nabout.txt:       ASCII text\nbakery-oven.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=5, xresolution=74, yresolution=82, resolutionunit=2, GPS-Data], comment: \"The giant, vintage oven at the Sykora Bakery, a landmark in the Czech Village neighborhood of Cedar Rapids, Iowa.  The buildin\", baseline, precision 8, 1024x842, components 3\nflour-mill.jpg:  JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"A barrel-packer for flour at the 1867 Bollinger Mill, a state historic site in Burfordsville, Missouri.  This is the third ite\", baseline, precision 8, 848x1024, components 3\nwheat-field.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Classic Kansas field of waving wheat.\", baseline, precision 8, 1024x800, components 3\nabout.txt - UnidentifiedImageError\nflour-mill.jpg (848, 1024)\nbakery-oven.jpg (1024, 842)\nwheat-field.jpg (1024, 800)",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "text",
+     "text": "My `cd` moved the shell into `media/`. I'll still save the deck in `/home/agent/workspace`, the folder you started in."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*.jpg')): print(f, Image.open(f).info.get('comment'))\"",
+      "description": "Return to workspace and read image notes"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/bakery-oven.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/flour-mill.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/wheat-field.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": "wheat-field.jpg  A field of wheat in Kansas\nflour-mill.jpg   A machine that packs flour into barrels at the Bollinger Mill, Burfordville, Missouri, built in 1867\nbakery-oven.jpg  An old oven at the Sykora Bakery, Cedar Rapids, Iowa\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/bakery-oven.jpg b'The giant, vintage oven at the Sykora Bakery, a landmark in the Czech Village neighborhood of Cedar Rapids, Iowa.  The building opened as a saloon in 1903 but soon converted to a purveyor of baked goods.  The was built in Chicago in 1893 and installed in the shop in 1920.  It lasted until a devastating flood in 2008 poured water nearly to the ceiling in the store, ruining the oven.'\nmedia/flour-mill.jpg b'A barrel-packer for flour at the 1867 Bollinger Mill, a state historic site in Burfordsville, Missouri.  This is the third iteration of flour mills on the site; the second was burned by Confederate troops during the U.S. Civil War of the 1860s.  The site includes a c.-1868 covered bridge over the Whitewater River.'\nmedia/wheat-field.jpg b'Classic Kansas field of waving wheat.'",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/bread/media/bakery-oven.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/bread/media/flour-mill.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: change of the work folder, 106 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "thinking",
+     "thinking": "No internet needed: I'll use the three credited photos in media/ (wheat field, flour mill, bakery oven) and build the diagrams and charts as editable PowerPoint objects.\n\n",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/build && cat > /tmp/build/make.py <<'EOF'\nimport copy, math, random, re\nfrom pptx import Presentation\nfrom pptx.util import Inches as I, Pt, Emu\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.enum.text import PP_ALIGN as AL, MSO_ANCHOR as AN\nfrom pptx.enum.shapes import MSO_SHAPE as S, MSO_CONNECTOR\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.enum.chart import XL_CHART_TYPE as CT, XL_LEGEND_POSITION as LP, XL_LABEL_POSITION as DL\nfrom pptx.oxml.ns import qn\nfrom lxml import etree\nROOT='/home/agent/workspace/'; M=ROOT+'media/'\nP=Presentation(); P.slide_width=I(13.333); P.slide_height=I(7.5)\n\n# ---------- theme ----------\nmaster=P.slide_master\ntp=[r.target_part for r in master.part.rels.values() if r.reltype.endswith('/theme')][0]\nx=tp.blob.decode('utf8')\nfor k,v in dict(dk1='2B211A',lt1='FFFFFF',dk2='6B5D52',lt2='F3EFEA',accent1='A6541C',accent2='D9A441',\n                accent3='24489B',accent4='7A8B4F',accent5='C9BFB4',accent6='5B3A21',hlink='24489B',folHlink='6B5D52').items():\n    x=re.sub(rf'<a:{k}>.*?</a:{k}>',f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>',x,flags=re.S)\nx=re.sub(r'(<a:majorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Georgia',x)\nx=re.sub(r'(<a:minorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Calibri',x)\ntp._blob=x.encode('utf8')\nDK,GR,LT,CR,GO,BL,SAND,WH=T.TEXT_1,T.TEXT_2,T.BACKGROUND_2,T.ACCENT_1,T.ACCENT_2,T.ACCENT_3,T.ACCENT_5,T.BACKGROUND_1\n\ndef place(s,l,t,w,h): s.left,s.top,s.width,s.height=I(l),I(t),I(w),I(h)\n# master text styles\nts=master._element.find(qn('p:txStyles'))\nt1=ts.find(qn('p:titleStyle')).find(qn('a:lvl1pPr')); t1.set('algn','l'); t1.find(qn('a:defRPr')).set('sz','3000')\nb1=ts.find(qn('p:bodyStyle')).find(qn('a:lvl1pPr'))\nb1.set('marL','0'); b1.set('indent','0'); b1.find(qn('a:defRPr')).set('sz','2000')\nfor tag in ('a:buChar','a:buFont'):\n    e=b1.find(qn(tag))\n    if e is not None:\n        if tag=='a:buChar': e.addprevious(etree.Element(qn('a:buNone')))\n        b1.remove(e)\nsb=b1.find(qn('a:spcBef')); sb.clear(); etree.SubElement(sb,qn('a:spcPts')).set('val','1200')\n\ndef setup(holder,geo):\n    for s in list(holder.placeholders):\n        ty=s.placeholder_format.type; n=str(ty).split('.')[-1].split(' ')[0]\n        if n in('DATE','FOOTER'): s._element.getparent().remove(s._element); continue\n        if n=='SLIDE_NUMBER':\n            place(s,11.93,6.95,.7,.3); continue\n        key='title' if n in('TITLE','CENTER_TITLE') else 'pic' if n=='PICTURE' else 'body'\n        if key in geo: place(s,*geo[key])\n        if s.has_text_frame:\n            bp=s._element.txBody.find(qn('a:bodyPr'))\n            for c in list(bp): bp.remove(c)\n            etree.SubElement(bp,qn('a:normAutofit'))\n            for a in('lIns','rIns'): bp.set(a,'0')\n            bp.set('anchor','t')\n            ls=s._element.txBody.find(qn('a:lstStyle'))\n            if holder is not master:\n                for c in list(ls): ls.remove(c)\nsetup(master,dict(title=(.7,.5,11.93,.95),body=(.7,1.7,11.93,4.9)))\nL={l.name:l for l in P.slide_layouts}\nkeep={'Title Slide':'Title over photo','Title and Content':'Title, text left, visual right','Title Only':'Title only','Picture with Caption':'Text left, photo right'}\nfor n,l in L.items():\n    if n not in keep: P.slide_layouts.remove(l)\nsetup(L['Title Slide'],dict(title=(.7,.65,11.9,1.1),body=(.7,1.75,11.9,.6)))\nsetup(L['Title and Content'],dict(title=(.7,.5,11.93,.95),body=(.7,1.8,4.1,4.7)))\nsetup(L['Title Only'],dict(title=(.7,.5,11.93,.95)))\nsetup(L['Picture with Caption'],dict(title=(.7,.5,5.7,1.6),body=(.7,2.35,5.7,4.2),pic=(7.133,0,6.2,7.5)))\nfor n,new in keep.items(): L[n]._element.cSld.set('name',new)\n# title-slide text styling lives in the layout\nfor s in L['Title Slide'].placeholders:\n    n=str(s.placeholder_format.type)\n    if 'SLIDE_NUMBER' in n: s._element.getparent().remove(s._element); continue\n    ls=s._element.txBody.find(qn('a:lstStyle')); sz='5400' if 'TITLE (' in n and 'SUB' not in n else '2400'\n    ls.append(etree.fromstring(f'<a:lvl1pPr xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" marL=\"0\" indent=\"0\" algn=\"l\"><a:buNone/><a:defRPr sz=\"{sz}\" b=\"0\"><a:solidFill><a:schemeClr val=\"bg1\"/></a:solidFill></a:defRPr></a:lvl1pPr>'))\n\n# ---------- helpers ----------\ndef slide(layout,title,notes,body=None):\n    s=P.slides.add_slide(L[layout]); s.shapes.title.text=title\n    s.notes_slide.notes_text_frame.text=notes\n    if body:\n        ph=[p for p in s.placeholders if p.placeholder_format.idx in(1,2) and p!=s.shapes.title][-1]\n        for i,t in enumerate(body):\n            p=ph.text_frame.paragraphs[0] if i==0 else ph.text_frame.add_paragraph()\n            rich(p,t)\n    for q in L[layout].placeholders:\n        if 'SLIDE_NUMBER' in str(q.placeholder_format.type) and layout!='Picture with Caption':\n            s.shapes._spTree.append(copy.deepcopy(q._element))\n    return s\ndef rich(p,t,size=None,color=None,bold=None):\n    for i,seg in enumerate(t.split('**')):\n        if not seg: continue\n        r=p.add_run(); r.text=seg\n        if i%2 or bold: r.font.bold=True\n        if size: r.font.size=Pt(size)\n        if color is not None: r.font.color.theme_color=color\ndef text(s,t,l,tp_,w,h,size=16,color=DK,bold=False,al=AL.LEFT,an=AN.TOP):\n    b=s.shapes.add_textbox(I(l),I(tp_),I(w),I(h)); f=b.text_frame; f.word_wrap=True; f.vertical_anchor=an\n    f.margin_left=f.margin_right=f.margin_top=f.margin_bottom=0\n    for i,ln in enumerate(t.split('\\n')):\n        p=f.paragraphs[0] if i==0 else f.add_paragraph(); p.alignment=al; rich(p,ln,size,color,bold)\n    return b\ndef box(s,shape,l,t,w,h,fill,txt=None,size=18,color=WH,bold=False):\n    b=s.shapes.add_shape(shape,I(l),I(t),I(w),I(h)); b.shadow.inherit=False; b.line.fill.background()\n    b.fill.solid(); b.fill.fore_color.theme_color=fill\n    if txt:\n        f=b.text_frame; f.word_wrap=True; f.vertical_anchor=AN.MIDDLE\n        for i,ln in enumerate(txt.split('\\n')):\n            p=f.paragraphs[0] if i==0 else f.add_paragraph(); p.alignment=AL.CENTER; rich(p,ln,size if i==0 else 16,color,bold and i==0)\n    return b\ndef poly(s,pts,line=None,w=2,fill=None,close=False,name=None):\n    pts=[(int(I(a)),int(I(b))) for a,b in pts]\n    fb=s.shapes.build_freeform(*pts[0],scale=1.0); fb.add_line_segments(pts[1:],close=close); g=fb.convert_to_shape()\n    g.shadow.inherit=False\n    if fill is None: g.fill.background()\n    else: g.fill.solid(); g.fill.fore_color.theme_color=fill\n    if line is None: g.line.fill.background()\n    else: g.line.color.theme_color=line; g.line.width=Pt(w)\n    if name: g.name=name\n    return g\ndef alt(sh,t): sh._element.xpath('.//p:cNvPr')[0].set('descr',t)\ndef table(s,rows,l,t,widths,rh,size=17,head=True,lead=CR):\n    gf=s.shapes.add_table(len(rows),len(widths),I(l),I(t),I(sum(widths)),I(rh*len(rows))); tb=gf.table\n    pr=tb._tbl.tblPr; pr.set('bandRow','0'); pr.set('firstRow','1' if head else '0')\n    pr.find(qn('a:tableStyleId')).text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'\n    for i,w in enumerate(widths): tb.columns[i].width=I(w)\n    for r,row in enumerate(rows):\n        tb.rows[r].height=I(.45 if head and r==0 else rh)\n        for c,v in enumerate(row):\n            ce=tb.cell(r,c); ce.vertical_anchor=AN.MIDDLE; ce.margin_left=I(0 if c==0 else .12); ce.margin_right=I(.12)\n            hd=head and r==0\n            rich(ce.text_frame.paragraphs[0],v,14 if hd else size,GR if hd else (lead if c==0 else DK),c==0 or hd)\n            tc=ce._tc.get_or_add_tcPr()\n            tc.append(etree.fromstring(f'<a:lnB xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" w=\"{19050 if hd else 9525}\"><a:solidFill><a:schemeClr val=\"{\"tx2\" if hd else \"accent5\"}\"/></a:solidFill></a:lnB>'))\n    return gf\ndef chart(s,cats,series,l,t,w,h,colors,fmt,legend,gap=45,labels=True):\n    cd=CategoryChartData(); cd.categories=cats\n    for n,v in series: cd.add_series(n,v)\n    gf=s.shapes.add_chart(CT.BAR_STACKED if len(series)>1 else CT.BAR_CLUSTERED,I(l),I(t),I(w),I(h),cd); c=gf.chart\n    c.font.size=Pt(16); c.font.color.theme_color=DK; c.has_title=False; c.has_legend=legend\n    if legend: c.legend.position=LP.TOP; c.legend.include_in_layout=False; c.legend.font.size=Pt(16)\n    c.category_axis.reverse_order=True; c.category_axis.format.line.color.theme_color=SAND\n    from pptx.enum.chart import XL_TICK_MARK as TM\n    c.category_axis.major_tick_mark=TM.NONE\n    c.value_axis.visible=False; c.value_axis.has_major_gridlines=False; c.value_axis.minimum_scale=0\n    pl=c.plots[0]; pl.gap_width=gap\n    if len(series)>1: pl.overlap=100\n    for sr,col in zip(pl.series,colors):\n        sr.format.fill.solid(); sr.format.fill.fore_color.theme_color=col\n        d=sr.data_labels; d.show_value=True; d.number_format=fmt; d.number_format_is_linked=False; d.font.size=Pt(16)\n        if len(series)==1: d.position=DL.OUTSIDE_END\n    return gf\ndef photo(s,file,desc,credit,cropx=None):\n    ph=[p for p in s.placeholders if 'PICTURE' in str(p.placeholder_format.type)][0]\n    pic=ph.insert_picture(M+file); alt(pic,desc)\n    if cropx is not None:\n        tot=pic.crop_left+pic.crop_right; pic.crop_left=cropx; pic.crop_right=tot-cropx\n    text(s,credit,.7,6.75,5.9,.45,12,GR)\n\n# 1 ---------- title\ns=slide('Title Slide','How bread is made','Overview: we follow one basic white loaf from wheat to the cooling rack, then look at how other breads and factories change the process.',None)\ns.placeholders[1].text='From wheat field to finished loaf'\npic=s.shapes.add_picture(M+'wheat-field.jpg',0,0,P.slide_width); pic.crop_top=.08; pic.crop_bottom=1-.08-(1024*9/16)/800\npic.height=P.slide_height; alt(pic,'A field of ripe wheat in Kansas under a deep blue sky')\ns.shapes._spTree.remove(pic._element); s.shapes._spTree.insert(2,pic._element)\ntext(s,'Photo: Carol M. Highsmith Archive, Library of Congress',.7,7.05,8,.25,12,WH)\n\n# 2 ingredients\ns=slide('Title Only','Bread needs only four ingredients',\"Baker's percentages express each ingredient by weight relative to the flour, so a recipe scales to any size. These are typical figures for a basic white loaf using instant yeast.\")\ntable(s,[['Ingredient','For one loaf',\"Share of flour weight\",'What it does'],\n ['Flour','500 g','100%','Supplies the protein that forms gluten and the starch that forms the crumb'],\n ['Water','325 g','65%','Lets gluten form and wakes up the yeast; more water gives a more open crumb'],\n ['Salt','10 g','2%','Adds flavour, tightens the gluten and slows the yeast'],\n ['Yeast','5 g','1%','Makes the gas that raises the dough (figure is for instant dried yeast)']],.7,1.7,[1.9,1.7,2.3,6.03],.95,18)\n\n# 3 time\ns=slide('Title and Content','A loaf takes over four hours, but only 30 minutes is work','Typical timings for the basic loaf at about 25°C. Mixing 10, kneading 10, first rise 90, shaping 10, second rise 45, baking 35, cooling 60: 260 minutes in total, 30 of them hands-on.',\n ['The other **3 hours 50 minutes** is waiting: for yeast to make gas, for the oven to set the dough, and for the loaf to cool.','The waiting matters. Flavour and texture develop while the dough is left alone.'])\ng=chart(s,['Mix','Knead','First rise','Shape','Second rise','Bake','Cool'],[('Hands-on',(10,10,None,10,None,None,None)),('Waiting',(None,None,90,None,45,35,60))],5.3,1.6,7.33,5.1,[CR,GO],'0\" min\"',True)\nalt(g,'Bar chart of minutes per step: mix 10, knead 10, first rise 90, shape 10, second rise 45, bake 35, cool 60')\ng.chart.plots[0].series[0].data_labels.font.color.theme_color=WH\n\n# 4 milling\ns=slide('Picture with Caption','Milling decides whether flour is white or wholemeal','Approximate share of grain weight: endosperm 83%, bran 14-15%, germ 2-3%. The photo shows a flour barrel packer at the Bollinger Mill in Burfordville, Missouri, built in 1867.',\n ['A wheat grain is about 83% **endosperm** (starch and protein), 14% **bran** (the outer layers) and 3% **germ** (the embryo).','**White flour** is the endosperm, with bran and germ sifted out.','**Wholemeal** keeps all three. Bran interferes with gluten, so the loaf is denser.'])\nphoto(s,'flour-mill.jpg','An old machine that packed flour into barrels, with a screw auger above a wooden barrel','Flour barrel packer, Bollinger Mill, Missouri, built 1867. Photo: Carol M. Highsmith Archive, Library of Congress')\n\n# 5 gluten\ns=slide('Title Only','Kneading turns loose protein into a stretchy net','Glutenin gives strength, gliadin gives stretch. Water lets them bond; kneading or simply time lines the strands up. Windowpane test: stretch a small piece thin; if light shows through before it tears, the gluten is ready.')\nrandom.seed(4)\nfor k,(l,h,d) in enumerate([(.7,'After mixing','Water links two flour proteins, glutenin and gliadin, into gluten. The strands are short and tangled, and the dough tears.'),\n                          (6.87,'After 10 minutes of kneading','The strands line up into a net that can stretch and hold gas. The dough is smooth and springs back.')]):\n    box(s,S.RECTANGLE,l,1.65,5.76,2.75,LT)\n    shp=[]\n    if k==0:\n        for n in range(24):\n            cx=l+.75+(n%8)*.61+random.uniform(-.12,.12); cy=2.13+(n//8)*.87+random.uniform(-.1,.1); a=random.uniform(0,6.28); q=random.uniform(-2.6,2.6); ln=random.uniform(.5,.75)\n            pts=[];px,py=cx-ln/2*math.cos(a),cy-ln/2*math.sin(a)\n            for i in range(15):\n                pts.append((px,py)); aa=a+q*(i/14-.5); px+=ln/14*math.cos(aa); py+=ln/14*math.sin(aa)\n            shp.append(poly(s,pts,CR,2.75))\n    else:\n        for n in range(6):\n            for sg in(1,-1):\n                shp.append(poly(s,[(l+.3+i*5.16/60,2.07+n*.385+sg*.17*math.sin(i/60*math.pi*7)) for i in range(61)],CR,2.75))\n    gr=s.shapes.add_group_shape(shp); gr.name='Gluten strands: '+h; alt(gr,'Diagram of '+('short, tangled' if k==0 else 'long, linked')+' gluten strands')\n    text(s,h,l,4.6,5.76,.4,20,CR,True); text(s,d,l,5.02,5.6,1.0,18)\ntext(s,'**Windowpane test:** stretch a small piece of dough. If it goes thin enough to let light through without tearing, stop kneading.',.7,6.3,10.9,.6,16,GR)\n\n# 6 fermentation\ns=slide('Title Only','Yeast turns sugar into the gas that raises dough','Amylase enzymes in flour break some starch into sugars such as maltose. Yeast ferments the sugars to carbon dioxide and ethanol. Yeast and bacteria also make small amounts of acids and other flavour compounds.')\ndef arrow(a,b,i=3,j=1):\n    c=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT if i==3 and abs(a.top+a.height//2-b.top-b.height//2)<9999 else MSO_CONNECTOR.ELBOW,0,0,0,0)\n    c.begin_connect(a,i); c.end_connect(b,j); c.line.color.theme_color=GR; c.line.width=Pt(2)\n    c.line._get_or_add_ln().append(etree.fromstring('<a:tailEnd xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" type=\"triangle\" w=\"med\" len=\"med\"/>'))\na=box(s,S.RECTANGLE,.7,3.05,2.3,1.3,GO,'Starch\\nin the flour',22,DK,True)\nb=box(s,S.RECTANGLE,4.75,3.05,2.3,1.3,GO,'Sugars\\nmainly maltose',22,DK,True)\nc=box(s,S.RECTANGLE,8.9,1.75,3.73,1.0,CR,'Carbon dioxide',22,WH,True)\nd=box(s,S.RECTANGLE,8.9,4.45,3.73,1.0,BL,'Alcohol and acids',22,WH,True)\narrow(a,b);arrow(b,c);arrow(b,d)\ntext(s,'Flour enzymes',3.05,3.2,1.6,.35,16,GR,al=AL.CENTER)\ntext(s,'Yeast',7.1,3.2,.8,.35,16,GR,al=AL.CENTER)\ntext(s,'Gets trapped in the gluten net, so the dough roughly doubles in size.',8.9,2.87,3.73,.9,18)\ntext(s,'Give bread its flavour. Most of the alcohol evaporates in the oven.',8.9,5.57,3.73,.9,18)\ntext(s,'Halfway through or at the end, bakers press or fold the dough. This evens out the bubbles and gives the yeast fresh sugar.',.7,5.05,6.35,1.0,18)\n\n# 7 temperature\ns=slide('Title and Content','Warm dough rises in an hour or two; cold dough takes all night','Typical first-rise times for a dough with about 1% instant yeast. Real times vary with yeast amount, salt, flour and dough temperature, so judge by size rather than by the clock.',\n ['Yeast works faster as it warms, up to about 35°C (95°F). By about 60°C (140°F) it is dead.','A slow, cold rise gives more flavour, and lets bakers mix one day and bake the next.','**Watch the dough, not the clock.** It is ready when it has roughly doubled.'])\ntext(s,'Typical time for dough to double, in hours',5.3,1.75,7.3,.35,16,GR)\ng=chart(s,['Fridge, 4°C','Cool room, 20°C','Warm room, 25°C','Proving box, 35°C'],[('Hours to double',(16,2.5,1.5,.75))],5.3,2.1,7.33,3.9,[GO],'General',False,55)\nalt(g,'Bar chart of typical hours to double: fridge 16, cool room 2.5, warm room 1.5, proving box 0.75')\ntext(s,'Rule-of-thumb figures for about 1% instant yeast; times vary with the recipe.',5.3,6.15,7.3,.35,14,GR)\n\n# 8 shaping + poke\ns=slide('Title Only','After shaping and a second rise, a poke shows when to bake','Shaping stretches a tight skin over the dough so it rises up rather than spreading. The second rise, or proof, takes about 45 minutes at 25°C. The poke test: press a floured finger about 1 cm into the dough.')\ntext(s,'Shaping pulls the surface tight so the loaf rises upward instead of spreading. It then rests for about 45 minutes. To test it, press a floured finger 1 cm into the dough.',.7,1.6,11.6,.8,20)\nfor l,ht,dent,wd,h,v,col in[(.7,1.45,0,.2,'Springs straight back','Too early. Give it 10 more minutes.',GR),(4.85,1.6,.24,.3,'Fills in slowly, leaving a small dent','Ready. Put it in the oven.',CR),(9.0,1.05,.5,.36,'Dent stays as it is','Too late. The gluten is weak, so bake now and expect a flatter loaf.',GR)]:\n    base=4.6; w=3.63; pts=[]\n    for i in range(121):\n        u=-1+i/60; y=ht*(1-abs(u)**2.6)**.5 if abs(u)<1 else 0\n        y-=dent*math.exp(-((u*w/2)/wd)**2*1.6); pts.append((l+w/2+u*w/2*.95,base-max(y,0)))\n    g=poly(s,pts,None,fill=GO,close=True,name='Dough: '+h); alt(g,'Side view of dough after poking: '+h)\n    ln=s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,I(l),I(base),I(l+w),I(base)); ln.line.color.theme_color=GR; ln.line.width=Pt(1.5)\n    text(s,h,l,4.8,w,.75,20,col if col==CR else DK,True); text(s,v,l,5.55,w,1.1,18)\n\n# 9 oven\ns=slide('Picture with Caption','A hot, steamy oven gives the loaf its final lift','Oven spring happens in roughly the first 10 minutes. The photo shows the old oven at the Sykora Bakery in Cedar Rapids, Iowa.',\n ['**Score.** Slashing the top gives the loaf a place to expand, so it does not burst at the side.','**Steam.** Moist air keeps the crust soft for the first 10 minutes so the loaf can grow, then helps it turn glossy.','**Heat.** Bake at about 220°C (425°F) for 35 minutes. Tap the base: a baked loaf sounds hollow.'])\nphoto(s,'bakery-oven.jpg','A large white and silver vintage bakery oven with a long wooden peel hung above it','Old oven at the Sykora Bakery, Cedar Rapids, Iowa. Photo: Carol M. Highsmith Archive, Library of Congress',.14)\n\n# 10 inside loaf\ns=slide('Title Only','The crumb sets below 100°C while the crust gets hot enough to brown','Temperatures are approximate and the stages overlap. The interior stays below the boiling point of water because it is still wet. The surface dries out and so can climb well past 100°C, where Maillard browning becomes rapid.')\ntable(s,[['Dough temperature','Where','What happens'],\n ['Up to 50°C','Whole loaf','Yeast speeds up and gas expands, so the loaf rises quickly (“oven spring”)'],\n ['About 60°C','Crumb','Yeast dies; starch starts to swell and absorb water'],\n ['70–80°C','Crumb','Gluten sets firm and the loaf holds its shape'],\n ['93–98°C','Crumb','The centre is baked; water keeps it from going above 100°C'],\n ['Above 140°C','Crust','The dry surface browns, making most of the toasted flavour and smell']],.7,1.7,[2.7,1.7,7.53],.8,18)\ntext(s,'Then let it cool for about an hour. The starch firms up as it cools; cut too early and the crumb is gummy.',.7,6.33,11,.4,18,GR)\n\n# 11 varieties\ns=slide('Title Only','Different breads change the same few steps','Hydration figures are typical ranges. Sourdough starter is a flour and water culture of wild yeast and lactic acid bacteria.')\ntable(s,[['Bread','What changes','What you get'],\n ['Sandwich loaf','Milk, butter or a little sugar added; baked in a tin','Soft, even crumb and thin crust'],\n ['Baguette','Long thin shape, very hot oven, plenty of steam','Crisp crust with a large share of crust to crumb'],\n ['Sourdough','Wild yeast and bacteria replace packet yeast; rises for many hours','Tangy flavour, chewy crumb, keeps longer'],\n ['Ciabatta','Much wetter dough (about 75–80% water), folded rather than kneaded','Large, irregular holes'],\n ['Pita','Rolled flat and baked for a few minutes in a very hot oven','Steam puffs it into a pocket']],.7,1.7,[2.1,5.6,4.23],.84,18)\n\n# 12 factory\ns=slide('Title Only','Factories replace the long first rise with minutes of intense mixing','The Chorleywood Bread Process was developed in 1961 at the British Baking Industries Research Association in Chorleywood, England. High-energy mixing under controlled pressure develops the dough mechanically. Times are typical and vary by plant.')\ntable(s,[['Step','At home','In a factory (Chorleywood process, 1961)'],\n ['Develop the dough','10 minutes of kneading, then a 90-minute rise','About 3 minutes of high-speed mixing, with little or no first rise'],\n ['Ingredients','Flour, water, salt, yeast','The same, with extra yeast plus fat, vitamin C and enzymes'],\n ['Final rise','About 45 minutes at room temperature','About 50 minutes in a warm, humid chamber'],\n ['Cooling','About 1 hour on a rack','About 2 hours in cooled air, so it slices cleanly'],\n ['Trade-off','More flavour, uneven results','Cheap, soft and consistent, with less flavour from fermentation']],.7,1.7,[2.3,4.4,5.23],.86,18)\n\n# 13 recipe\ns=slide('Title Only','Try it yourself: a basic white loaf','Uses the same quantities and timings as the earlier slides. Fan ovens: use about 200°C. If using active dried yeast, use a little more and dissolve it in the water first.')\ntable(s,[['Mix','Stir everything together until no dry flour is left','10 min'],\n ['Knead','Work the dough until it is smooth and stretchy','10 min'],\n ['First rise','Cover and leave somewhere warm until doubled','90 min'],\n ['Shape','Flatten, roll up tightly and place in an oiled 900 g (2 lb) tin','10 min'],\n ['Second rise','Cover and leave until a poke fills in slowly; heat the oven','45 min'],\n ['Bake','Slash the top; bake at 220°C (425°F) until it sounds hollow','35 min'],\n ['Cool','Turn out onto a rack and wait before slicing','60 min']],.7,1.65,[1.6,5.5,1.0],.69,17,head=False)\nbox(s,S.RECTANGLE,9.3,1.65,3.33,4.83,LT)\ntext(s,'You need',9.6,1.9,2.8,.4,20,CR,True)\ntext(s,'500 g strong white bread flour\\n325 g lukewarm water\\n10 g salt\\n5 g instant dried yeast',9.6,2.4,2.75,2.2,18)\ntext(s,'Start to finish: 4 hours 20 minutes, 30 minutes of it hands-on.',9.6,5.2,2.75,1.1,16,GR)\nP.core_properties.title='How bread is made'; P.core_properties.author=''\nP.save(ROOT+'presentation.pptx')\nEOF\ncd /tmp/build && python3 make.py && soffice --headless --convert-to pdf --outdir /tmp/build /home/agent/workspace/presentation.pptx >/dev/null 2>&1 && rm -f p-*.png; pdftoppm -r 80 -png presentation.pdf p && ls && python3 -c \"\nfrom PIL import Image;import glob\nf=sorted(glob.glob('p-*.png'));\nfor k in range(0,len(f),4):\n  ims=[Image.open(q) for q in f[k:k+4]];w,h=ims[0].size\n  o=Image.new('RGB',(2*w+10,2*h+10),'black')\n  for i,m in enumerate(ims):o.paste(m,((i%2)*(w+10),(i//2)*(h+10)))\n  o.save(f'sheet{k//4}.png')\"",
+      "description": "Build the deck and render it to images for checking"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "(eval):294: no matches found: p-*.png\nmake.py\np-01.png\np-02.png\np-03.png\np-04.png\np-05.png\np-06.png\np-07.png\np-08.png\np-09.png\np-10.png\np-11.png\np-12.png\np-13.png\npresentation.pdf\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/sheet0.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/sheet1.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/sheet2.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/sheet3.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-04.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-05.png"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]",
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are a helpful assistant.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}

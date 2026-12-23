@@ -1,0 +1,16 @@
+Exception in thread Thread-2 (poll):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/slide-run/agent-sandbox/supervisor.py", line 351, in poll
+    files = self.record_files(files)
+  File "/work/slide-run/agent-sandbox/supervisor.py", line 360, in record_files
+    now, own = split_changes(docker("diff", self.container))
+                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/slide-run/agent-sandbox/supervisor.py", line 57, in docker
+    raise RuntimeError(f"docker {args[0]} failed: {done.stderr.strip()[:500]}")
+RuntimeError: docker diff failed: Error response from daemon: failed to unmount /tmp/containerd-mount: failed to unmount target /tmp/containerd-mount: device or resource busy

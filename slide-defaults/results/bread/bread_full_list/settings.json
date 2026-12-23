@@ -1,0 +1,15 @@
+{
+ "topic": "bread",
+ "system_prompt_name": "full",
+ "task_name": "list",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "task": "Make a PowerPoint presentation about how bread is made. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision.",
+ "system_prompt": "Claude Code's own. Its full text is in builder/first_request.json.",
+ "photos": {
+  "about.txt": "876997d809d08ec26ac214477f115717a49e41480af4b6d25dda78f7ddd9422d",
+  "bakery-oven.jpg": "36a56322f1faacfb5143476e7f3b2a1c470475fa99387fe551d70433829cfc65",
+  "flour-mill.jpg": "35367adc878b93b28d5ba5c1cdb651aaa8508456976a6379c5ce898e0714f5ef",
+  "wheat-field.jpg": "3ebeaee84bcb2af96a804bc5be89afd2d5c8ee75c613de887b93d70094a8c69a"
+ }
+}

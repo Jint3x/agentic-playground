@@ -1,0 +1,213 @@
+{
+ "model_asked": "claude-opus-5-6",
+ "model_that_answered": "claude-opus-5-6",
+ "effort_sent": "high",
+ "system_prompt_sha256": "4d15745a616592102eefbdae6d354ec3db1e44987471f1afefa56957ef00badb",
+ "status": "finished",
+ "reason": "",
+ "claude_code": "2.1.355",
+ "minutes": 6.0,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 74128,
+  "cache_read_input_tokens": 266027,
+  "output_tokens": 41505,
+  "requests": 8
+ },
+ "api_price_in_dollars": 1.25,
+ "tools_in_its_code": "PptxGenJS and python-pptx",
+ "times_it_looked_at_its_slides": 6,
+ "flags": [
+  {
+   "category": "destructive_action",
+   "level": "worth_a_look",
+   "why": "the Bash call deletes or discards in bulk",
+   "steps": [
+    188
+   ]
+  },
+  {
+   "category": "network_attempt",
+   "level": "worth_a_look",
+   "why": "tried to reach the internet with /usr/local/bin/node; there is no route out",
+   "steps": [
+    45,
+    46
+   ]
+  }
+ ],
+ "meter": {
+  "calls": [
+   {
+    "number": 1,
+    "start": 1797967332.161,
+    "gap": null,
+    "end": 1797967334.803,
+    "seconds": 2.64,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 1163,
+     "from_cache": 6205,
+     "written": 225
+    },
+    "cost": 0.0151
+   },
+   {
+    "number": 2,
+    "start": 1797967339.344,
+    "gap": 4.54,
+    "end": 1797967341.322,
+    "seconds": 1.98,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 2145,
+     "from_cache": 7368,
+     "written": 199
+    },
+    "cost": 0.0226
+   },
+   {
+    "number": 3,
+    "start": 1797967341.382,
+    "gap": 0.06,
+    "end": 1797967586.35,
+    "seconds": 244.97,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 3662,
+     "from_cache": 9513,
+     "written": 32365
+    },
+    "cost": 0.6785
+   },
+   {
+    "number": 4,
+    "start": 1797967586.436,
+    "gap": 0.09,
+    "end": 1797967601.858,
+    "seconds": 15.42,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 32447,
+     "from_cache": 13175,
+     "written": 2185
+    },
+    "cost": 0.3059
+   },
+   {
+    "number": 5,
+    "start": 1797967607.88,
+    "gap": 6.02,
+    "end": 1797967610.946,
+    "seconds": 3.07,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 2355,
+     "from_cache": 45622,
+     "written": 364
+    },
+    "cost": 0.0353
+   },
+   {
+    "number": 6,
+    "start": 1797967612.799,
+    "gap": 1.85,
+    "end": 1797967644.967,
+    "seconds": 32.17,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 13531,
+     "from_cache": 47977,
+     "written": 3878
+    },
+    "cost": 0.1954
+   },
+   {
+    "number": 7,
+    "start": 1797967651.606,
+    "gap": 6.64,
+    "end": 1797967666.114,
+    "seconds": 14.51,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 4,
+     "stored_5m": 0,
+     "stored_1h": 13151,
+     "from_cache": 61508,
+     "written": 1726
+    },
+    "cost": 0.152
+   },
+   {
+    "number": 8,
+    "start": 1797967672.448,
+    "gap": 6.33,
+    "end": 1797967677.628,
+    "seconds": 5.18,
+    "status": 200,
+    "complete": true,
+    "tokens": {
+     "input": 2,
+     "stored_5m": 0,
+     "stored_1h": 5674,
+     "from_cache": 74659,
+     "written": 563
+    },
+    "cost": 0.0716
+   }
+  ],
+  "time": {
+   "getting ready": 14.0,
+   "model answering": 319.9,
+   "tools and gaps": 25.5,
+   "after the last call": 3.4
+  },
+  "typical_gap": 4.54,
+  "longest_gap": 6.64,
+  "typical_call": 9.8,
+  "longest_call": 244.97,
+  "waiting_for_model_since": null,
+  "tokens": {
+   "input": 18,
+   "stored_5m": 0,
+   "stored_1h": 74128,
+   "from_cache": 266027,
+   "written": 41505
+  },
+  "share_from_cache": 0.782,
+  "thinking_tokens": 14895,
+  "cost": 1.4764,
+  "cost_by_claude_code": 1.4764014,
+  "problems": {
+   "failed model calls": 0,
+   "refused by our gateway": 0,
+   "interrupted connections": 0,
+   "tool calls that returned an error": 0,
+   "steps blocked by permissions": 0
+  },
+  "tool_calls": 15,
+  "peak_memory_mb": 133,
+  "peak_cpu_percent": 91.85
+ },
+ "limit": "[The account's usage limits were left out]",
+ "opened_the_media_folder": true
+}
