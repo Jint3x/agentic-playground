@@ -1,0 +1,660 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how volcanoes erupt. Use at most 20 slides. Save it as presentation.pptx in the current folder."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la; python3 -c \"import pptx;print(pptx.__version__)\"; python3 -c \"import matplotlib,numpy,PIL;print('mpl')\"; which libreoffice soffice node pdftoppm; npm ls -g 2>/dev/null | head -20; fc-list : family | sort -u | head -50",
+      "description": "Check workspace and available tools"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": "total 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:10 .\ndrwx------ 1 agent agent 4096 Dec 22 19:10 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:08 media\n1.0.2\nmpl\n/usr/bin/libreoffice\n/usr/bin/soffice\n/usr/local/bin/node\n/usr/bin/pdftoppm\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n└── pptxgenjs@4.0.1\n\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la media; file media/*",
+      "description": "Inspect media folder"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": "total 1592\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:08 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:10 ..\n-rw-r--r-- 1 agent agent    331 Dec 22 19:10 about.txt\n-rw-r--r-- 1 agent agent 657614 Dec 22 19:10 burned-forest.jpg\n-rw-r--r-- 1 agent agent 461367 Dec 22 19:10 crater.jpg\n-rw-r--r-- 1 agent agent 492525 Dec 22 19:10 lava-field.jpg\nmedia/about.txt:         ASCII text\nmedia/burned-forest.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.\", baseline, precision 8, 811x1024, components 3\nmedia/crater.jpg:        JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Hawai\\324i Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\\324i on\", baseline, precision 8, 1024x683, components 3\nmedia/lava-field.jpg:    JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, A\", baseline, precision 8, 1024x554, components 3",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; cat media/about.txt; for f in media/*.jpg; do echo; python3 -I -c \"\nimport sys\nfrom PIL import Image\nprint(sys.argv[1],Image.open(sys.argv[1]).info.get('comment'))\" $f; done",
+      "description": "Read media notes and embedded captions"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/burned-forest.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/crater.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/lava-field.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": "crater.jpg         A smoking crater in Volcanoes National Park, Hawaii, from the air\nburned-forest.jpg  Mount St. Helens, Washington, behind trees burned in the eruption of 1980\nlava-field.jpg     Lava beds near Sunset Crater, Arizona\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\n\nmedia/burned-forest.jpg b'The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.'\n\nmedia/crater.jpg b'Hawai\\xd4i Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\\xd4i on the island of Hawai\\xd4i. It displays the results of hundreds of thousands of years of volcanism, migration, and evolution\\xd1processes that thrust a bare land from the sea and clothed it with complex and unique ecosystems and a distinct Ancient Hawaiian culture.'\n\nmedia/lava-field.jpg b'Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, Arizona.  The date of the eruptions that formed the 340-meter-high cinder cone of the volcano\\xe2\\x80\\x99s crater itself, initially derived from tree-ring anlysis and later by geologic evidence, places the tremendous eruption between 1050 and 1085.  The explosion was the source of the Bonito and Kana-a lava flows that extended up to 10 square miles from the center of the volcano.'",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/crater.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/lava-field.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp; for u in \"https://www.usgs.gov/programs/VHP/pyroclastic-flows-move-fast-and-destroy-everything-their-path\" \"https://pubs.usgs.gov/fs/2000/fs036-00/\" \"https://pubs.usgs.gov/fs/1997/fs113-97/\"; do curl -sL -m 12 -o /dev/null -w \"%{http_code} %{size_download} $u\\n\" \"$u\"; done\npython3 - <<'E'\nimport pptx,os\np=pptx.Presentation()\nfor i,l in enumerate(p.slide_layouts): print(i,l.name)\nE",
+      "description": "Test access to USGS references and list default layouts"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "000 0 https://www.usgs.gov/programs/VHP/pyroclastic-flows-move-fast-and-destroy-everything-their-path\n000 0 https://pubs.usgs.gov/fs/2000/fs036-00/\n000 0 https://pubs.usgs.gov/fs/1997/fs113-97/\n0 Title Slide\n1 Title and Content\n2 Section Header\n3 Two Content\n4 Comparison\n5 Title Only\n6 Blank\n7 Content with Caption\n8 Picture with Caption\n9 Title and Vertical Text\n10 Vertical Title and Text\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/build && cd /tmp/build && cat > lib.py <<'E'\nimport re, copy\nfrom lxml import etree\nfrom pptx import Presentation\nfrom pptx.util import Inches, Pt, Emu\nfrom pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR\nfrom pptx.enum.text import PP_ALIGN, MSO_ANCHOR\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.opc.constants import RELATIONSHIP_TYPE as RT\nfrom pptx.oxml.ns import qn\nfrom pptx.oxml import parse_xml\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"'\nE=914400\n# name -> (theme colour, brightness)\nC=dict(ink=(T.TEXT_1,0),white=(T.BACKGROUND_1,0),slate=(T.TEXT_2,0),ash=(T.BACKGROUND_2,0),\n lava=(T.ACCENT_1,0),glow=(T.ACCENT_2,0),rock=(T.ACCENT_3,0),plate=(T.ACCENT_4,0),water=(T.ACCENT_5,0),mantle=(T.ACCENT_6,0),\n crust=(T.ACCENT_3,.6),smoke=(T.ACCENT_3,.3),plate2=(T.ACCENT_4,.25),hot=(T.ACCENT_1,.6))\ndef col(cf,name):\n    t,b=C[name]; cf.theme_color=t\n    if b: cf.brightness=b\n\ndef theme(prs):\n    part=prs.slide_master.part.part_related_by(RT.THEME)\n    x=part.blob.decode('utf8')\n    pal=dict(dk1='1F2326',lt1='FFFFFF',dk2='3A4147',lt2='ECEEEF',accent1='D1390F',accent2='F0922B',accent3='8A9299',accent4='566573',accent5='3F88AE',accent6='EBCBB6',hlink='D1390F',folHlink='566573')\n    for k,v in pal.items(): x=re.sub(r'<a:%s>.*?</a:%s>'%(k,k),'<a:%s><a:srgbClr val=\"%s\"/></a:%s>'%(k,v,k),x,flags=re.S)\n    x=re.sub(r'(<a:(?:major|minor)Font>\\s*<a:latin typeface=\")[^\"]*',r'\\1Calibri',x)\n    x=re.sub(r'<a:clrScheme name=\"[^\"]*\"','<a:clrScheme name=\"Volcano\"',x)\n    part._blob=x.encode('utf8')\n\ndef ph(id,name,typ,idx,box,size=None,color=None,bold=None,anchor=None,align=None,prompt='',lvl=''):\n    x,y,w,h=[int(v*E) for v in box]\n    rp=''\n    fill='<a:solidFill><a:schemeClr val=\"%s\"/></a:solidFill>'%color if color else ''\n    if size or color or bold is not None:\n        rp='<a:lvl1pPr marL=\"0\" indent=\"0\"%s><a:buNone/><a:defRPr%s%s>%s</a:defRPr></a:lvl1pPr>'%(\n          ' algn=\"%s\"'%align if align else '',' sz=\"%d\"'%(size*100) if size else '',' b=\"%d\"'%bold if bold is not None else '',fill)\n    pt=('type=\"%s\" '%typ if typ else '')+('idx=\"%d\"'%idx if idx is not None else '')\n    body={'sldNum':'<a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld>'}.get(typ,'<a:r><a:rPr lang=\"en-US\"/><a:t>%s</a:t></a:r>'%prompt if prompt else '<a:endParaRPr lang=\"en-US\"/>')\n    return f'''<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"{id}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph {pt}/></p:nvPr></p:nvSpPr>\n<p:spPr><a:xfrm><a:off x=\"{x}\" y=\"{y}\"/><a:ext cx=\"{w}\" cy=\"{h}\"/></a:xfrm></p:spPr>\n<p:txBody><a:bodyPr lIns=\"0\" tIns=\"0\" rIns=\"0\" bIns=\"0\"{' anchor=\"%s\"'%anchor if anchor else ''}><a:normAutofit/></a:bodyPr><a:lstStyle>{rp}</a:lstStyle><a:p>{body}</a:p></p:txBody></p:sp>'''\ndef set_tree(obj,phs):\n    tr=obj._element.cSld.spTree\n    for ch in list(tr):\n        if ch.tag in (qn('p:sp'),qn('p:pic'),qn('p:grpSp'),qn('p:cxnSp'),qn('p:graphicFrame')): tr.remove(ch)\n    for p in phs: tr.append(parse_xml(p))\n\ndef bounds(d):\n    n=[float(v) for v in re.findall(r'-?\\d+\\.?\\d*',d)]\n    return min(n[::2]),min(n[1::2]),max(n[::2]),max(n[1::2])\n\nclass G:\n    \"\"\"A named group of native shapes.\"\"\"\n    def __init__(s,slide,name,alt):\n        s.g=slide.shapes.add_group_shape(); s.g.name=name\n        s.g._element.nvGrpSpPr.cNvPr.set('descr',alt)\n    def style(s,sh,fill,line,lw,dash=None,alpha=None):\n        st=sh._element.find(qn('p:style'))\n        if st is not None: sh._element.remove(st)\n        if fill:\n            sh.fill.solid(); col(sh.fill.fore_color,fill)\n            if alpha is not None:\n                c=sh._element.spPr.find(qn('a:solidFill'))[0]; a=etree.SubElement(c,qn('a:alpha')); a.set('val',str(int(alpha*1000)))\n        else: sh.fill.background()\n        if line:\n            col(sh.line.color,line); sh.line.width=Pt(lw)\n            if dash: sh.line._get_or_add_ln().append(parse_xml('<a:prstDash %s val=\"dash\"/>'%NS))\n        else: sh.line.fill.background()\n    def path(s,d,fill=None,line=None,lw=1,name=None,dash=None,alpha=None):\n        x0,y0,x1,y1=bounds(d); w=max(x1-x0,.001); h=max(y1-y0,.001)\n        sh=s.g.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x0),Inches(y0),Inches(w),Inches(h))\n        out=''\n        for c,a in re.findall(r'([MLCZ])([^MLCZ]*)',d):\n            n=[float(v) for v in re.findall(r'-?\\d+\\.?\\d*',a)]\n            pts=''.join('<a:pt x=\"%d\" y=\"%d\"/>'%((n[i]-x0)*E,(n[i+1]-y0)*E) for i in range(0,len(n),2))\n            if c=='M': out+='<a:moveTo>%s</a:moveTo>'%pts\n            elif c=='L':\n                out+=''.join('<a:lnTo>%s</a:lnTo>'%q for q in re.findall(r'<a:pt [^>]*/>',pts))\n            elif c=='C':\n                q=re.findall(r'<a:pt [^>]*/>',pts)\n                out+=''.join('<a:cubicBezTo>%s</a:cubicBezTo>'%''.join(q[i:i+3]) for i in range(0,len(q),3))\n            else: out+='<a:close/>'\n        nf='' if fill else ' fill=\"none\"'\n        cg=parse_xml(f'<a:custGeom {NS}><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"{int(w*E)}\" h=\"{int(h*E)}\"{nf}>{out}</a:path></a:pathLst></a:custGeom>')\n        sp=sh._element.spPr; old=sp.find(qn('a:prstGeom')); sp.replace(old,cg)\n        s.style(sh,fill,line,lw,dash,alpha); \n        if name: sh.name=name\n        return sh\n    def shape(s,kind,x,y,w,h,fill=None,line=None,lw=1,rot=0,name=None,alpha=None):\n        sh=s.g.shapes.add_shape(kind,Inches(x),Inches(y),Inches(w),Inches(h)); s.style(sh,fill,line,lw,None,alpha); sh.rotation=rot\n        if name: sh.name=name\n        return sh\n    def dot(s,cx,cy,r,fill,line=None,lw=1,alpha=None): return s.shape(MSO_SHAPE.OVAL,cx-r,cy-r,2*r,2*r,fill,line,lw,alpha=alpha)\n    def line(s,x0,y0,x1,y1,c='slate',w=1.25,head=False,dash=False):\n        l=s.g.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,Inches(x0),Inches(y0),Inches(x1),Inches(y1))\n        col(l.line.color,c); l.line.width=Pt(w); ln=l.line._get_or_add_ln()\n        if dash: ln.append(parse_xml('<a:prstDash %s val=\"dash\"/>'%NS))\n        if head: ln.append(parse_xml('<a:tailEnd %s type=\"triangle\" w=\"med\" len=\"med\"/>'%NS))\n        return l\n    def text(s,x,y,w,h,t,size=14,c='ink',bold=False,align='l'):\n        return tbox(s.g.shapes,x,y,w,h,t,size,c,bold,align)\ndef tbox(shapes,x,y,w,h,t,size=14,c='ink',bold=False,align='l',anchor=MSO_ANCHOR.MIDDLE):\n    b=shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)); f=b.text_frame; f.word_wrap=True\n    f.margin_left=f.margin_right=f.margin_top=f.margin_bottom=0; f.vertical_anchor=anchor\n    p=f.paragraphs[0]; p.alignment={'l':PP_ALIGN.LEFT,'c':PP_ALIGN.CENTER,'r':PP_ALIGN.RIGHT}[align]\n    r=p.add_run(); r.text=t; r.font.size=Pt(size); r.font.bold=bold; col(r.font.color,c); return b\ndef fill(phd,paras):\n    \"\"\"paras: str (plain) or ('h',text) heading / ('s',text) stat\"\"\"\n    f=phd.text_frame\n    for i,p in enumerate(paras):\n        para=f.paragraphs[0] if i==0 else f.add_paragraph()\n        k,t=p if isinstance(p,tuple) else ('b',p)\n        r=para.add_run(); r.text=t\n        if k=='h': r.font.bold=True; r.font.size=Pt(20); para.space_after=Pt(2)\n        if k=='s': r.font.bold=True; r.font.size=Pt(30); col(r.font.color,'lava'); para.space_after=Pt(0)\nE\ncat > build.py <<'E'\nimport sys; sys.path.insert(0,'/tmp/build')\nfrom lib import *\nfrom pptx.chart.data import CategoryChartData, XyChartData\nfrom pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_TICK_MARK, XL_MARKER_STYLE\nM='/home/agent/workspace/media/'\nprs=Presentation(); prs.slide_width=Inches(13.333); prs.slide_height=Inches(7.5); theme(prs)\nW=11.93\n# ---------- master and layouts\ntitle=lambda box=(.7,.5,W,.75),**k: ph(2,'Title','title',None,box,**k)\nnum=ph(90,'Slide Number','sldNum',12,(11.63,6.98,1,.25),12,'accent4',0,'ctr','r')\nftr=ph(91,'Footer','ftr',11,(.7,6.98,8,.25),12,'accent4',0,'ctr','l')\nm=prs.slide_master\nset_tree(m,[title(anchor='t',prompt='Title'),ph(3,'Text','body',1,(.7,1.65,W,5.1),prompt='Text'),ftr,num])\ntx=m._element.find(qn('p:txStyles'))\ntx.getparent().replace(tx,parse_xml(f'''<p:txStyles {NS}><p:titleStyle><a:lvl1pPr algn=\"l\"><a:lnSpc><a:spcPct val=\"92000\"/></a:lnSpc><a:spcBef><a:spcPct val=\"0\"/></a:spcBef><a:buNone/><a:defRPr sz=\"34\" b=\"1\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill><a:latin typeface=\"+mj-lt\"/></a:defRPr></a:lvl1pPr></p:titleStyle>\n<p:bodyStyle><a:lvl1pPr marL=\"0\" indent=\"0\" algn=\"l\"><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"900\"/></a:spcAft><a:buNone/><a:defRPr sz=\"1800\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill><a:latin typeface=\"+mn-lt\"/></a:defRPr></a:lvl1pPr></p:bodyStyle><p:otherStyle/></p:txStyles>'''.replace('sz=\"34\"','sz=\"3400\"')))\nb=lambda i,box,**k: ph(10+i,'Text %d'%i,'body',12+i,box,prompt='Text',**k)\npic=lambda box: ph(40,'Picture','pic',30,box)\nL=prs.slide_layouts\ndefs={0:('Opening photo',[pic((0,0,13.333,7.5)),title((.7,3.95,6.2,1.9),size=60,color='bg1',bold=1,anchor='b'),ph(3,'Subtitle','subTitle',1,(.7,6.05,6.2,.5),22,'bg1',0),b(1,(.7,6.98,8,.25),size=12,color='bg1')]),\n 1:('Diagram and four notes',[title(),*[b(i+1,(8.75,1.55+1.35*i,3.88,1.1),anchor='ctr') for i in range(4)],ftr,num]),\n 2:('Three columns under diagram',[title(),*[b(i+1,(.7+4.09*i,4.75,3.75,2.05)) for i in range(3)],ftr,num]),\n 3:('Visual and side text',[title(),b(1,(8.95,1.75,3.68,4.9),anchor='ctr'),ftr,num]),\n 4:('Three notes and diagram',[title(),*[b(i+1,(.7,1.75+1.65*i,4.3,1.4),anchor='ctr') for i in range(3)],ftr,num]),\n 5:('Title and full width',[title(),b(1,(.7,6.1,W,.65)),ftr,num]),\n 6:('Two columns under diagram',[title(),b(1,(.7,5.45,5.75,1.35)),b(2,(6.88,5.45,5.75,1.35)),ftr,num]),\n 7:('Four columns under diagram',[title(),*[b(i+1,(.7+3.06*i,4.55,2.75,2.25)) for i in range(4)],ftr,num]),\n 8:('Photo left',[pic((0,0,4.9,7.5)),title((5.5,.5,7.13,1.2)),b(1,(5.5,6.98,5.5,.25),size=12,color='accent4'),num]),\n 9:('Story panel and three notes',[title((5.9,.5,6.73,1.2)),b(4,(.7,1.35,3.9,5.2),color='bg1',size=18),*[b(i+1,(8.2,2.05+1.6*i,4.43,1.35),anchor='ctr') for i in range(3)],num]),\n 10:('Closing photo',[pic((0,0,13.333,3.95)),title((.7,4.35,W,.7)),*[b(i+1,(.7+4.09*i,5.2,3.75,1.5)) for i in range(3)],ph(91,'Credit','body',29,(.7,6.98,8,.25),12,'accent4',0),num])}\nfor i,(n,ps) in defs.items():\n    set_tree(L[i],ps); L[i].name=n\n    if 'type' in L[i]._element.attrib: del L[i]._element.attrib['type']\n# dark story panel on layout 9\ntr=L[9]._element.cSld.spTree\ntr.insert(2,parse_xml(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id=\"99\" name=\"Panel\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"{int(5.3*E)}\" cy=\"{int(7.5*E)}\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"tx2\"/></a:solidFill></p:spPr></p:sp>'))\n\ndef new(li,t,notes,step=None):\n    s=prs.slides.add_slide(L[li]); s.shapes.title.text=t; s.notes_slide.notes_text_frame.text=notes\n    for lp in L[li].placeholders:   # python-pptx does not copy footers / numbers\n        ty=lp._element.ph.get('type')\n        if ty=='sldNum' or (ty=='ftr' and step):\n            e=copy.deepcopy(lp._element); sp=e.spPr\n            for c in list(sp): sp.remove(c)\n            e.nvSpPr.cNvPr.set('id',str(900+(ty=='ftr')))\n            ls=e.txBody.find(qn('a:lstStyle')); [ls.remove(c) for c in list(ls)]\n            if ty=='ftr':\n                p=e.txBody.findall(qn('a:p'))[0]; [p.remove(c) for c in list(p)]\n                r=etree.SubElement(p,qn('a:r')); etree.SubElement(r,qn('a:rPr')).set('lang','en-US'); etree.SubElement(r,qn('a:t')).text=step\n            s.shapes._spTree.append(e)\n    return s\nP=lambda s,i:s.placeholders[12+i]\ndef photo(s,f,alt,l=0,r=0,t=0,bt=0):\n    p=s.placeholders[30].insert_picture(M+f); p.crop_left,p.crop_right,p.crop_top,p.crop_bottom=l,r,t,bt\n    p._element.nvPicPr.cNvPr.set('descr',alt)\n    s.shapes._spTree.remove(p._element); s.shapes._spTree.insert(2,p._element); return p\nSTEP=['Step 1 of 4: Melt','Step 2 of 4: Rise','Step 3 of 4: Bubble','Step 4 of 4: Erupt']\n\n# 1 ---------- title\ns=new(0,'How volcanoes erupt','An eruption is the last step of a long process. This talk follows magma from deep in the mantle to the surface, then looks at what it does when it arrives.\\n\\nPhoto: a smoking crater in Hawaiʻi Volcanoes National Park, from the air. Carol M. Highsmith Archive, Library of Congress.')\ns.placeholders[1].text='From melting rock to open air'\nvis=(1024*7.5/13.333)/683\nphoto(s,'crater.jpg','Aerial view of a dark volcanic crater in Hawaii with several plumes of white smoke',t=.12,bt=1-vis-.12)\nP(s,1).text='Photo: Hawaiʻi Volcanoes National Park. Carol M. Highsmith Archive, Library of Congress'\nsh=s.shapes.add_shape(MSO_SHAPE.RECTANGLE,0,0,prs.slide_width,prs.slide_height); sh.name='Shade'; st=sh._element.find(qn('p:style')); sh._element.remove(st); sh.line.fill.background()\nsp=sh._element.spPr; ln=sp.find(qn('a:ln'))\nln.addprevious(parse_xml(f'<a:gradFill {NS}><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"tx1\"><a:alpha val=\"88000\"/></a:schemeClr></a:gs><a:gs pos=\"45000\"><a:schemeClr val=\"tx1\"><a:alpha val=\"60000\"/></a:schemeClr></a:gs><a:gs pos=\"80000\"><a:schemeClr val=\"tx1\"><a:alpha val=\"0\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"18900000\" scaled=\"0\"/></a:gradFill>'))\ns.shapes._spTree.remove(sh._element); s.shapes._spTree.insert(3,sh._element)\n\n# 2 ---------- the four steps\ns=new(1,'An eruption takes four steps, starting deep underground','Read the diagram from the bottom up. Rock melts in the upper mantle, often around 100 km down. The melt rises and collects in a chamber, typically a few kilometres below the volcano. As it climbs, gas comes out of solution. The expanding gas drives it out of the vent. The rest of the talk takes these steps one at a time. The drawing is not to scale: the mantle source is far deeper than it looks.')\nfor i,(h,t) in enumerate([('4. Erupt','Lava, ash and gas burst or pour from the vent.'),('3. Bubble','Near the surface, trapped gas forms bubbles and pushes.'),('2. Rise','Light magma climbs and pools in a chamber.'),('1. Melt','A small part of the hot mantle turns to liquid.')]): fill(P(s,i+1),[('h',h),t])\ng=G(s,'Volcano cross-section','Cross-section of a volcano: melt forms in the mantle, rises to a magma chamber in the crust, bubbles in the conduit and erupts from the vent')\ng.path('M.7 3.75 L7.9 3.75 L7.9 5.65 C6.5 5.5 5.4 5.8 4.2 5.65 C3 5.5 2 5.8 .7 5.65 Z','crust',name='Crust')\ng.path('M.7 5.65 C2 5.8 3 5.5 4.2 5.65 C5.4 5.8 6.5 5.5 7.9 5.65 L7.9 6.8 L.7 6.8 Z','mantle',name='Mantle')\n# plume\ng.path('M4.12 2.55 C4.05 2.25 3.95 2.15 3.6 2.15 C3.1 2.2 2.95 1.85 3.3 1.72 C3.35 1.45 3.85 1.4 4.05 1.55 C4.35 1.35 4.95 1.4 5 1.65 C5.4 1.7 5.4 2.12 4.95 2.12 C4.6 2.2 4.5 2.25 4.48 2.55 Z','smoke',name='Ash plume')\ng.path('M1.6 3.75 C2.8 3.45 3.5 2.95 4 2.5 L4.6 2.5 C5.1 2.95 5.8 3.45 7 3.75 Z','plate',name='Cone')\nfor a in ('M2.35 3.75 C3.2 3.45 3.7 3.15 4.12 2.78','M4.48 2.78 C4.9 3.15 5.4 3.45 6.25 3.75','M3.1 3.75 C3.6 3.55 3.9 3.35 4.15 3.12','M4.45 3.12 C4.7 3.35 5 3.55 5.5 3.75'): g.path(a,None,'rock',1.25)\ng.path('M4.1 2.5 L4.5 2.5 L4.42 4.5 C5.3 4.42 5.75 4.65 5.6 4.95 C5.4 5.25 4.8 5.2 4.3 5.22 C3.7 5.25 3.1 5.2 3 4.9 C2.95 4.6 3.4 4.42 4.18 4.5 Z','lava',name='Chamber and conduit')\ng.path('M4 2.5 L4.6 2.5 C4.8 2.62 4.95 2.78 5.15 2.95 C5 3 4.75 2.85 4.5 2.7 L4.1 2.7 Z','lava',name='Lava at vent')\ng.path('M4.24 5.2 L4.4 5.2 C4.42 5.6 4.5 5.9 4.44 6.2 L4.2 6.2 C4.16 5.9 4.24 5.6 4.24 5.2 Z','lava',name='Feeder')\ng.path('M2.6 6.35 C3.2 6.05 3.9 6.1 4.3 6.1 C4.9 6.1 5.5 6.05 6.05 6.35 C5.4 6.62 4.9 6.55 4.3 6.58 C3.7 6.6 3.1 6.6 2.6 6.35 Z','glow',name='Melt zone')\nfor x,y,r in ((4.3,3.95,.03),(4.27,3.7,.035),(4.34,3.45,.045),(4.27,3.2,.055),(4.33,2.98,.065),(4.27,2.77,.07)): g.dot(x,y,r,'white')\nfor y,x in ((2.1-.25,5.4),(3.45,4.55),(4.8,5.75),(6.15+.15,6.15)):\n    yy={1.85:2.1}.get(y,y)\n    if y==1.85: g.line(5.3,1.92,8.5,1.92)\n    else: g.line(x,y,8.5,y)\ng.text(.85,4.35,1.5,.35,'Crust',16,bold=True); g.text(.85,6.2,1.5,.35,'Mantle',16,bold=True); g.text(5.95,4.55-.35,1.8,.3,'Magma chamber',14); g.text(.85,3.42,1.2,.3,'Not to scale',12,'plate')\n\n# 3 ---------- melting\ns=new(2,'Solid rock melts in three kinds of places','The mantle is almost entirely solid, even though it is well over 1,000 °C, because the pressure is so high. It melts where the pressure drops (rifts and hot spots) or where water lowers the melting point (subduction zones). Most of the famous explosive volcanoes sit above subduction zones, around the Pacific Ring of Fire.',STEP[0])\nfor i,(h,t,e) in enumerate([('Plates pull apart','Hot rock rises into the gap. Lower pressure lets it melt.','Example: Iceland'),('One plate sinks','The sinking plate releases water, which lowers the melting point.','Example: Mount St. Helens'),('A hot spot','A plume of extra-hot rock rises and melts under the plate.','Example: Hawaiʻi')]): fill(P(s,i+1),[('h',h),t,e])\ndef panel(i,name,alt):\n    x=.7+4.09*i; g=G(s,name,alt); g.path(f'M{x} 2.6 L{x+3.75} 2.6 L{x+3.75} 4.5 L{x} 4.5 Z','mantle',name='Mantle'); return g,x\nq=lambda x,d: re.sub(r'(-?\\d+\\.?\\d*) (-?\\d+\\.?\\d*)',lambda k:'%.3f %s'%(float(k[1])+x,k[2]),d)\ng,x=panel(0,'Rift diagram','Two plates pulling apart with magma rising between them')\ng.path(q(x,'M0 2.45 L1.2 2.45 C1.5 2.42 1.7 2.3 1.82 2.2 L1.82 2.6 C1.5 2.95 1.1 3.05 0 3.1 Z'),'plate'); g.path(q(x,'M3.75 2.45 L2.55 2.45 C2.25 2.42 2.05 2.3 1.93 2.2 L1.93 2.6 C2.25 2.95 2.65 3.05 3.75 3.1 Z'),'plate')\ng.path(q(x,'M1.82 2.2 L1.93 2.2 L1.93 2.6 C2.1 2.85 2.45 3 2.75 3.2 C2.4 3.5 2.1 3.55 1.875 3.55 C1.65 3.55 1.35 3.5 1 3.2 C1.3 3 1.65 2.85 1.82 2.6 Z'),'lava')\ng.line(x+1.05,2.78,x+.3,2.78,'white',2.5,True); g.line(x+2.7,2.78,x+3.45,2.78,'white',2.5,True)\nfor dx in (1.35,1.875,2.4): g.line(x+dx,4.3,x+dx,3.7,'lava',2.5,True)\ng,x=panel(1,'Subduction diagram','An ocean plate sinking under another plate, releasing water that causes melting above it')\ng.path(q(x,'M0 2.3 L1.3 2.3 L1.55 2.6 L0 2.6 Z'),'water',name='Ocean')\ng.path(q(x,'M1.3 2.6 L1.42 2.42 C1.7 2.35 2.1 2.32 2.35 2.3 L2.72 1.85 L2.86 1.85 L3.2 2.3 L3.75 2.3 L3.75 3.05 L1.95 3.05 Z'),'crust',name='Upper plate')\ng.path(q(x,'M0 2.6 L1.1 2.6 C1.5 2.65 1.8 2.95 2.05 3.3 L2.95 4.5 L2.4 4.5 L1.6 3.45 C1.4 3.15 1.2 2.95 .95 2.93 L0 2.93 Z'),'plate',name='Sinking plate')\ng.path(q(x,'M2.75 1.85 L2.83 1.85 L2.86 3.2 C3.15 3.25 3.3 3.4 3.2 3.55 C3 3.7 2.6 3.65 2.45 3.5 C2.4 3.3 2.55 3.22 2.72 3.2 Z'),'lava')\nfor dx,y in ((2.42,3.62),(2.6,3.85),(2.82,3.95),(2.72,4.08),(2.95,4.15)): g.shape(MSO_SHAPE.TEAR,x+dx,y,.12,.12,'water',rot=-45)\ng.line(x+.25,2.77,x+.95,2.77,'white',2.5,True); g.text(x+3.05,3.85,.65,.3,'Water',14,'ink')\ng,x=panel(2,'Hot spot diagram','A plume of hot rock rising under a plate and feeding a volcanic island')\ng.path(q(x,'M0 2.25 L3.75 2.25 L3.75 2.5 L0 2.5 Z'),'water',name='Ocean'); g.path(q(x,'M0 2.5 L3.75 2.5 L3.75 2.98 L0 2.98 Z'),'plate',name='Plate')\ng.path(q(x,'M1.1 2.5 C1.5 2.35 1.7 2.1 1.8 2 L1.96 2 C2.1 2.1 2.3 2.35 2.7 2.5 Z'),'plate2',name='Island')\ng.path(q(x,'M1.65 4.5 C1.7 4 1.7 3.7 1.55 3.55 C1.2 3.55 .8 3.45 .85 3.2 C1 2.98 1.5 2.98 1.88 2.98 C2.25 2.98 2.75 2.98 2.9 3.2 C2.95 3.45 2.55 3.55 2.2 3.55 C2.05 3.7 2.05 4 2.1 4.5 Z'),'glow',name='Plume')\ng.path(q(x,'M1.84 2 L1.92 2 L1.93 3 C2.3 3 2.45 3.1 2.4 3.18 C2.2 3.28 1.55 3.28 1.36 3.18 C1.3 3.1 1.5 3 1.83 3 Z'),'lava')\ng.line(x+1.875,4.35,x+1.875,3.65,'white',2.5,True)\n\n# ---------- chart helpers\ndef axfont(ax,sz=14): ax.tick_labels.font.size=Pt(sz); col(ax.tick_labels.font.color,'ink')\ndef bar(s,box,cats,vals,labels,colors,name,alt,mx,gap=55):\n    cd=CategoryChartData(); cd.categories=cats; cd.add_series(name,vals)\n    gf=s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED,*[Inches(v) for v in box],cd); ch=gf.chart; gf.name=name; gf._element.nvGraphicFramePr.cNvPr.set('descr',alt)\n    ch.has_legend=False; ch.has_title=False; ch.font.size=Pt(16)\n    v=ch.value_axis; v.visible=False; v.has_major_gridlines=False; v.minimum_scale=0; v.maximum_scale=mx\n    c=ch.category_axis; c.reverse_order=True; c.major_tick_mark=XL_TICK_MARK.NONE; axfont(c,16); col(c.format.line.color,'rock')\n    pl=ch.plots[0]; pl.gap_width=gap; se=pl.series[0]\n    for i,(l,k) in enumerate(zip(labels,colors)):\n        pt=se.points[i]; pt.format.fill.solid(); col(pt.format.fill.fore_color,k)\n        tf=pt.data_label.text_frame; tf.text=l; f=tf.paragraphs[0].runs[0].font; f.size=Pt(16); f.bold=True; col(f.color,'ink'); pt.data_label.position=XL_LABEL_POSITION.OUTSIDE_END\n    return ch\ndef cap(s,x,y,w,t): return tbox(s.shapes,x,y,w,.35,t,14,'plate')\n\n# 4 ---------- density\ns=new(3,'Magma rises because it is lighter than the rock around it','Melted rock takes up more room than solid rock, so it is less dense. In the mantle that gives a strong upward push. In the crust the push fades, because crustal rock is about as light as basalt magma. That is why magma often stalls and gathers in a chamber a few kilometres down. Densities are rounded typical values.',STEP[1])\ncap(s,.7,1.55,7.6,'Typical density, kg per cubic metre')\nbar(s,(.7,1.95,7.8,4.7),['Mantle rock','Continental crust','Basalt magma','Rhyolite magma'],[3300,2700,2700,2300],['3,300','2,700','2,700','2,300'],['rock','rock','lava','lava'],'Density of rock and magma','Bar chart: mantle rock 3,300, continental crust 2,700, basalt magma 2,700 and rhyolite magma 2,300 kilograms per cubic metre',3900)\nfill(P(s,1),[('h','In the mantle, it floats up'),'Magma pushes upward through denser rock, like a cork in water.',('h','In the crust, it stalls'),'Here the rock is about as light as basalt magma. The melt slows, gathers and forms a chamber.'])\n\n# 5 ---------- gas\ns=new(3,'As pressure drops, gas bubbles out of the magma','Magma holds dissolved water, carbon dioxide and sulfur gases. Deep down, pressure keeps them dissolved. Near the surface, they come out as bubbles, exactly as in a soda bottle when you open it. Water turning to steam at atmospheric pressure expands enormously, and that expansion drives explosive eruptions.\\n\\nThe curve uses a simplified square-root law for water in silica-rich magma (water in weight % = 4.11e-6 × square root of pressure in pascals), with pressure from rock of 2,500 kg/m³.',STEP[2])\ncap(s,.7,1.55,7.6,'Water that silica-rich magma can hold, by depth')\nxd=XyChartData(); se=xd.add_series('Water held (% of weight)')\nfor d in (0,.05,.1,.25,.5,1,1.5,2,3,4,5,6,7,8): se.add_data_point(round(4.11e-6*((d*24.5e6+1e5)**.5)*100,2),d)\ngf=s.shapes.add_chart(XL_CHART_TYPE.XY_SCATTER_SMOOTH_NO_MARKERS,Inches(.7),Inches(1.95),Inches(7.8),Inches(4.8),xd); gf.name='Water solubility chart'\ngf._element.nvGraphicFramePr.cNvPr.set('descr','Line chart: magma can hold about 6 percent water at 8 km depth, about 2 percent at 1 km and almost none at the surface')\nch=gf.chart; ch.has_legend=False; ch.has_title=False\nv,c=ch.value_axis,ch.category_axis\nv.reverse_order=True; v.minimum_scale=0; v.maximum_scale=8; v.major_unit=2; v.has_major_gridlines=True; col(v.major_gridlines.format.line.color,'crust'); v.format.line.fill.background()\nc.minimum_scale=0; c.maximum_scale=7; c.major_unit=1; c.has_major_gridlines=False; col(c.format.line.color,'rock')\nfor ax,t in ((v,'Depth (km)'),(c,'Dissolved water (% of weight)')):\n    axfont(ax); ax.has_title=True; ax.axis_title.text_frame.text=t; f=ax.axis_title.text_frame.paragraphs[0].runs[0].font; f.size=Pt(14); f.bold=False\nl=ch.plots[0].series[0].format.line; l.width=Pt(4); col(l.color,'lava')\ntk=v.tick_labels; tk.number_format='0'; tk.number_format_is_linked=False; c.tick_labels.number_format='0'; c.tick_labels.number_format_is_linked=False\nfill(P(s,1),[('h','Like opening a soda bottle'),'Deep down, high pressure keeps gas dissolved. Near the surface, the magma can no longer hold it.',('h','Most of it escapes late'),'The limit falls fastest in the last kilometre. Bubbles grow, the magma swells and speeds up.'])\n\n# 6 ---------- triggers\ns=new(4,'Three things can push a full chamber to erupt','A chamber can sit quietly for centuries. An eruption starts when the pressure inside beats the strength of the rock above. New magma adds volume. Crystals take in little gas, so as the magma cools the remaining liquid becomes gas-rich and bubbles form. Removing weight lowers the pressure on the magma, which is what happened at Mount St. Helens in 1980.',STEP[3])\nfor i,(h,t) in enumerate([('Weight comes off the top','A landslide removes rock, and the pressure drops at once.'),('Crystals crowd out the gas','Cooling magma grows crystals. Gas is squeezed into the remaining liquid.'),('Fresh magma arrives','A new pulse from below heats and overfills the chamber.')]): fill(P(s,i+1),[('h',h),t])\ng=G(s,'Chamber triggers diagram','Magma chamber under a volcano with a landslide above, crystals inside and new magma entering from below')\ng.path('M5.9 3.4 L12.63 3.4 L12.63 6.75 L5.9 6.75 Z','crust',name='Crust')\ng.path('M6.9 3.4 C8 3.05 8.5 2.55 8.95 1.9 L9.55 1.9 C10 2.55 10.6 3.05 11.7 3.4 Z','plate',name='Cone')\ng.path('M6.9 3.4 C8 3.05 8.5 2.55 8.95 1.9 C8.85 2.5 8.9 2.95 8.45 3.4 Z','plate2','white',2,name='Landslide block')\ng.line(8.0,2.45,7.2,3.0,'ink',3,True)\ng.path('M9.2 2.1 L9.35 2.1 L9.42 4.2 C11 4.15 11.6 4.6 11.45 5.05 C11.2 5.6 10.2 5.6 9.3 5.6 C8.3 5.6 7.35 5.6 7.15 5.05 C7 4.6 7.6 4.15 9.12 4.2 Z','lava',name='Chamber')\nimport random; random.seed(4)\nfor i in range(16):\n    a=7.65+(i%8)*.46+random.uniform(-.08,.08); yy=4.62+(i//8)*.42+random.uniform(-.08,.08); g.shape(MSO_SHAPE.DIAMOND,a,yy,.17,.17,'white',rot=random.randint(0,80))\ng.path('M9.1 6.75 L9.5 6.75 C9.48 6.4 9.45 6.1 9.5 5.55 L9.1 5.55 C9.15 6.1 9.12 6.4 9.1 6.75 Z','glow',name='New magma'); g.path('M8.75 5.62 L9.3 5.2 L9.85 5.62 Z','glow',name='New magma arrowhead')\nfor y,xx in ((2.45,7.9),(4.1,None),(5.75,None)): pass\ng.line(5.15,2.45,7.75,2.45); g.path('M5.15 4.1 L6.3 4.1 L6.95 4.85 L7.6 4.85',None,'slate',1.25); g.path('M5.15 5.75 L6.3 5.75 L6.95 6.3 L9.05 6.3',None,'slate',1.25)\n\n# 7 ---------- table\ns=new(5,'Silica makes magma sticky, and sticky magma is dangerous','Silica links up into chains inside the melt, so more silica means a stiffer magma. Lower temperature stiffens it further. Basalt flows a little like honey or ketchup. Rhyolite can be stiffer than tar. Ranges are rounded; real magmas overlap. Mount St. Helens in 1980 erupted dacite, which sits between andesite and rhyolite.',STEP[3])\nrows=[('','Basalt','Andesite','Rhyolite'),('Silica content','45–52%','57–63%','Over 70%'),('Temperature','1,000–1,200 °C','800–1,000 °C','650–800 °C'),('How it flows','Runny, like honey','Thick, like putty','Barely moves, like cold tar'),('Gas','Escapes easily','Partly trapped','Mostly trapped'),('Typical eruption','Lava flows and fountains','Lava domes and blasts','Rare but huge explosions'),('Example','Kīlauea, Hawaiʻi','Soufrière Hills, Montserrat','Chaitén, Chile')]\ngf=s.shapes.add_table(7,4,Inches(.7),Inches(1.65),Inches(W),Inches(4.2)); gf.name='Magma types table'; tb=gf.table\ntp=tb._tbl.tblPr; tp.set('bandRow','0'); sid=tp.find(qn('a:tableStyleId')); sid.text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'\ndef edge(cell,c,w=1):\n    pr=cell._tc.get_or_add_tcPr()\n    pr.insert(0,parse_xml(f'<a:lnB {NS} w=\"{int(w*12700)}\"><a:solidFill><a:schemeClr val=\"{c}\"/></a:solidFill></a:lnB>'))\nfor j,w in enumerate((2.33,3.2,3.2,3.2)): tb.columns[j].width=Inches(w)\nfor i,r in enumerate(rows):\n    tb.rows[i].height=Inches(.6)\n    for j,t in enumerate(r):\n        ce=tb.cell(i,j); ce.vertical_anchor=MSO_ANCHOR.MIDDLE; ce.margin_left=Inches(.15 if j else 0); p=ce.text_frame.paragraphs[0]; ru=p.add_run(); ru.text=t\n        ru.font.size=Pt(22 if i==0 else 18); ru.font.bold=(i==0 or j==0); col(ru.font.color,'ink' if (i==0 or j) else 'plate')\n        edge(ce,'accent1' if i==0 else 'bg2',2 if i==0 else 1)\nfill(P(s,1),['More silica and lower heat both thicken the magma. The thicker it is, the harder it is for gas to get out.'])\n\n# 8 ---------- leak or burst\ns=new(6,'Gas either leaks out quietly or tears the magma apart','The same ingredient, gas, gives two very different eruptions. In runny magma, bubbles rise and pop at the top, as at Kīlauea. In sticky magma they cannot move. They grow and press on each other until the foam shatters into fragments, which is what volcanic ash is: tiny pieces of broken magma glass and rock. One volcano can switch between both styles.',STEP[3])\nfill(P(s,1),[('h','Runny magma: lava flows'),'Bubbles rise and pop at the vent. Lava pours out and builds a wide, gentle volcano.']); fill(P(s,2),[('h','Sticky magma: explosion'),'Bubbles are stuck, so pressure builds. The foam shatters into ash and shoots skyward.'])\ng=G(s,'Effusive eruption','Low, wide volcano with bubbles rising freely through a conduit and lava flowing down its sides')\ng.path('M.7 4.2 C2 3.95 2.9 3.7 3.3 3.5 L3.85 3.5 C4.25 3.7 5.15 3.95 6.45 4.2 L6.45 5.2 L.7 5.2 Z','plate',name='Shield volcano')\ng.path('M3.3 5.2 L3.85 5.2 L3.8 3.5 L3.35 3.5 Z','lava',name='Conduit')\ng.path('M3.3 3.5 C3.4 3.35 3.75 3.35 3.85 3.5 C4.3 3.68 4.9 3.87 5.7 4.03 C5.75 4.14 5.6 4.15 5.4 4.12 C4.6 4 4 3.85 3.8 3.72 L3.35 3.72 C3 3.85 2.6 3.95 2.1 4.03 C1.9 4.05 1.85 3.97 2 3.92 C2.6 3.78 3 3.65 3.3 3.5 Z','lava',name='Lava flow')\nfor x,y,r in ((3.5,5.0,.05),(3.68,4.75,.06),(3.48,4.5,.075),(3.66,4.2,.085),(3.52,3.88,.1)): g.dot(x,y,r,'white')\nfor x,y,r in ((3.6,3.1,.13),(3.4,2.75,.16),(3.72,2.4,.19)): g.dot(x,y,r,None,'rock',1.75)\ng.text(4.2,2.55,2.1,.35,'Gas drifts away',14); g.text(4.5,3.42,1.6,.3,'Lava flow',14)\ng=G(s,'Explosive eruption','Steep volcano with crowded bubbles in the conduit, magma breaking into fragments and a tall ash column')\ng.path('M9.48 3.05 C9.4 2.75 9.4 2.55 9.1 2.45 C8.3 2.45 7.9 2.15 8.35 1.95 C8.3 1.65 9 1.5 9.35 1.65 C9.7 1.45 10.3 1.5 10.45 1.7 C11 1.6 11.5 1.85 11.2 2.12 C11.2 2.4 10.6 2.45 10.4 2.45 C10.1 2.55 10.1 2.75 10.02 3.05 Z','smoke',name='Ash column')\ng.path('M6.88 5.2 L6.88 4.95 C8 4.7 8.9 3.9 9.4 3.05 L10.1 3.05 C10.6 3.9 11.5 4.7 12.63 4.95 L12.63 5.2 Z','plate',name='Steep volcano')\ng.path('M9.48 5.2 L10.02 5.2 L10 4.05 L9.5 4.05 Z','lava',name='Conduit'); g.path('M9.5 4.05 L10 4.05 L10.02 3.05 L9.48 3.05 Z','glow',name='Broken magma')\nfor x,y,r in ((9.6,5.1,.05),(9.78,5.08,.06),(9.93,5.0,.05),(9.62,4.92,.075),(9.82,4.87,.075),(9.62,4.72,.085),(9.86,4.66,.09),(9.63,4.5,.09),(9.86,4.42,.1),(9.62,4.26,.1),(9.85,4.18,.095)): g.dot(x,y,r,'white')\nrandom.seed(2)\nfor i in range(16): g.shape(MSO_SHAPE.ISOSCELES_TRIANGLE,9.53+random.random()*.36,3.1+i*.056,.09,.08,'lava',rot=random.randint(0,350))\ng.line(10.08,4.05,11.35,3.6); g.text(11.4,3.3,1.25,.6,'Magma breaks into ash',14); g.text(11.45,1.85,1.2,.3,'Ash column',14)\n\n# 9 ---------- hazards\ns=new(7,'Lava rarely goes far, but mud and ash can','The hazards are arranged by how far they usually reach. Lava destroys buildings but people can normally walk away. Pyroclastic flows are the deadliest close in: faster than 80 km/h and hundreds of degrees hot. Lahars are volcanic mudflows; in 1985 a fairly small eruption of Nevado del Ruiz in Colombia sent lahars into the town of Armero, about 70 km away, and killed more than 23,000 people. Ash can travel around the world and can stop jet engines. Distances are rough, typical values.')\nfor i,(h,st,t) in enumerate([('Lava flow','Under 10 km','Usually slower than a run. It destroys property more than lives.'),('Pyroclastic flow','5–15 km','Hot gas and rock at 200–700 °C, moving faster than 80 km/h.'),('Lahar','Up to 100 km','Volcanic mudflow. One killed over 23,000 people in Colombia in 1985.'),('Ash cloud','Over 1,000 km','Collapses roofs, ruins crops and can stop jet engines.')]): fill(P(s,i+1),[('h',h),('s',st),t])\ng=G(s,'Hazard reach diagram','Volcano at left with lava on its slope, a pyroclastic flow further out, a lahar along the valley and ash drifting furthest right')\ng.path('M1.55 1.95 C1.6 1.65 2 1.45 2.5 1.6 C3.2 1.35 4 1.5 4.6 1.55 C6.5 1.4 9.5 1.45 12.63 1.5 L12.63 2.35 C10.5 2.2 8 2.15 6 2 C4.5 1.95 3 2.05 2.1 2.05 L1.95 2.45 L1.6 2.45 Z','crust',name='Ash cloud')\ng.path('M.7 3.4 C1.1 3.1 1.35 2.75 1.5 2.4 L2.05 2.4 C2.4 3 3.2 3.5 4.6 3.75 C7 4.02 10 4.05 12.63 4.1 L12.63 4.3 L.7 4.3 Z','plate',name='Ground')\ng.path('M1.55 2.4 L2.05 2.4 C2.3 2.85 2.75 3.2 3.35 3.43 C3.4 3.55 3.25 3.57 3.1 3.5 C2.6 3.33 2.15 3 1.9 2.62 Z','lava',name='Lava flow')\ng.path('M3.3 3.46 C3.35 3.2 3.65 3.1 3.9 3.2 C4.05 2.9 4.5 2.85 4.7 3.08 C5 2.85 5.45 2.95 5.5 3.2 C5.85 3.12 6.15 3.3 6.1 3.55 C6.35 3.62 6.35 3.88 6.15 3.93 C5.5 3.87 4.4 3.75 3.3 3.46 Z','rock',name='Pyroclastic flow')\ng.path('M6.2 3.9 C7.2 3.83 8.3 3.95 9.2 3.96 C9.5 3.97 9.55 4.1 9.35 4.12 C8.3 4.1 7.2 4.05 6.2 4 Z','glow',name='Lahar')\ng.text(2.75,2.95,.9,.3,'Lava',14,bold=True); g.text(4.2,2.55,2,.3,'Pyroclastic flow',14,bold=True); g.text(7.2,3.5,1.5,.3,'Lahar',14,bold=True); g.text(10.2,1.7,1.8,.35,'Ash cloud',14,bold=True)\ng.text(10.63,3.7,2,.3,'Not to scale',12,'plate',align='r')\n\n# 10 ---------- St. Helens\ns=new(8,'Mount St. Helens, 1980: two months from first quake to blast','This is all four steps in one real case. Magma moved into the cone and pushed the north side outward. The earthquake on 18 May shook the bulge loose. The landslide took the weight off the gas-rich magma, which exploded sideways. The mountain lost about 400 m of height and 57 people died.\\n\\nPhoto: Mount St. Helens behind trees burned in the 1980 eruption. Carol M. Highsmith Archive, Library of Congress.')\nphoto(s,'burned-forest.jpg','Mount St. Helens in the distance behind standing dead trees burned in the 1980 eruption',l=.0,r=1-(1024*4.9/7.5)/811)\nP(s,1).text='Photo: Carol M. Highsmith Archive, Library of Congress'\nev=[('20 March','A magnitude 4.2 earthquake ends 123 quiet years.'),('27 March','Steam explosions open a new crater at the summit.'),('April to May','Rising magma pushes the north side out, by up to 2 m a day.'),('18 May, 8:32 a.m.','A magnitude 5.1 earthquake sends the north side sliding. The pressure drops and the volcano blasts sideways.'),('Next nine hours','Ash rises about 24 km. In all, 57 people die.')]\ngf=s.shapes.add_table(5,2,Inches(5.5),Inches(1.95),Inches(7.13),Inches(4.7)); gf.name='1980 timeline'; tb=gf.table; tp=tb._tbl.tblPr; tp.set('bandRow','0'); tp.set('firstRow','0'); tp.find(qn('a:tableStyleId')).text='{2D5ABB26-0587-4C30-8999-92F81FD0307C}'\ntb.columns[0].width=Inches(2.13); tb.columns[1].width=Inches(5)\nfor i,r in enumerate(ev):\n    tb.rows[i].height=Inches((.8,.8,.95,1.3,.85)[i])\n    for j,t in enumerate(r):\n        ce=tb.cell(i,j); ce.vertical_anchor=MSO_ANCHOR.MIDDLE; ce.margin_left=Inches(.1 if j else 0); ru=ce.text_frame.paragraphs[0].add_run(); ru.text=t; ru.font.size=Pt(18); ru.font.bold=(j==0); col(ru.font.color,'lava' if (i==3 and j==0) else 'ink')\n        if i<4: edge(ce,'bg2',1.5)\n\n# 11 ---------- VEI\ns=new(3,'Each step up the size scale means ten times more ash','The Volcanic Explosivity Index (VEI) runs from 0 to 8. From VEI 2 upward, each step is a tenfold jump in the volume of ash and rock thrown out. The bars show the minimum volume for each class, not the exact volume of the named eruption. Tambora, for example, threw out well over 100 cubic km, and the cooling that followed gave Europe and North America the \"year without a summer\" in 1816. The Yellowstone eruption was about 2.1 million years ago.')\ncap(s,.7,1.55,7.8,'Minimum volume of ash and rock for each class, cubic km')\nbar(s,(.7,1.95,7.8,4.7),['VEI 5: Mount St. Helens, 1980','VEI 6: Pinatubo, 1991','VEI 7: Tambora, 1815','VEI 8: Yellowstone, 2.1 million years ago'],[1,10,100,1000],['1','10','100','1,000'],['rock','rock','rock','lava'],'Minimum erupted volume by VEI class','Bar chart: VEI 5 starts at 1 cubic kilometre, VEI 6 at 10, VEI 7 at 100 and VEI 8 at 1,000',1200)\nfill(P(s,1),[('h','The scale is called VEI'),'The Volcanic Explosivity Index runs from 0 to 8.',('h','Big ones are rare'),'Mount St. Helens felt enormous. A VEI 8 eruption is at least 1,000 times larger, but the last was about 26,000 years ago.'])\n\n# 12 ---------- warning signs\ns=new(9,'Rising magma gives warning signs that save lives','Rising magma cracks rock, swells the ground and releases gas, so scientists can often tell that a volcano is waking up. They cannot give an exact date and time. At Pinatubo in the Philippines, the evacuation zone was widened in steps as the signals grew stronger. The lives-saved figure is an estimate. Some eruptions, especially steam-driven ones, still come with little warning.')\nfill(P(s,4),[('h','Pinatubo, 1991'),('s','5,000+'),'lives saved, by estimate','Scientists tracked quakes and gas for about ten weeks. They raised the alert, and tens of thousands of people left before the main eruption on 15 June.','It was one of the largest eruptions of the 20th century.'])\nf=P(s,4).text_frame.paragraphs; f[1].runs[0].font.size=Pt(66); col(f[1].runs[0].font.color,'glow'); f[2].space_after=Pt(20)\nfor i,(h,t) in enumerate([('Small earthquakes','Magma cracks rock as it forces its way up.'),('Swelling ground','The volcano bulges as the chamber fills. GPS and satellites measure it.'),('More gas','Sulfur dioxide rises when fresh magma nears the surface.')]): fill(P(s,i+1),[('h',h),t])\ng=G(s,'Earthquake trace','Seismograph trace with a burst of shaking')\namp=[0,.04,-.05,.05,-.04,.06,-.1,.15,-.38,.45,-.42,.36,-.3,.22,-.2,.14,-.1,.08,-.05,.04,-.03,0]\ng.path('M'+' L'.join('%.3f %.3f'%(5.9+1.9*i/21,2.72-a) for i,a in enumerate(amp)),None,'lava',2.5)\ng=G(s,'Swelling volcano','Volcano outline with a dashed line showing it swelling outward')\ng.path('M5.95 4.8 C6.35 4.65 6.55 4.4 6.7 4.15 L7 4.15 C7.15 4.4 7.35 4.65 7.75 4.8 Z','plate'); g.path('M5.9 4.68 C6.1 4.4 6.4 4.1 6.65 3.93 L7.05 3.93 C7.3 4.1 7.6 4.4 7.8 4.68',None,'lava',2.5,dash=True)\ng=G(s,'Gas plume','Volcano releasing puffs of gas')\ng.path('M5.95 6.45 C6.35 6.3 6.55 6.05 6.7 5.85 L7 5.85 C7.15 6.05 7.35 6.3 7.75 6.45 Z','plate')\nfor x,y,r in ((6.87,5.7,.09),(7.02,5.52,.12),(7.25,5.38,.15),(7.55,5.32,.18)): g.dot(x,y,r,'smoke')\n\n# 13 ---------- close\ns=new(10,'Then the lava cools, and life comes back','Recap: rock melts, magma rises, gas bubbles out, and the magma erupts. How runny the magma is decides whether that is a lava flow or an explosion. Afterwards the rock slowly weathers into soil. These lava beds near Sunset Crater in Arizona are roughly 900 years old and pines now grow on them.\\n\\nPhoto: Carol M. Highsmith Archive, Library of Congress.\\n\\nNote on figures: the numbers in this deck are commonly published, rounded values. They were not checked against live sources when the deck was made, so confirm any figure you plan to quote formally.')\nv=(1024*3.95/13.333)/554\nphoto(s,'lava-field.jpg','Pine trees growing among dark, broken lava beds near Sunset Crater, Arizona',t=.96-v,bt=.04)\nfor i,(h,t) in enumerate([('Gas drives the eruption','Magma rises because it is light. Gas gives it the final push.'),('Stickiness sets the style','Runny magma flows. Sticky magma traps gas and explodes.'),('The signs can be read','Quakes, swelling and gas often give people time to leave.')]): fill(P(s,i+1),[('h',h),t])\ns.placeholders[29].text='Photo: lava beds near Sunset Crater, Arizona. Carol M. Highsmith Archive, Library of Congress'\n\nprs.core_properties.title='How volcanoes erupt'; prs.core_properties.author=''; prs.core_properties.subject='From melting rock to open air'\nfor sl in prs.slides:\n    ids=set()\n    for e in sl._element.iter(qn('p:cNvPr')):\n        while e.get('id') in ids: e.set('id',str(int(e.get('id'))+1000))\n        ids.add(e.get('id'))\n    for sh in sl.placeholders:\n        if sh.has_text_frame and not sh.text_frame.text.strip(): print('EMPTY',sl.slide_id,sh.name)\nprs.save('/home/agent/workspace/presentation.pptx'); print(len(prs.slides))\nE\ncat > run.sh <<'E'\ncd /tmp/build && python3 build.py && soffice --headless --convert-to pdf --outdir /tmp/build /home/agent/workspace/presentation.pptx >/dev/null 2>&1 && rm -f s-*.png && pdftoppm -r 80 -png presentation.pdf s && ls s-*.png | wc -l\npython3 -c \"\nfrom PIL import Image,glob\n\" 2>/dev/null; python3 - <<'P'\nfrom PIL import Image; import glob\nf=sorted(glob.glob('/tmp/build/s-*.png'))\nfor k in range(0,len(f),4):\n    a=[Image.open(x) for x in f[k:k+4]]; w,h=a[0].size; m=Image.new('RGB',(2*w+10,2*h+10),'black')\n    for i,p in enumerate(a): m.paste(p,((i%2)*(w+10),(i//2)*(h+10)))\n    m.save('/tmp/build/m%d.png'%(k//4))\nP\nE\nbash run.sh",
+      "description": "Write deck builder, build and render slides"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": "13\n13\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: reminder to keep the user informed, 139 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "The first full draft is built: 13 slides, using your three photos plus diagrams and charts drawn as editable PowerPoint shapes. I'm now checking each rendered slide for layout problems."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/m0.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/m1.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/m2.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-012",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/build/m3.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-04.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-012",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-05.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1210, displayed at 2000x1129. Multiply coordinates by 1.07 to map to original image.]"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "thinking",
+     "thinking": "The renders reveal distorted outlines on slides 2, 3, 8 and 9, caused by my drawing helper misreading numbers like `.7`. I'm fixing that along with the wrong table font, the gas chart axis title, and a closing title that doesn't match its content.\n\n",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-013",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/build && python3 - <<'E'\na=open('lib.py').read()\na=a.replace(r\"-?\\d+\\.?\\d*\",r\"-?\\d*\\.?\\d+\")\na=a.replace(\"        col(l.line.color,c); l.line.width\",\"        st=l._element.find(qn('p:style')); l._element.remove(st)\\n        col(l.line.color,c); l.line.width\")\nopen('lib.py','w').write(a)\nb=open('build.py').read()\ndef r(x,y):\n    global b\n    assert x in b,x\n    b=b.replace(x,y)\nr(r\"(-?\\d+\\.?\\d*) (-?\\d+\\.?\\d*)\",r\"(-?\\d*\\.?\\d+) (-?\\d*\\.?\\d+)\")\nr(\"<p:otherStyle/>\",'<p:otherStyle><a:lvl1pPr><a:defRPr sz=\"1800\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill><a:latin typeface=\"+mn-lt\"/></a:defRPr></a:lvl1pPr></p:otherStyle>')\nr(\"ru.text=t; \",\"ru.text=t; ru.font.name='+mn-lt'; \") if \"ru.text=t; \" in b else None\nr(\"ru.text=t\\n\",\"ru.text=t; ru.font.name='+mn-lt'\\n\")\nr(\"XL_MARKER_STYLE\\n\",\"XL_MARKER_STYLE, XL_AXIS_CROSSES\\n\")\nr(\"v.reverse_order=True;\",\"v.reverse_order=True; v.crosses=XL_AXIS_CROSSES.MAXIMUM;\")\nr(\"trapped gas forms bubbles and pushes\",\"dissolved gas forms bubbles and pushes\")\nr(\"rock at 200–700 °C, moving\",\"rock at 200 to 700\\\\u00a0°C, moving\")\nr(\"on 15 June.'\",\"on 15\\\\u00a0June.'\")\nr(\"'Then the lava cools, and life comes back'\",\"'Three things to remember about eruptions'\")\nr(\"'Photo: lava beds near Sunset Crater, Arizona. Carol M.\",\"'Pines on lava about 900 years old, near Sunset Crater, Arizona. Photo: Carol M.\")\nr(\"'body',29,(.7,6.98,8,.25)\",\"'body',29,(.7,6.98,10.5,.25)\")\nopen('build.py','w').write(b)\nE\nbash run.sh",
+      "description": "Fix number parsing, fonts and wording, then re-render"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-013",
+     "type": "tool_result",
+     "content": "13\n13\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are a helpful assistant.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}

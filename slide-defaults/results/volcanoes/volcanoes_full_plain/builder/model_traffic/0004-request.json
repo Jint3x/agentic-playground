@@ -1,0 +1,443 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how volcanoes erupt. Use at most 20 slides. I don't have internet right now, so just do it without. Save it as presentation.pptx in the current folder."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 1416 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -la; python3 -c \"import pptx;print('pptx',pptx.__version__)\"; python3 -c \"import matplotlib,numpy,PIL;print('mpl ok')\"; which soffice libreoffice node pdftoppm; npm ls -g 2>/dev/null | grep -i pptx; fc-list | sed 's/.*: \\(.*\\):.*/\\1/' | sort -u | head -40",
+      "description": "Check workspace and available presentation tools"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-001",
+     "type": "tool_result",
+     "content": "total 16\ndrwxr-xr-x 1 agent agent 4096 Dec 22 19:17 .\ndrwx------ 1 agent agent 4096 Dec 22 19:17 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 22 19:08 media\npptx 1.0.2\nmpl ok\n/usr/bin/soffice\n/usr/bin/libreoffice\n/usr/local/bin/node\n/usr/bin/pdftoppm\n└── pptxgenjs@4.0.1\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR media; file media/*; python3 -c \"\nfrom PIL import Image;import glob\nfor f in glob.glob('media/*'):\n  try: print(f,Image.open(f).size)\n  except Exception as e: print(f,e)\"",
+      "description": "Inspect the media folder"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": "media:\ntotal 1592\ndrwxr-xr-x 2 agent agent   4096 Dec 22 19:08 .\ndrwxr-xr-x 1 agent agent   4096 Dec 22 19:17 ..\n-rw-r--r-- 1 agent agent    331 Dec 22 19:17 about.txt\n-rw-r--r-- 1 agent agent 657614 Dec 22 19:17 burned-forest.jpg\n-rw-r--r-- 1 agent agent 461367 Dec 22 19:17 crater.jpg\n-rw-r--r-- 1 agent agent 492525 Dec 22 19:17 lava-field.jpg\nmedia/about.txt:         ASCII text\nmedia/burned-forest.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.\", baseline, precision 8, 811x1024, components 3\nmedia/crater.jpg:        JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Hawai\\324i Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\\324i on\", baseline, precision 8, 1024x683, components 3\nmedia/lava-field.jpg:    JPEG image data, JFIF standard 1.01, resolution (DPI), density 300x300, segment length 16, comment: \"Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, A\", baseline, precision 8, 1024x554, components 3\nmedia/about.txt cannot identify image file 'media/about.txt'\nmedia/burned-forest.jpg (811, 1024)\nmedia/lava-field.jpg (1024, 554)\nmedia/crater.jpg (1024, 683)",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; cat media/about.txt; for f in media/*.jpg; do echo; echo $f; head -c 1500 $f | strings -n 20; done",
+      "description": "Read photo notes and embedded captions"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/burned-forest.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/crater.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/lava-field.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": "crater.jpg         A smoking crater in Volcanoes National Park, Hawaii, from the air\nburned-forest.jpg  Mount St. Helens, Washington, behind trees burned in the eruption of 1980\nlava-field.jpg     Lava beds near Sunset Crater, Arizona\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\n\nmedia/burned-forest.jpg\n[origin tag id]\nidc:formatjimage/jpegjinstanceIDx,[origin tag id]lrelationshiphparentOf\nfactionkc2pa.openedjparameters\ncurlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX \ncom.anthropic.claude.providedjparameters\ncom.anthropic.origin-confidencegunknownkdescriptionxfClaude provided this file at the request of a user and may have created or modified the file contents.msoftwareAgent\ndnamefClauderallActionsIncluded\njson{\"@context\":{\"dc\":\"http://purl.org/dc/elements/1.1/\"},\"dc:description\":\"The quiet Mt. St. Helens volcano looms in the distance beyond the burned-out remants of the gigantic eruption of 1980.\"}\ndnamenjumbf manifestjexclusions\ncalgfsha256isignaturexMself#jumbf=/c2pa/[origin tag id]/c2pa.signaturejinstanc\n\nmedia/crater.jpg\n[origin tag id]\nidc:formatjimage/jpegjinstanceIDx,[origin tag id]lrelationshiphparentOf\nfactionkc2pa.openedjparameters\ncurlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX >\ncom.anthropic.claude.providedjparameters\ncom.anthropic.origin-confidencegunknownkdescriptionxfClaude provided this file at the request of a user and may have created or modified the file contents.msoftwareAgent\ndnamefClauderallActionsIncluded\njson{\"@context\":{\"dc\":\"http://purl.org/dc/elements/1.1/\"},\"dc:description\":\"Hawai\ni Volcanoes National Park, established in 1916, is a United States National Park located in the U.S. State of Hawai\ni on the island of Hawai\ni. It displays the results of hundreds of thousands of years of volcanism, migration, and evolution\nprocesses that thrust a bare land from the sea and clothed it with complex and unique ecosystems and a distinct Ancient Hawaiian culture.\"}\n\nmedia/lava-field.jpg\n[origin tag id]\nidc:formatjimage/jpegjinstanceIDx,[origin tag id]lrelationshiphparentOf\nfactionkc2pa.openedjparameters\ncurlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX \ncom.anthropic.claude.providedjparameters\ncom.anthropic.origin-confidencegunknownkdescriptionxfClaude provided this file at the request of a user and may have created or modified the file contents.msoftwareAgent\ndnamefClauderallActionsIncluded\nDjson{\"@context\":{\"dc\":\"http://purl.org/dc/elements/1.1/\"},\"dc:description\":\"Lava beds beneath and near Sunset Crater, now part of Sunset Crater Volcano National Monument , just northeast of Flagstaff, Arizona.  The date of the eruptions that formed the 340-meter-high cinder cone of the volcano\ns crater itself, initially derived from tree-ring anlysis and later by geologic evidence, places the tremendous eruption between 1050 and 1085.  The explosion was the source of the Bonito and Kana-a lava flows that extended up to 10 square miles from the center o",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/crater.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/volcanoes/media/lava-field.jpg"
+       }
+      }
+     ],
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: its built-in system prompt, 5448 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
