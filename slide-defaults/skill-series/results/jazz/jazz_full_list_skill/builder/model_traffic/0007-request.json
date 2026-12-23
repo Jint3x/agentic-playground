@@ -1,0 +1,582 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how jazz began. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 2451 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Skill",
+     "input": {
+      "skill": "pptx"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR . | head -50; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in glob.glob('media/*'):\n  try: print(f,Image.open(f).size)\n  except Exception as e: print(f,'-')\"; fc-list : family | sort -u | head -60"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "tool-001",
+     "content": "Launching skill: pptx"
+    },
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 23 08:00 .\ndrwx------ 1 agent agent 4096 Dec 23 08:00 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 23 07:56 media\n\n./media:\ntotal 1472\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 .\ndrwxr-xr-x 1 agent agent   4096 Dec 23 08:00 ..\n-rw-r--r-- 1 agent agent    325 Dec 23 08:00 about.txt\n-rw-r--r-- 1 agent agent 512647 Dec 23 08:00 band.jpg\n-rw-r--r-- 1 agent agent 417950 Dec 23 08:00 mural.jpg\n-rw-r--r-- 1 agent agent 556260 Dec 23 08:00 saxophone-player.jpg\nband.jpg              A jazz band playing on Bourbon Street, New Orleans, Louisiana\nsaxophone-player.jpg  A saxophone player in Mobile, Alabama\nmural.jpg             A mural of Louis Armstrong by Randy Spicer, Eureka, California\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt -\nmedia/saxophone-player.jpg (767, 1024)\nmedia/mural.jpg (1024, 546)\nmedia/band.jpg (1024, 803)\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold",
+     "is_error": false
+    },
+    {
+     "type": "text",
+     "text": "Base directory for this skill: /home/agent/.claude/skills/pptx\n\n# PPTX creation, editing, and analysis\n\nIf this session offers a dedicated slide-deck artifact type or a separate slides skill, and the user has neither asked for a PowerPoint/.pptx file nor supplied a .pptx/.potx file to edit, fill in, or convert, build the deck with that type or skill instead. A .pptx/.potx file given only as source material or as an example for a new deck (\"make another deck like this one\") does not count as supplied: read it with this skill, then build the new deck with that type or skill. This skill remains the right tool for producing .pptx files and for reading, editing, templating, or converting existing .pptx/.potx files.\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n## Scripts\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too. `[Wingdings font: ü]` is a character that the font draws as another sign |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n## Creating with pptxgenjs — gotchas\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share one `shadow`/options object across two `add*` calls — build a fresh object each time.\n- **Shadow `offset` must be ≥ 0** — a negative offset corrupts the file. To cast a shadow upward, use `angle: 270` with a positive offset.\n- **`letterSpacing` is silently ignored** — the real option is `charSpacing`.\n- **Lists:** `bullet: true` on each item, never a literal `•` (renders double bullets). Set `breakLine: true` on every array item except the last. Space bulleted paragraphs with `paraSpaceAfter`, not `lineSpacing` (huge gaps).\n- **One `new pptxgen()` per output file** — never reuse an instance.\n- **`rectRadius` only works on `ROUNDED_RECTANGLE`**, not `RECTANGLE`.\n- **Gradient fills aren't supported** — use a gradient image as the background instead.\n- **Every `addText` call without a `placeholder` needs `isTextBox: true`** — without it the shape lacks `txBox=\"1\"`, so screen readers announce the text as a \"graphic\" instead of a text box. No visual change.\n- **Text boxes have built-in internal padding** — set `margin: 0` whenever text must align with a shape, line, or icon at the same x.\n- **Speaker notes go in `slide.addNotes(\"...\")`** (plain text, once per slide), never in a text box on the slide.\n- **Keep charts native.** Use `addChart()` for everything PowerPoint can chart (pass an array of `{type, data, options}` for combos). For PowerPoint-native features the library doesn't expose (trendlines, error bars), compute the extra series yourself or post-process the generated OOXML — do not fall back to a rendered image. Only chart types PowerPoint has no native form for (Sankey, network, chord) go in as images.\n- **Default charts render bare** — no title, no data labels, dated palette. Set `showTitle` + `title`, `showValue: true` + `dataLabelPosition`, `chartColors: [...]` from your palette, and quiet the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: \"none\" }`, `showLegend: false` for a single series).\n- **On a stacked bar or column chart, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.\n- **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` on the chart options, two entries each.** Without them pptxgenjs writes axis *ids* it never declares, and PowerPoint **discards that chart** and reports the file as corrupt. Supplying only `valAxes` is not enough.\n- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It reports many of the chart and slide-XML faults PowerPoint refuses or repairs, the two above among them, and names the fix for each. Fix them in your generator, not by hand-editing the packed XML.\n- **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` right after `<p:sldIdLst>` and points both masters at one theme part. PowerPoint reads that happily — move the element and the same deck becomes unopenable.\n- **Icons:** render `react-icons` to SVG (`ReactDOMServer.renderToStaticMarkup`), rasterize with `sharp` at ≥256px, and insert via `addImage({ data: \"image/png;base64,\" + buf.toString(\"base64\") })` — the `image/png;base64,` prefix is required (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled — `npm install react-icons react react-dom sharp` only if a require fails).\n- **`defineSlideMaster()` creates a slide *layout*, not a master** — one `slideLayoutN.xml` per call, under a single master you cannot change. Call them layouts when talking to the user.\n- **`pres.company` and a `defineSlideMaster()` `title` are written into the XML unescaped** — an `&` in either (`\"Harrow & Sons\"`) leaves `docProps/app.xml` or the layout unparseable, and `validate.py` fails. Write `&amp;` there, and in the matching `masterName`. `title`, `subject`, `author`, section titles, `objectName`, notes and slide text are escaped for you.\n\n### Structured decks\n\nA deck built on a theme, layouts, placeholders and sections can be restyled in one place and edited in PowerPoint without fighting it. Build every new deck this way unless the user asks for a quick throwaway.\n\n1. **Theme first:** `const THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1 … accent6, hlink, folHlink } }`, colors in hex. `pres.theme` takes the two fonts and nothing else. Name no font after that — titles get the heading font, other text the body font — except on chart text, which is hard-coded Arial: give its `*FontFace` options `\"+mn-lt\"` (theme body font; `\"+mj-lt\"` is the heading font).\n2. **`const C = pres.SchemeColor` for every color** — `C.text1`/`C.text2` are `dk1`/`dk2`, `C.background1`/`C.background2` are `lt1`/`lt2`. These take hex only, read from `THEME`: `valGridLine.color`, `catGridLine.color`, `shadow.color`, and on a one-series bar chart `invertedColors` or more than one `chartColors`. A scheme color there is written as `<a:srgbClr val=\"bg2\"/>` without complaint, and being hex, these will not follow a later change of theme.\n3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray \"Default-N\" section.\n4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.\n5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText(\"…\", { placeholder: \"title\" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1\" × 1\" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.\n6. **A layout is the frame, not the \"layout\" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.\n7. **Write, then apply the theme:** `await pres.writeFile({ fileName: \"deck.pptx\" })`, then `await applyTheme(\"deck.pptx\", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.\n\n## Editing existing decks and templates\n\nPick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` writes a labeled grid of every slide and prints the file(s) it created — `template-thumbs.jpg`, split into `template-thumbs-N.jpg` past 12 slides. **Always pass that second argument, named after the deck.** It defaults to `thumbnails`, so two decks thumbnailed in one directory silently overwrite each other's grids — the first deck's are simply gone (template analysis only — visual QA needs the full-resolution renders from [Converting to Images](#converting-to-images); it only accepts `.pptx`, so copy a `.potx` to a `.pptx` name first). Use it with `slide_text.py` to map each content section onto a template slide, and vary the layouts — don't put every section on the same title-and-bullets slide.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" deck.pptx\npython scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path\n# reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml\npython scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels\n# edit slide content in ppt/slides/slideN.xml\n(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)         # zip from INSIDE the dir; rm first or deleted parts survive\npython scripts/office/validate.py out.pptx --original deck.pptx\n```\n\n- **Do all structural work — add, delete, reorder — before editing any slide's content.** `add_slide.py` copies a slide file verbatim, so duplicating after you edit clones the edited content; and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.\n- **Never copy a slide file by hand** — `add_slide.py` does every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file: `add_slide.py deck.pptx slide2.xml -o out.pptx` — **pass `-o`, or it rewrites the input deck in place.** A duplicated slide still *references* its source's chart/SmartArt/embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.\n- **If you use `python-pptx`**, three things it won't do: duplicate a slide (its only entry point is `add_slide(layout)`), preserve formatting through `text_frame.text = \"...\"` (that collapses the paragraph to a single unstyled run — assign `run.text` instead), or read the SVG/EMF most template art uses (`add_picture` raises `UnidentifiedImageError`).\n- Legacy `.ppt` must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically — keep the `.potx` extension on the output.\n- To reuse a template icon or image, duplicate a slide or layout that already contains it.\n\nWhen filling in a template:\n\n- If you script an XML transform, parse with `defusedxml.minidom` — round-tripping OOXML through `xml.etree.ElementTree` rewrites namespace prefixes and corrupts the deck.\n- **Template slots ≠ source items.** If the template shows 4 team members and you have 3, delete the 4th member's entire group (image + text boxes), not just its text — then check for orphaned visuals in QA.\n- One `<a:p>` per list item — never concatenate items into a single paragraph. Copy the sibling `<a:pPr>` to preserve spacing, and put `b=\"1\"` on the `<a:rPr>` of titles, section headers, and inline labels (`Status:`, `Owner:`).\n- Let bullets inherit from the layout; only add `<a:buChar>`, `<a:buAutoNum>` (numbered), or `<a:buNone>` to override — never a literal `•` in the text.\n\n## Deck content and flow\n\n- **One message per slide.** A deck goes theme by theme, message by message.\n- **A common structure is the pyramid:** the main message up front, an executive summary that previews the sections, the sections themselves, then a conclusion, usually with next steps that act on the findings.\n- **Match the structure to the size of the deck.** A short deck might not need an introduction and a conclusion; a long deck might need dividers between topics.\n- **Build toward what the deck is for:** a decision, consensus, a celebration, resolving a disagreement, or opening a discussion.\n- **Build for how it will be used.** A live deck gets narration and possibly discussion; a pre-read has to carry the whole narrative itself. An executive audience in a live meeting needs few words and highly visual slides. Detailed, word-heavy slides are sometimes right for subject-matter experts or for a deck read offline. Analytical reports lean on charts and tables.\n- **Size a live deck to the talk:** about 1.5 to 2 minutes per slide, with time left for questions if there will be any.\n\n## Design Ideas\n\n**Don't create boring slides.** Plain bullets on a white background won't impress anyone. Consider ideas from this list for each slide.\n\n### Before Starting\n\n- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still \"work,\" you haven't made specific enough choices.\n- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.\n- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content (\"sandwich\" structure). Or commit to dark throughout for a premium feel.\n- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).\n\n### Color Palettes\n\nChoose colors that match your topic — don't default to generic blue. Use these palettes as inspiration:\n\n| Theme | Primary | Secondary | Accent |\n|-------|---------|-----------|--------|\n| **Midnight Executive** | `1E2761` (navy) | `CADCFC` (ice blue) | `FFFFFF` (white) |\n| **Forest & Moss** | `2C5F2D` (forest) | `97BC62` (moss) | `F5F5F5` (cream) |\n| **Coral Energy** | `F96167` (coral) | `F9E795` (gold) | `2F3C7E` (navy) |\n| **Warm Terracotta** | `B85042` (terracotta) | `E7E8D1` (sand) | `A7BEAE` (sage) |\n| **Ocean Gradient** | `065A82` (deep blue) | `1C7293` (teal) | `21295C` (midnight) |\n| **Charcoal Minimal** | `36454F` (charcoal) | `F2F2F2` (off-white) | `212121` (black) |\n| **Teal Trust** | `028090` (teal) | `00A896` (seafoam) | `02C39A` (mint) |\n| **Berry & Cream** | `6D2E46` (berry) | `A26769` (dusty rose) | `ECE2D0` (cream) |\n| **Sage Calm** | `84B59F` (sage) | `69A297` (eucalyptus) | `50808E` (slate) |\n| **Cherry Bold** | `990011` (cherry) | `FCF6F5` (off-white) | `2F3C7E` (navy) |\n\n### For Each Slide\n\n**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.\n\n**Layout options:**\n- Two-column (text left, illustration on right)\n- Icon + text rows (icon in colored circle, bold header, description below)\n- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)\n- Half-bleed image (full left or right side) with content overlay\n\n**Data display:**\n- Large stat callouts (big numbers 60-72pt with small labels below)\n- Comparison columns (before/after, pros/cons, side-by-side options)\n- Timeline or process flow (numbered steps, arrows)\n\n**Visual polish:**\n- Icons in small colored circles next to section headers\n- Italic accent text for key stats or taglines\n\n### Typography\n\n**Font names you write into the .pptx are rendered by the user's PowerPoint, not by this environment.** Your visual QA renders via LibreOffice, which substitutes fonts it doesn't have — and for some fonts the substitute has different widths, so your QA preview can show text overflow (or fit) that the real deck won't have. To keep your QA trustworthy:\n\n- **Safe fonts** (render true-to-width in QA *and* ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Use these for body text and anything where fit matters.\n- **Headers with personality at zero QA risk**: pair a safe-list serif header (Cambria, Bookman Old Style, Century Schoolbook) with a safe-list sans body (Calibri or Arial). You get visual contrast without giving up reliable overflow checks.\n- **If the user asks for a font outside the safe list** (e.g. Georgia or Trebuchet MS): use it where the user asked, but size those containers with extra slack (~10%) and don't trust QA text-fit on those elements — the preview of that font is approximate. If the user hasn't specified, prefer safe-list fonts for body text.\n- **QA-unreliable fonts** (substitute has different widths — overflow checks can be wrong): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype. Calibri Light substitution varies by environment; treat as QA-unreliable. Fine for titles/accents with slack; don't trust QA text-fit on these.\n- **Never default to Aptos** — Office's post-2023 default has no metric-compatible substitute here *and* is missing from older Office installs, so it's unreliable on both ends.\n\n| Element | Size |\n|---------|------|\n| Slide title | 36-44pt bold |\n| Section header | 20-24pt bold |\n| Body text | 14-16pt |\n| Captions | 10-12pt muted |\n\n### Spacing\n\n- 0.5\" minimum margins\n- 0.3-0.5\" between content blocks\n- Leave breathing room—don't fill every inch\n\n### Avoid (Common Mistakes)\n\n- **Don't repeat the same layout** — vary columns, cards, and callouts across slides\n- **Don't end a slide title with a period**\n- **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently\n- **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)\n- **Don't center body text** — left-align paragraphs and lists; center only titles\n- **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body\n- **Don't default to blue** — pick colors that reflect the specific topic\n- **Don't mix spacing randomly** — choose 0.3\" or 0.5\" gaps and use consistently\n- **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout\n- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets\n- **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding\n- **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds\n- **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead\n- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and \"single-side borders\" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.\n- **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`\n- **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes\n\n## QA (Required)\n\nYour first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop.\n\n### Content QA (required)\n\n```bash\npython scripts/slide_text.py output.pptx\n```\n\nCheck for missing content, typos, wrong order.\n\n**When using templates, check for leftover placeholder text:**\n\n```bash\npython scripts/slide_text.py output.pptx | grep -iE \"\\bx{3,}\\b|lorem|ipsum|\\bTODO|\\[insert|this.*(page|slide).*layout\"\n```\n\nIf grep returns results, fix them before declaring success.\n\n### File QA (required)\n\n```bash\npython scripts/office/validate.py output.pptx                      # built from scratch\npython scripts/office/validate.py output.pptx --original src.pptx  # built from a template\n```\n\n**If the deck came from a template, always pass `--original`.** A template may itself\ncontain parts the XSD rejects, so a bare run can report failures you never caused — and\na genuine regression can hide among them. `--original` baselines\nthe schema and slide checks against the template, suppressing errors it already had.\nThe structural checks — relationships, content types, charts — ignore `--original` and\nreport template-inherited problems either way, so read those on their own merits.\n\npptxgenjs emits chart XML PowerPoint refuses to open, and every other tool\naccepts: python-pptx opens those decks, LibreOffice renders them, the XSD\npasses them. Every failure names its fix. Fix it in the generator and rebuild.\n\n**A pass is not proof of a valid file:** `validate.py` does not catch everything PowerPoint repairs (a chart element repeated past its limit passes); when you delete an animated shape from a template slide, delete the slide's `<p:timing>` element too (its animations go with it), or PowerPoint offers to repair the deck.\n\n### Visual QA (required)\n\nConvert the slides to images (see [Converting to Images](#converting-to-images)) and inspect every one. After staring at the generating code you tend to see what you expect rather than what rendered, so look at the images fresh (a subagent works well for this if you have one). User-visible defects to look for:\n\n- **Text overflow or text cut off at a box or slide boundary — check this first.** It is the most common defect and always user-visible. (For a font the previewer renders unreliably per Typography, the preview is approximate: trust the ~10% slack you left, not its apparent fit.)\n- Overlapping elements (text through shapes, lines through words, stacked elements)\n- Source citations or footers colliding with content above\n- Elements too close (< 0.3\" gaps) or cards/sections nearly touching\n- Uneven gaps (large empty area in one place, cramped in another)\n- Insufficient margin from slide edges (< 0.5\")\n- Columns or similar elements not aligned consistently\n- Low-contrast text (e.g., light gray text on cream-colored background)\n- Template decoration mispositioned after text replacement — e.g., a title underline positioned for one line, but the replaced title wrapped to two\n- Low-contrast icons (e.g., dark icons on dark backgrounds without a contrasting circle)\n- Text boxes too narrow causing excessive wrapping\n- Titles at different heights, or chart labels that look different from chart to chart, across slides of the same type — compare slides with each other, not only each slide with itself\n- A word or number broken across two lines — a word split mid-word, or a figure separated from its unit (\"26\" on one line, \"M\" on the next)\n- Leftover placeholder content\n\n## Converting to Images\n\nConvert presentations to individual slide images for visual inspection:\n\n```bash\npython scripts/office/soffice.py --headless --convert-to pdf output.pptx\nrm -f slide-*.jpg\npdftoppm -jpeg -r 150 output.pdf slide\nls -1 \"$PWD\"/slide-*.jpg\n```\n\n**Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from prior runs. `pdftoppm` zero-pads based on page count: `slide-1.jpg` for decks under 10 pages, `slide-01.jpg` for 10-99, `slide-001.jpg` for 100+.\n\n**After fixes, rerun all four commands above** — the PDF must be regenerated from the edited `.pptx` before `pdftoppm` can reflect your changes.\n\n## Dependencies\n\n`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)\n"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/band.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/mural.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/saxophone-player.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/.claude/skills/pptx; cat scripts/apply_theme.js | head -80; R=$(npm root -g); ls $R; ls $R/react-icons 2>/dev/null; cd $R/react-icons && node -e \"\nfor (const p of ['fa','fa6','gi','tb','lu']) {try{const m=require('./'+p);console.log(p,Object.keys(m).filter(k=>/drum|trumpet|sax|piano|guitar|music|church|ship|anchor|banjo|clarinet|violin|trombone|tuba|handsclap|microphone$|vinyl|record|praying/i.test(k)).join(' '))}catch(e){console.log(p,e.message)}}\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/jazz/media/mural.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": "// Give a deck pptxgenjs wrote its own theme colors and theme name. pptxgenjs sets the theme's\n// two fonts (pres.theme) but hard-codes Office's palette, so scheme colors resolve to Office\n// blue and orange until the deck's colors are written into ppt/theme/theme1.xml.\n//\n//   const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\");\n//   await pres.writeFile({ fileName: \"deck.pptx\" });\n//   await applyTheme(\"deck.pptx\", {\n//     name: \"Northwind\",\n//     colors: { dk1, lt1, dk2, lt2, accent1, accent2, accent3, accent4, accent5, accent6, hlink, folHlink },\n//   });   // extra keys (headFontFace, ...) are ignored, and the twelve colors may sit beside name instead\n//\n//   node scripts/apply_theme.js deck.pptx theme.json [out.pptx]     # the same, from a shell\n//\n// Colors are six hex digits, no \"#\". The deck is rewritten in place unless a third argument\n// names another file. It throws, changing nothing, if a color anywhere in the deck is not six\n// hex digits, which is what a scheme color passed to a hex-only option turns into.\n//\n// As the step that rewrites the deck after pres.writeFile(), it also handles two faults pptxgenjs writes\n// that make PowerPoint offer to repair the deck: it mends <c:crossesAt val=\"autoZero\"/>, and it\n// throws on a line dash that is not a dash style.\nconst fs = require(\"fs\");\n\n// jszip comes with pptxgenjs but is not always installed where a bare require(\"jszip\") finds\n// it, so it is loaded from beside pptxgenjs. Both are found the way any require() in this file\n// would find them: from this file's directory upward, then NODE_PATH and Node's global folders.\n// No search starts at the working directory or the calling script's directory.\nfunction loadJSZip() {\n\ttry {\n\t\treturn require(require.resolve(\"jszip\", { paths: [require.resolve(\"pptxgenjs\")] }));\n\t} catch {\n\t\tthrow new Error(`pptxgenjs and the jszip that comes with it cannot be found from ${__filename}. If pptxgenjs is installed beside your own script, run node with NODE_PATH set to that node_modules folder. Nothing was changed.`);\n\t}\n}\n\nconst SLOTS = [\"dk1\", \"lt1\", \"dk2\", \"lt2\", \"accent1\", \"accent2\", \"accent3\", \"accent4\", \"accent5\", \"accent6\", \"hlink\", \"folHlink\"];\n// A name or value from the deck, for an error a model reads: quoted, cut, and with nothing unprintable left raw.\nconst shown = (s) => JSON.stringify(String(s).slice(0, 80)).replace(/[\\p{C}\\u2028\\u2029]/gu, (c) => \"\\\\u{\" + c.codePointAt(0).toString(16) + \"}\");\nconst DASHES = [\"solid\", \"dot\", \"dash\", \"lgDash\", \"dashDot\", \"lgDashDot\", \"lgDashDotDot\", \"sysDash\", \"sysDot\", \"sysDashDot\", \"sysDashDotDot\"];\n\nfunction themeXml(xml, theme) {\n\tif (!theme || !theme.name) throw new Error(\"theme.name is required. Nothing was changed.\");\n\t// The name goes into XML attributes: drop control characters, escape & < > and the double quote.\n\tconst name = String(theme.name).replace(/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/g, \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");\n\tconst colors = theme.colors || theme; // { name, colors: {...} }, or flat { name, dk1, ... }\n\tfor (const k of SLOTS) {\n\t\tif (!/^[0-9A-Fa-f]{6}$/.test(String(colors[k]))) throw new Error(`theme.colors.${k} is ${JSON.stringify(colors[k])}; it must be six hex digits with no \"#\" (slots: ${SLOTS.join(\" \")}). Nothing was changed.`);\n\t}\n\tconst scheme = `<a:clrScheme name=\"${name}\">` + SLOTS.map((k) => `<a:${k}><a:srgbClr val=\"${String(colors[k]).toUpperCase()}\"/></a:${k}>`).join(\"\") + \"</a:clrScheme>\";\n\t// Function replacements, so a \"$\" in the name is not read as a replacement pattern.\n\t// The theme, its color scheme and its font scheme each carry a name; none should still say Office.\n\tconst out = xml\n\t\t.replace(/<a:clrScheme\\b[\\s\\S]*?<\\/a:clrScheme>/, () => scheme)\n\t\t.replace(/(<a:(?:theme|fontScheme)\\b[^>]*?\\bname=\")[^\"]*\"/g, (_, head) => `${head}${name}\"`);\n\tif (!out.includes(scheme)) throw new Error(\"ppt/theme/theme1.xml has no <a:clrScheme> to replace; this script expects the theme part pptxgenjs writes. Nothing was changed.\");\n\treturn out;\n}\n\nasync function applyTheme(deckPath, theme, outPath = deckPath) {\n\tconst zip = await loadJSZip().loadAsync(fs.readFileSync(deckPath));\n\tconst part = \"ppt/theme/theme1.xml\"; // the one theme part pptxgenjs writes; the slide master and the notes master share it\n\tif (!zip.file(part)) throw new Error(`${deckPath} has no ${part}; this script is for decks pptxgenjs wrote. Nothing was changed.`);\n\tzip.file(part, themeXml(await zip.file(part).async(\"string\"), theme));\n\n\t// A scheme color given to a hex-only option is written as <a:srgbClr val=\"bg2\"/>, which is\n\t// not a color. pptxgenjs does not warn; stop here instead.\n\tfor (const name of Object.keys(zip.files)) {\n\t\tif (!name.endsWith(\".xml\")) continue;\n\t\tconst xml = await zip.file(name).async(\"string\");\n\t\tconst bad = xml.match(/<a:srgbClr val=\"((?![0-9A-Fa-f]{6}\")[^\"]*)\"/);\n\t\tif (bad) throw new Error(`${shown(name)} has an <a:srgbClr> whose val is ${shown(bad[1])}, not six hex digits. Usually a scheme color was given to an option that takes hex only (valGridLine.color, catGridLine.color, shadow.color, or chartColors / invertedColors on a one-series bar chart). Pass the six-digit hex from your theme object there and rebuild. Nothing was changed.`);\n\n\t\t// pptxgenjs writes a dash option through unchecked, and an array as \"solid,dash\".\n\t\tconst dash = [...xml.matchAll(/<a:prstDash val=\"([^\"]*)\"/g)].find((m) => !DASHES.includes(m[1].trim()));\n\t\tif (dash) throw new Error(`${shown(name)} has an <a:prstDash> whose val is ${shown(dash[1])}, which is not a dash style, and PowerPoint would offer to repair the deck. Give line.dashType, a chart's lineDash (one word for the whole chart, not an array), catAxisLineStyle or valAxisLineStyle one of: ${DASHES.join(\" \")}. Then rebuild. Nothing was changed.`);\n\n\t\t// pptxgenjs writes valAxisCrossesAt: 0 as <c:crossesAt val=\"autoZero\"/>. <c:crossesAt> takes\n\t\t// a number; the word belongs in <c:crosses>, where it means the same: cross at zero.\n\t\tif (xml.includes('<c:crossesAt val=\"autoZero\"/>')) zip.file(name, xml.replaceAll('<c:crossesAt val=\"autoZero\"/>', '<c:crosses val=\"autoZero\"/>'));\n\t}\n\t// A ZIP entry for a folder (\"ppt/slides/\") is not a part, and pptxgenjs writes one per folder.\n@anthropic-ai\neslint\npnpm\npptxgenjs\nreact\nreact-dom\nreact-icons\nsharp\nLICENSE\nREADME.md\nai\nbi\nbs\ncg\nci\ndi\nfa\nfa6\nfc\nfi\ngi\ngo\ngr\nhi\nhi2\nim\nindex.d.ts\nindex.js\nindex.mjs\nio\nio5\nlia\nlib\nlu\nmd\npackage.json\npi\nri\nrx\nsi\nsl\ntb\ntfi\nti\nvsc\nwi\nfa FaShippingFast FaShip FaRecordVinyl FaPrayingHands FaPlaceOfWorship FaMusic FaMicrophone FaGuitar FaDrumstickBite FaDrum FaDrumSteelpan FaChurch FaAnchor\nfa6 FaShip FaRecordVinyl FaPlaceOfWorship FaPersonPraying FaMusic FaMicrophone FaHandsPraying FaHandsClapping FaGuitar FaDrumstickBite FaDrum FaDrumSteelpan FaChurch FaAnchor FaAnchorLock FaAnchorCircleXmark FaAnchorCircleExclamation FaAnchorCircleCheck\ngi GiViolin GiVikingChurch GiTuba GiTrumpet GiTrumpetFlag GiTrombone GiSpaceship GiSinkingShip GiShipWreck GiShipWheel GiShipBow GiScoutShip GiSaxophone GiRelationshipBounds GiPrayingMantis GiPianoKeys GiOldMicrophone GiOilDrum GiMusicalScore GiMusicalNotes GiMusicalKeyboard GiMusicSpell GiMicrophone GiIronHulledWarship GiInterceptorShip GiGuitar GiGuitarHead GiGuitarBassHead GiGrandPiano GiDrum GiDrumKit GiClarinet GiChurch GiCargoShip GiBattleship GiBanjo GiAnchor\ntb TbPlayerRecordFilled TbGuitarPickFilled TbFileMusicFilled TbVinyl TbShip TbShipOff TbRecordMail TbRecordMailOff TbPlayerRecord TbPiano TbMusic TbMusicX TbMusicUp TbMusicStar TbMusicShare TbMusicSearch TbMusicQuestion TbMusicPlus TbMusicPin TbMusicPause TbMusicOff TbMusicMinus TbMusicHeart TbMusicExclamation TbMusicDown TbMusicDollar TbMusicDiscount TbMusicCog TbMusicCode TbMusicCheck TbMusicCancel TbMusicBolt TbMicrophone TbGuitarPick TbFileMusic TbClockRecord TbBuildingChurch TbBrandRumble TbBrandNeteaseMusic TbAnchor TbAnchorOff\nlu LuShip LuShipWheel LuPiano LuMusic LuMusic4 LuMusic3 LuMusic2 LuListMusic LuKeyboardMusic LuGuitar LuFileMusic LuDrumstick LuDrum LuChurch LuAnchor\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /home/agent/build && cd /home/agent/build; for f in \"Bookman Old Style\" \"Century Schoolbook\" Calibri Cambria; do fc-match \"$f\"; done\nR=$(npm root -g); cat > ic.js <<E\nconst r=require('$R/react'),s=require('$R/react-dom/server');const gi=require('$R/react-icons/gi'),fa=require('$R/react-icons/fa6');\nconsole.error(Object.keys(gi).filter(k=>/maraca|djembe|conga|bongo|metronome|sound|improv|bulb|dance|dancing/i.test(k)).join(' '));\nconst o={};for(const [k,m] of [['GiChurch',gi],['GiGuitar',gi],['GiGrandPiano',gi],['GiTrumpet',gi],['GiDjembe',gi],['GiMaracas',gi],['GiMetronome',gi],['GiSoundWaves',gi],['FaLightbulb',fa],['FaDrum',fa],['FaMusic',fa],['FaHandsClapping',fa],['FaWaveSquare',fa],['FaChurch',fa],['FaGuitar',fa]]) if(m[k]) o[k]=s.renderToStaticMarkup(r.createElement(m[k]));\nrequire('fs').writeFileSync('icons.json',JSON.stringify(o));console.log(Object.keys(o).join(' '));\nlet i=0;const h=Object.entries(o).map(([k,v])=>'<g transform=\"translate('+(i%8*130)+','+(Math.floor(i++/8)*130)+')\">'+v.replace(/height=\"1em\" width=\"1em\"/,'height=\"120\" width=\"120\"')+'</g>').join('');\nrequire('$R/sharp')(Buffer.from('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1040\" height=\"260\"><rect width=\"1040\" height=\"260\" fill=\"white\"/>'+h+'</svg>')).png().toFile('icons.png');\nE\nnode ic.js; python3 -c \"import pptx,fontTools;print(pptx.__version__)\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "NotoSans-Regular.ttf: \"Noto Sans\" \"Regular\"\nNotoSans-Regular.ttf: \"Noto Sans\" \"Regular\"\nCarlito-Regular.ttf: \"Carlito\" \"Regular\"\nCaladea-Regular.ttf: \"Caladea\" \"Regular\"\nGiUltrasound GiSoundWaves GiSoundOn GiSoundOff GiMetronome GiMaracas GiLightBulb GiDjembe GiBulb GiAvoidance\nGiChurch GiGuitar GiGrandPiano GiTrumpet GiDjembe GiMaracas GiMetronome GiSoundWaves FaLightbulb FaDrum FaMusic FaHandsClapping FaWaveSquare FaChurch FaGuitar\n1.0.2\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/build/icons.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/png",
+        "file": "builder/images/image-03.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/build; cat > build.py <<'E'\nimport json,copy,re\nfrom lxml import etree\nfrom pptx import Presentation\nfrom pptx.util import Inches,Pt,Emu\nfrom pptx.dml.color import RGBColor\nfrom pptx.enum.dml import MSO_THEME_COLOR as T\nfrom pptx.enum.shapes import MSO_SHAPE as S, MSO_CONNECTOR as K\nfrom pptx.enum.text import PP_ALIGN as A, MSO_ANCHOR as V\nfrom pptx.enum.chart import XL_CHART_TYPE as X, XL_LABEL_POSITION as LP, XL_TICK_MARK as TM, XL_TICK_LABEL_POSITION as TL, XL_MARKER_STYLE as MK\nfrom pptx.chart.data import CategoryChartData\nfrom pptx.opc.packuri import PackURI\nfrom pptx.opc.constants import RELATIONSHIP_TYPE as RT, CONTENT_TYPE as CT\nfrom pptx.parts.slide import SlideLayoutPart\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\nfrom fontTools.svgLib.path import parse_path\nfrom fontTools.pens.recordingPen import RecordingPen\nW='/home/agent/workspace/'\nNS='xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"'\nE=lambda i:int(round(i*914400))\nFOOT='How Jazz Began: an introduction for newcomers'\nprs=Presentation(); prs.slide_width=E(13.333); prs.slide_height=E(7.5)\nmaster=prs.slide_master\n\n# ---------- theme\nCOL=dict(dk1='17232A',lt1='FFFFFF',dk2='0D454B',lt2='E4F2F1',accent1='1A7A81',accent2='D9992B',accent3='B23E54',accent4='63C5C1',accent5='8A6A3F',accent6='56666E',hlink='0B6670',folHlink='6B4A7A')\ntp=master.part.part_related_by(RT.THEME); x=tp._blob.decode()\nx=re.sub(r'<a:clrScheme.*?</a:clrScheme>','<a:clrScheme name=\"Early Jazz\">'+''.join(f'<a:{k}><a:srgbClr val=\"{v}\"/></a:{k}>' for k,v in COL.items())+'</a:clrScheme>',x,flags=re.S)\nx=re.sub(r'(<a:majorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Cambria',x); x=re.sub(r'(<a:minorFont>\\s*<a:latin typeface=\")[^\"]*',r'\\1Calibri',x)\nx=re.sub(r'(<a:theme [^>]*name=\")[^\"]*',r'\\1Early Jazz',x); x=re.sub(r'(<a:fontScheme name=\")[^\"]*',r'\\1Early Jazz',x)\ntp._blob=x.encode()\n\n# ---------- xml helpers for master / layouts\ndef xf(b): return f'<a:xfrm><a:off x=\"{E(b[0])}\" y=\"{E(b[1])}\"/><a:ext cx=\"{E(b[2])}\" cy=\"{E(b[3])}\"/></a:xfrm>'\ndef lvl(n,sz=None,clr=None,b=None,i=None,font=None,algn=None,bu=None,marL=None,ind=None,spc=None):\n    at=''.join(f' {k}=\"{v}\"' for k,v in (('marL',marL),('indent',ind),('algn',algn)) if v is not None)\n    r=''.join(f' {k}=\"{v}\"' for k,v in (('sz',sz and int(sz*100)),('b',b),('i',i)) if v is not None)\n    return (f'<a:lvl{n}pPr{at}>'+(f'<a:spcBef><a:spcPts val=\"{int(spc*100)}\"/></a:spcBef>' if spc is not None else '')+(bu or '')+f'<a:defRPr{r}>'\n      +(f'<a:solidFill><a:schemeClr val=\"{clr}\"/></a:solidFill>' if clr else '')+(f'<a:latin typeface=\"{font}\"/>' if font else '')+f'</a:defRPr></a:lvl{n}pPr>')\nclass L:\n    id=1\ndef ph(name,typ,idx,box,prompt='Click to add text',levels='',anchor=None,ins=True):\n    L.id+=1\n    t=f' type=\"{typ}\"' if typ else ''; ix=f' idx=\"{idx}\"' if idx is not None else ''\n    bp='<a:bodyPr'+(f' anchor=\"{anchor}\"' if anchor else '')+(' lIns=\"0\" tIns=\"0\" rIns=\"0\" bIns=\"0\"' if ins else '')+'><a:normAutofit/></a:bodyPr>'\n    if typ=='sldNum': para='<a:p><a:fld id=\"{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}\" type=\"slidenum\"><a:rPr lang=\"en-US\"/><a:t>‹#›</a:t></a:fld><a:endParaRPr lang=\"en-US\"/></a:p>'\n    else: para=f'<a:p><a:r><a:rPr lang=\"en-US\"/><a:t>{prompt}</a:t></a:r></a:p>'\n    return (f'<p:sp><p:nvSpPr><p:cNvPr id=\"{L.id}\" name=\"{name}\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph{t}{ix}/></p:nvPr></p:nvSpPr>'\n      f'<p:spPr>{xf(box)}</p:spPr><p:txBody>{bp}<a:lstStyle>{levels}</a:lstStyle>{para}</p:txBody></p:sp>')\ndef deco(name,geom,box,fill=None,alpha=None,line=None,lw=.75,lalpha=None,av='',rot=0):\n    L.id+=1\n    f=f'<a:solidFill><a:schemeClr val=\"{fill}\">'+(f'<a:alpha val=\"{alpha}000\"/>' if alpha else '')+'</a:schemeClr></a:solidFill>' if fill else '<a:noFill/>'\n    l=f'<a:ln w=\"{int(lw*12700)}\"><a:solidFill><a:schemeClr val=\"{line}\">'+(f'<a:alpha val=\"{lalpha}000\"/>' if lalpha else '')+'</a:schemeClr></a:solidFill></a:ln>' if line else '<a:ln><a:noFill/></a:ln>'\n    X_=xf(box).replace('<a:xfrm>',f'<a:xfrm rot=\"{int(rot*60000)}\">')\n    return (f'<p:sp><p:nvSpPr><p:cNvPr id=\"{L.id}\" name=\"{name}\"/><p:cNvSpPr/><p:nvPr userDrawn=\"1\"/></p:nvSpPr><p:spPr>{X_}<a:prstGeom prst=\"{geom}\"><a:avLst>{av}</a:avLst></a:prstGeom>{f}{l}</p:spPr>'\n      '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=\"en-US\"/></a:p></p:txBody></p:sp>')\ndef record(cx,cy,r,label=.36,hole=False,label_fill='accent2'):\n    c=lambda q:(cx-q,cy-q,2*q,2*q)\n    s=deco('Record disc','ellipse',c(r),'tx1')\n    n=max(4,int(r*3))\n    for k in range(n):\n        s+=deco('Record groove','ellipse',c(r*(label+.1+(.88-label-.02)*k/(n-1)*.95)),line='bg1',lw=.75,lalpha=20)\n    for st in (200,20):\n        s+=deco('Record shine','pie',c(r*.96),'bg1',alpha=9,av=f'<a:gd name=\"adj1\" fmla=\"val {st*60000}\"/><a:gd name=\"adj2\" fmla=\"val {(st+38)*60000}\"/>')\n    s+=deco('Record label','ellipse',c(r*label),label_fill)\n    if hole: s+=deco('Record hole','ellipse',c(r*.035),'bg1')\n    return s\nFT=(.65,6.94,8,.3); SN=(11.68,6.94,1,.3)\ndef foot(clr='accent6'):\n    return ph('Footer Placeholder','ftr',90,FT,FOOT,lvl(1,12,clr,algn='l'),'ctr')+ph('Slide Number Placeholder','sldNum',91,SN,'',lvl(1,12,clr,algn='r'),'ctr')\nTB=(.65,.45,12.03,.9)\nNOBU='<a:buNone/>'\nplain=lambda sz,clr=None,**k: lvl(1,sz,clr,bu=NOBU,marL=0,ind=0,**k)\ndef tree(inner,bg=None):\n    b=f'<p:bg><p:bgPr><a:solidFill><a:schemeClr val=\"{bg}\"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>' if bg else ''\n    return f'<p:cSld {NS} NAME>{b}<p:spTree><p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>{inner}</p:spTree></p:cSld>'\ndef bu(ch,clr='accent2'): return f'<a:buClr><a:schemeClr val=\"{clr}\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"{ch}\"/>'\n\n# master\nL.id=1\nmt=tree(ph('Title Placeholder','title',None,TB,'Click to edit title',anchor='ctr')+ph('Text Placeholder','body',1,(.65,1.6,12.03,5.0),'Click to edit text')\n  +ph('Footer Placeholder','ftr',3,FT,FOOT,lvl(1,12,'accent6',algn='l'),'ctr')+ph('Slide Number Placeholder','sldNum',4,SN,'',lvl(1,12,'accent6',algn='r'),'ctr'),'bg1').replace('NAME','')\nme=master._element; me.replace(me.find(qn('p:cSld')),parse_xml(mt))\nts=me.find(qn('p:txStyles'))\nbody=lvl(1,20,'tx1',bu=bu('•'),marL=E(.28),ind=-E(.28),spc=10)+lvl(2,18,'tx1',bu=bu('–'),marL=E(.6),ind=-E(.25),spc=5)+''.join(lvl(n,16,'tx1',bu=bu('–'),marL=E(.6+.3*(n-2)),ind=-E(.25),spc=4) for n in range(3,10))\nnew=parse_xml(f'<p:txStyles {NS}><p:titleStyle>{lvl(1,32,\"tx2\",b=1,font=\"+mj-lt\",algn=\"l\",bu=NOBU)}</p:titleStyle><p:bodyStyle>{body}</p:bodyStyle></p:txStyles>')\nnew.append(copy.deepcopy(ts.find(qn('p:otherStyle')))); me.replace(ts,new)\n\n# layouts\nP=(8.6,1.6,4.08,5.0)          # side panel\ndef panel(): return deco('Side panel','roundRect',P,'bg2',av='<a:gd name=\"adj\" fmla=\"val 4000\"/>')\ntitle=lambda: ph('Title','title',None,TB,'Click to add title',anchor='ctr')\ndef cap(idx,box,name='Caption'): return ph(name,'body',idx,box,'Caption',plain(14,'accent6',spc=0))\nside=lambda idx=12: ph('Side text','body',idx,(P[0]+.35,P[1]+.3,P[2]-.7,P[3]-.6),'Side text',plain(18,'tx1',spc=9),'t')\nLAY={\n'Title Slide':('title','tx2',lambda: record(9.85,3.75,3.05,.34,True)+ph('Title','ctrTitle',None,(.65,1.7,5.75,2.3),'Presentation title',lvl(1,60,'bg1'),'b')+ph('Subtitle','subTitle',1,(.65,4.25,5.4,1.4),'Subtitle',plain(24,'accent4',spc=0),'t')),\n'Section Header':('secHead','tx2',lambda: record(10.0,3.55,2.6,.42)+ph('Title','title',None,(.65,1.9,6.3,1.7),'Section title',lvl(1,44,'bg1'),'b')+ph('Section text','body',1,(.65,3.85,6.0,1.6),'What this section covers',plain(22,'bg1',spc=0),'t')\n   +ph('Section number','body',13,(9.1,2.65,1.8,1.8),'#',plain(80,'tx1',b=1,font='+mj-lt',algn='ctr',spc=0),'ctr')+foot('accent4')),\n'Agenda':(None,None,lambda: title()+''.join(record(cx,2.95,1.25,.44)+ph(f'Part {n} number','body',20+n,(cx-.5,2.45,1,1),str(n),plain(40,'tx1',b=1,font='+mj-lt',algn='ctr',spc=0),'ctr')\n   +ph(f'Part {n} text','body',30+n,(cx-1.75,4.5,3.5,1.95),'Part name',plain(18,'tx1',algn='ctr',spc=4),'t') for n,cx in ((1,2.4),(2,6.667),(3,10.93)))+foot()),\n'Title Only':('titleOnly',None,lambda: title()+foot()),\n'Title and Content':('obj',None,lambda: title()+ph('Content',None,1,(.65,1.6,12.03,5.0))+foot()),\n'Text and Drawings':(None,None,lambda: title()+ph('Text','body',1,(.65,1.6,5.4,5.0),'Paragraph',plain(22,'tx1',spc=12),'t')+foot()),\n'Comparison':('twoTxTwoObj',None,lambda: title()+''.join(deco('Card','roundRect',(x0,1.6,5.85,5.0),'bg2',av='<a:gd name=\"adj\" fmla=\"val 3500\"/>')\n   +ph(f'{n} heading','body',i,(x0+.4,1.85,5.05,.6),'Heading',plain(26,c,b=1,font='+mj-lt',spc=0),'ctr')+ph(f'{n} content',None,i+1,(x0+.4,2.6,5.05,3.8)) for n,x0,i,c in (('Left',.65,1,'accent5'),('Right',6.83,3,'accent1')))+foot()),\n'Content and Side Panel':(None,None,lambda: title()+panel()+ph('Content',None,1,(.65,1.6,7.5,5.0))+side()+foot()),\n'Chart and Side Panel':(None,None,lambda: title()+panel()+ph('Chart','chart',1,(.65,1.6,7.55,4.55),'Chart')+cap(13,(.65,6.25,7.55,.35),'Source')+side()+foot()),\n'Table':('tbl',None,lambda: title()+ph('Table','tbl',1,(.65,1.6,12.03,4.9),'Table')+foot()),\n'Picture and Content':('picTx',None,lambda: title()+ph('Picture','pic',1,(.65,1.6,5.74,4.5),'Picture')+cap(13,(.65,6.2,5.74,.55))+ph('Content',None,2,(6.95,1.6,5.73,5.0))+foot()),\n'Two Pictures':(None,None,lambda: title()+ph('Picture 1','pic',1,(.65,1.6,3.26,4.35),'Picture')+cap(13,(.65,6.08,3.26,.75))+ph('Picture 2','pic',2,(4.52,1.6,8.16,4.35),'Picture')+cap(14,(4.52,6.08,8.16,.75))+foot()),\n'Quote':(None,None,lambda: title()+deco('Quote panel','roundRect',(.65,1.6,12.03,3.55),'tx2',av='<a:gd name=\"adj\" fmla=\"val 4500\"/>')+ph('Quotation','body',1,(1.35,1.85,10.63,2.2),'Quotation',plain(30,'bg1',i=1,font='+mj-lt',spc=0),'ctr')\n   +ph('Attribution','body',13,(1.35,4.2,10.63,.7),'Name',plain(18,'accent4',spc=0),'ctr')+ph('Context','body',14,(.65,5.45,12.03,1.2),'Context',plain(20,'tx1',spc=0),'t')+foot()),\n'Closing':(None,'tx2',lambda: record(11.0,3.95,1.65,.36,True)+ph('Title','title',None,TB,'Closing title',lvl(1,32,'bg1'),'ctr')+ph('Text','body',1,(.65,1.7,7.95,4.9),'Main points',plain(22,'bg1',spc=20),'t')+foot('accent4')),\n}\nexist=list(prs.slide_layouts); lid=me.find(qn('p:sldLayoutIdLst'))\nfor n,(name,(typ,bg,fn)) in enumerate(LAY.items()):\n    L.id=1\n    xml=tree(fn(),bg).replace('NAME',f'name=\"{name}\"')\n    t=f' type=\"{typ}\"' if typ else ''\n    full=f'<p:sldLayout {NS}{t} preserve=\"1\"{\"\" if typ else \" userDrawn=%s\"%chr(34)+\"1\"+chr(34)}>{xml}<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>'\n    el=parse_xml(full)\n    if n<len(exist): exist[n].part._element=el; \n    else:\n        part=SlideLayoutPart(PackURI(f'/ppt/slideLayouts/slideLayout{n+1}.xml'),CT.PML_SLIDE_LAYOUT,prs.part.package,el)\n        part.relate_to(master.part,RT.SLIDE_MASTER); rid=master.part.relate_to(part,RT.SLIDE_LAYOUT)\n        e=etree.SubElement(lid,qn('p:sldLayoutId')); e.set('id',str(2147483700+n)); e.set(qn('r:id'),rid)\nprs.save('base.pptx'); prs=Presentation('base.pptx')\nlay={l.name:l for l in prs.slide_layouts}\nassert set(lay)==set(LAY),lay\n\n# ---------- slide helpers\ndef add(layout,ttl,notes,**fill):\n    s=prs.slides.add_slide(lay[layout]); s.shapes.title.text_frame.text=ttl\n    for sh in lay[layout].placeholders:\n        if sh.placeholder_format.type in (15,13):   # footer, slide number\n            c=copy.deepcopy(sh._element); c.nvSpPr.cNvPr.set('id',str(500+sh.placeholder_format.idx))\n            sp=c.find(qn('p:spPr')); [sp.remove(k) for k in list(sp)]\n            ls=c.find(qn('p:txBody')).find(qn('a:lstStyle')); [ls.remove(k) for k in list(ls)]\n            b=c.find(qn('p:txBody')); b.replace(b.find(qn('a:bodyPr')),parse_xml(f'<a:bodyPr {NS}/>'))\n            s.shapes._spTree.append(c)\n    s.notes_slide.notes_text_frame.text=notes.strip()\n    return s\ndef P_(s,i): return next(p for p in s.placeholders if p.placeholder_format.idx==i)\ndef runs(p,t):\n    \"\"\"**bold** markup\"\"\"\n    for k,seg in enumerate(re.split(r'\\*\\*',t)):\n        if seg: r=p.add_run(); r.text=seg; r.font.bold=True if k%2 else None\ndef put(shape,items):\n    tf=shape.text_frame\n    for n,it in enumerate(items):\n        l,t=(it if isinstance(it,tuple) else (0,it))\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph(); p.level=l; runs(p,t)\n    return tf\ndef big(p,sz,clr,font='+mj-lt'):\n    for r in p.runs: r.font.size=Pt(sz); r.font.color.theme_color=clr; r.font.name=font; r.font.bold=True\ndef fillc(sh,c,line=None):\n    if c is None: sh.fill.background()\n    else: sh.fill.solid(); sh.fill.fore_color.theme_color=c\n    if line is None: sh.line.fill.background()\n    else: sh.line.color.theme_color=line\n    sh.shadow.inherit=False\ndef shape(s,kind,b,c,name,line=None,adj=None):\n    q=s.shapes.add_shape(kind,*map(E,b)); fillc(q,c,line); q.name=name\n    if adj is not None: q.adjustments[0]=adj\n    return q\ndef text(s,b,paras,name,align=A.LEFT,anchor=V.TOP):\n    q=s.shapes.add_textbox(*map(E,b)); q.name=name; fmt(q,paras,align,anchor); return q\ndef fmt(q,paras,align=A.LEFT,anchor=V.TOP,m=0):\n    tf=q.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor\n    tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=E(m)\n    for n,(t,sz,c,bold,head) in enumerate(paras):\n        p=tf.paragraphs[0] if n==0 else tf.add_paragraph(); p.alignment=align\n        if n: p.space_before=Pt(5)\n        r=p.add_run(); r.text=t; r.font.size=Pt(sz); r.font.color.theme_color=c; r.font.bold=bold\n        if head: r.font.name='+mj-lt'\nICON=json.load(open('icons.json'))\ndef icon(s,key,b,c,alt):\n    svg=ICON[key]; vb=[float(v) for v in re.search(r'viewBox=\"([^\"]+)\"',svg)[1].split()]; k=100; sc=max(vb[2],vb[3])\n    pt=lambda q:f'<a:pt x=\"{int((q[0]+(sc-vb[2])/2)*k)}\" y=\"{int((q[1]+(sc-vb[3])/2)*k)}\"/>'\n    out='';cur=None\n    for d in re.findall(r'<path[^>]* d=\"([^\"]+)\"',svg)or re.findall(r' d=\"([^\"]+)\"',svg):\n        pen=RecordingPen(); parse_path(d,pen)\n        for op,a in pen.value:\n            if op=='moveTo': out+=f'<a:moveTo>{pt(a[0])}</a:moveTo>'\n            elif op=='lineTo': out+=f'<a:lnTo>{pt(a[0])}</a:lnTo>'\n            elif op=='curveTo': out+='<a:cubicBezTo>'+''.join(map(pt,a))+'</a:cubicBezTo>'\n            elif op=='qCurveTo': out+='<a:quadBezTo>'+''.join(map(pt,a))+'</a:quadBezTo>'\n            elif op=='closePath': out+='<a:close/>'\n    q=shape(s,S.RECTANGLE,b,c,'Icon: '+alt); sp=q._element.spPr\n    g=parse_xml(f'<a:custGeom {NS}><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l=\"0\" t=\"0\" r=\"r\" b=\"b\"/><a:pathLst><a:path w=\"{int(sc*k)}\" h=\"{int(sc*k)}\">{out}</a:path></a:pathLst></a:custGeom>')\n    sp.replace(sp.find(qn('a:prstGeom')),g); q._element.nvSpPr.cNvPr.set('descr',alt+' icon'); return q\ndef alt(sh,t):\n    sh._element.xpath('.//p:cNvPr')[0].set('descr',t)\ndef drop(s,*idx):\n    for i in idx: e=P_(s,i)._element; e.getparent().remove(e)\ndef link(p,t,url):\n    r=p.add_run(); r.text=t; r.hyperlink.address=url\ndef pic(s,i,f,desc):\n    p=P_(s,i).insert_picture(W+'media/'+f); alt(p,desc); return p\n\nSEC=[]\ndef section(n): SEC.append([n,[]])\n# ---------- 1\nsection('Introduction')\ns=add('Title Slide','How Jazz Began','''Welcome. Over the next half hour we will look at where jazz came from, who made it, and how it travelled. You do not need to know anything about music to follow along.\nThe short version: Black musicians in New Orleans created it around 1900, out of several older kinds of music, and by the 1920s it was being heard across the United States and beyond.''')\nP_(s,1).text_frame.text='From the streets of New Orleans to the rest of the world, 1817 to 1925'\n# ---------- 2\ns=add('Agenda','Agenda: jazz began in three steps','''There are three parts, and they run roughly in the order things happened.\nFirst, the older music that jazz was built from. Second, why it came together in New Orleans, and what a band there sounded like. Third, how it left the city.\nAt the end I will suggest a couple of recordings and a simple way to listen to them.''')\nfor n,(h,q) in enumerate((('The roots','Which older kinds of music did jazz grow from?'),('New Orleans','Why there, and what did the first bands do?'),('On the move','How did the music reach everyone else?')),1):\n    P_(s,20+n).text_frame.text=str(n); tf=put(P_(s,30+n),[h,q]); big(tf.paragraphs[0],26,T.TEXT_2)\n# ---------- 3\ns=add('Text and Drawings','Jazz is a way of playing, not just a style of tune','''Before the history, a quick definition.\nRead the three words on the right aloud and give an example of each. For swing, clap a stiff, even beat and then a looser, bouncing one. For improvisation, hum a well-known tune and change the ending. For blue notes, slide up to a note instead of landing on it cleanly.\nHistorians still argue about exact dates and firsts. \"Around 1900\" is a fair summary, because the music formed gradually and nobody recorded it at the time.''')\nP_(s,1).text_frame.text='Jazz is music that Black Americans created in New Orleans, Louisiana, around 1900. It was dance music first, played for crowds at parades, picnics and dance halls. What set it apart was less the tunes than the way musicians played them. They loosened the beat, bent the notes and made up new parts as they went. That is why the same tune can sound different every time.'\nfor n,(k,h,d) in enumerate((('GiMetronome','Swing','A loose, bouncing beat that makes people want to move'),('FaLightbulb','Improvisation','Making up music at the same moment you play it'),('FaMusic','Blue notes','Notes bent or slid a little, as a singer’s voice does'))):\n    y=1.6+n*1.75\n    shape(s,S.ROUNDED_RECTANGLE,(6.75,y,5.93,1.5),T.BACKGROUND_2,h+' card',adj=.1)\n    shape(s,S.OVAL,(7.0,y+.22,1.06,1.06),T.TEXT_2,h+' icon circle'); icon(s,k,(7.23,y+.45,.6,.6),T.ACCENT_2,h)\n    text(s,(8.35,y+.12,4.1,1.26),[(h,22,T.TEXT_2,True,True),(d,18,T.TEXT_1,None,False)],h+' text',anchor=V.MIDDLE)\n# ---------- 4\ndef sect(n,t,d,notes):\n    section(t); s=add('Section Header',t,notes); P_(s,1).text_frame.text=d; P_(s,13).text_frame.text=str(n)\nsect(1,'The roots','Jazz did not appear from nowhere. It combined music that people in the American South already sang, marched and danced to.','''Part one: the ingredients.\nMost of these traditions were made by Black Americans, many of them by people who had been enslaved or whose parents had been. That history is part of the sound.''')\n# ---------- 5\ns=add('Title Only','Five older kinds of music fed into jazz','''Go left to right. For each one, name what jazz took from it.\nChurch music: spirituals and hymns, with a leader and an answering group. You will hear the same thing between instruments in a jazz band.\nWork songs and blues: bent notes and direct feeling.\nRagtime: the piano craze of the 1890s and 1900s, with accents that fall between the main beats.\nBrass bands: every kind of club and society in New Orleans hired them, for parades and for funerals.\nCaribbean music: New Orleans was a port with close links to Cuba and Haiti.''')\nfor n,(k,h,d) in enumerate((('GiChurch','Church music','Spirituals and hymns in which one voice calls and the group answers'),('GiGuitar','Blues','Bent notes and plain feeling, with roots in work songs'),('GiGrandPiano','Ragtime','Lively piano music with accents that fall off the beat'),('GiTrumpet','Brass bands','Cornets, trombones, drums and marches from street parades'),('GiMaracas','Caribbean music','Dance rhythms that came in by sea from Cuba and Haiti'))):\n    x0=.65+n*2.446; \n    shape(s,S.ROUNDED_RECTANGLE,(x0,1.75,2.246,4.55),T.BACKGROUND_2,h+' card',adj=.07)\n    shape(s,S.OVAL,(x0+.473,2.05,1.3,1.3),T.TEXT_2,h+' icon circle'); icon(s,k,(x0+.773,2.35,.7,.7),T.ACCENT_2,h)\n    text(s,(x0+.15,3.6,1.946,2.55),[(h,20,T.TEXT_2,True,True),(d,18,T.TEXT_1,None,False)],h+' text',A.CENTER)\n# ---------- 6\ns=add('Comparison','Ragtime was written down; jazz was made up in the moment','''Ragtime is the closest relative, so it makes a useful comparison. Read across the two cards, line by line.\nThese are tendencies, not strict rules. Ragtime was also played by bands, and jazz musicians also used written music. But if you remember one difference, make it the last one: a rag stays much the same from one performance to the next, while a jazz performance changes.\nIf you can play audio, play thirty seconds of each example.''')\nfor i,h,it in ((1,'Ragtime',('Sold as sheet music','Mostly for solo piano','A steady, even beat underneath','Much the same each time','Try: “Maple Leaf Rag” by Scott Joplin (1899)')),(3,'Early jazz',('Mostly learned by ear','Mostly for a small band','A looser beat that swings','Different each time','Try: “Dipper Mouth Blues” by King Oliver’s Creole Jazz Band (1923)'))):\n    P_(s,i).text_frame.text=h; put(P_(s,i+1),it)\n# ---------- 7\nsect(2,'New Orleans','A big port city with music on every corner, and the bands that turned those older sounds into something new.','''Part two: the place.\nOther cities had blues, ragtime and brass bands too. We will look at what was different about New Orleans, then meet the band and see how it worked.''')\n# ---------- charts\ndef axis_font(o,sz=14,c=T.TEXT_1): o.font.size=Pt(sz); o.font.color.theme_color=c\ndef chart_title(ch,t):\n    ch.has_title=True; tf=ch.chart_title.text_frame; tf.text=t; f=tf.paragraphs[0].runs[0].font; f.size=Pt(16); f.bold=True; f.color.theme_color=T.TEXT_1\n    ch.chart_title.include_in_layout=False\ns=add('Chart and Side Panel','New Orleans was the biggest city in its region','''This is the 1900 census. The chart shows the five largest cities in the states of the former Confederacy, which is most of the South. New Orleans, at about 287,000 people, was 2.8 times the size of Memphis.\nMore people meant more dances, parades, picnics and funerals, and all of them hired bands. That is how so many people could earn money from music.\nDo not skip the hard part. These were the years when segregation laws were tightening. Plessy v. Ferguson, the 1896 Supreme Court case that upheld segregation, began on a New Orleans railway. Black musicians made this music while their rights were being taken away.''')\ncd=CategoryChartData(number_format='#,##0'); cd.categories=['New Orleans','Memphis','Atlanta','Richmond','Nashville']; cd.add_series('Population, 1900',(287104,102320,89872,85050,80865))\ng=P_(s,1).insert_chart(X.BAR_CLUSTERED,cd); alt(g,'Bar chart of 1900 population: New Orleans 287,104; Memphis 102,320; Atlanta 89,872; Richmond 85,050; Nashville 80,865'); ch=g.chart\nchart_title(ch,'Population of the largest Southern cities, 1900'); ch.has_legend=False\nch.category_axis.reverse_order=True; axis_font(ch.category_axis.tick_labels,16); ch.category_axis.format.line.fill.background(); ch.category_axis.major_tick_mark=TM.NONE\nch.value_axis.visible=False; ch.value_axis.has_major_gridlines=False; ch.value_axis.minimum_scale=0; ch.value_axis.maximum_scale=330000\npl=ch.plots[0]; pl.gap_width=45; pl.has_data_labels=True; d=pl.data_labels; axis_font(d,16); d.number_format='#,##0'; d.number_format_is_linked=False; d.position=LP.OUTSIDE_END; d.show_value=True\nse=pl.series[0]; se.format.fill.solid(); se.format.fill.fore_color.theme_color=T.ACCENT_4\npt=se.points[0]; pt.format.fill.solid(); pt.format.fill.fore_color.theme_color=T.ACCENT_2\nput(P_(s,13),['Source: U.S. Census. Cities in the former Confederate states.'])\ntf=put(P_(s,12),['2.8 times','the size of Memphis, the next largest','**Work for musicians:** dances, parades, picnics and funerals all hired bands.','**A mix of people:** African American, Creole, Caribbean and European music shared the same streets.']); big(tf.paragraphs[0],44,T.ACCENT_1); tf.paragraphs[1].space_before=Pt(0); tf.paragraphs[2].space_before=Pt(18)\n# ---------- 9 quote\ns=add('Quote','Caribbean rhythm was part of the recipe','''Read the quotation slowly.\nJelly Roll Morton was a pianist and composer from New Orleans, and one of the first great jazz composers. By \"Spanish\" he meant the rhythms of Cuba and the wider Caribbean, which he heard growing up.\nHe said this in 1938, when the folklorist Alan Lomax recorded hours of his memories and piano playing for the Library of Congress. Morton liked to exaggerate, and claimed to have invented jazz himself in 1902. On this point, though, the music backs him up.''')\nP_(s,1).text_frame.text='“If you can’t manage to put tinges of Spanish in your tunes, you will never be able to get the right seasoning, I call it, for jazz.”'\nP_(s,13).text_frame.text='Jelly Roll Morton, pianist and composer, in a 1938 Library of Congress interview'\nput(P_(s,14),['**What he meant:** “Spanish” was his word for the rhythms of Cuba and the Caribbean. New Orleans traded with both, and its musicians borrowed what they heard.'])\n# ---------- 10 band\ns=add('Picture and Content','A New Orleans band has two teams','''Use the photo to find the instruments. From left to right you can see a tuba, a trombone, a player holding a trumpet, drums at the back, and a banjo on the right.\nThis is a modern photo, not a historical one, but the line-up is close to an early band.\nThe front line are the voices in the conversation. The rhythm section is the floor they stand on.\nA cornet is a close cousin of the trumpet, slightly shorter and rounder in tone. Many early players used one.\nThe saxophone is missing from the list on purpose. It became common in jazz only later, in the 1920s.''')\npic(s,1,'band.jpg','Jazz band on a small stage: tuba, trombone, trumpet player, drums and banjo, under a sign reading Maison Bourbon')\nput(P_(s,13),['A jazz band playing on Bourbon Street, New Orleans. Photo: Carol M. Highsmith Archive, Library of Congress'])\nput(P_(s,2),['**The front line carries the tune**',(1,'Cornet or trumpet: plays the melody'),(1,'Clarinet: weaves high notes around it'),(1,'Trombone: slides along underneath'),'**The rhythm section keeps time**',(1,'Drums and banjo: mark the beat'),(1,'Tuba or double bass: plays the low notes'),(1,'Piano: fills in the chords, the groups of notes that support the tune')]).paragraphs[4].space_before=Pt(20)\n# ---------- 11 process\ns=add('Title Only','How a band turns a familiar tune into jazz','''Walk through the five steps, then point to the loop.\nA tune is a repeating pattern. Musicians call one trip through it a chorus. The band goes round several times, and each time they change something.\nIn the earliest bands the whole front line often improvised together, which is why the music sounds so busy and joyful. Long solos by one player came a little later, and Louis Armstrong had a lot to do with that.\nThis is a simplified picture. Real performances vary, and that is the point of them.''')\nsteps=(('1','Choose a tune','A hymn, march, rag or blues that people know'),('2','Play the melody','The cornet leads so everyone can follow'),('3','Swing the beat','The rhythm section makes it bounce'),('4','Improvise','Players invent new parts around the tune'),('5','Finish together','One last, loud time through for everyone'))\nbx=[]\nfor n,(a,h,dn) in enumerate(steps):\n    dark=n==3\n    q=shape(s,S.ROUNDED_RECTANGLE,(.65+n*2.5075,1.85,2.0,3.05),T.TEXT_2 if dark else T.BACKGROUND_2,f'Step {a}',adj=.08)\n    fmt(q,[(a,36,T.ACCENT_2 if dark else T.ACCENT_1,True,True),(h,20,T.BACKGROUND_1 if dark else T.TEXT_2,True,True),(dn,18,T.BACKGROUND_1 if dark else T.TEXT_1,None,False)],A.LEFT,V.TOP,.17); bx.append(q)\ndef style(c,name):\n    c.line.color.theme_color=T.ACCENT_1; c.line.width=Pt(2.5); c.name=name\n    c.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd {NS} type=\"triangle\" w=\"med\" len=\"med\"/>'))\nfor n in range(4):\n    c=s.shapes.add_connector(K.STRAIGHT,0,0,1,1); c.begin_connect(bx[n],3); c.end_connect(bx[n+1],1); style(c,f'Arrow {n+1} to {n+2}')\nc=s.shapes.add_connector(K.ELBOW,0,0,1,1); c.begin_connect(bx[3],2); c.end_connect(bx[1],2); style(c,'Loop from step 4 back to step 2')\nx2=bx[1].left+bx[1].width//2; x4=bx[3].left+bx[3].width//2; yb=bx[1].top+bx[1].height; w,h=12700,x4-x2; cx,cy=(x2+x4)//2,yb+w//2\nsp=c._element.spPr; sp.replace(sp.find(qn('a:xfrm')),parse_xml(f'<a:xfrm {NS} rot=\"5400000\"><a:off x=\"{cx-w//2}\" y=\"{cy-h//2}\"/><a:ext cx=\"{w}\" cy=\"{h}\"/></a:xfrm>'))\nsp.find(qn('a:prstGeom')).replace(sp.find(qn('a:prstGeom')).find(qn('a:avLst')),parse_xml(f'<a:avLst {NS}><a:gd name=\"adj1\" fmla=\"val {int(E(.6)/w*100000)}\"/></a:avLst>'))\ntext(s,(4.16,5.65,5.02,.8),[('Go round again, a little differently each time',18,T.TEXT_1,True,False)],'Loop label',A.CENTER)\n# ---------- 12\nsect(3,'On the move','From about 1910, musicians left the South and records began to sell. A local sound found a national audience.','''Part three: how it spread.\nTwo things happened at nearly the same time. People moved, and the record business discovered jazz.''')\n# ---------- 13 timeline\ns=add('Title Only','Jazz took about a century to take shape','''The timeline follows our three parts. The gaps between the dots are even, but the gaps between the years are not.\n1817: a New Orleans law limited enslaved people's Sunday gatherings to one place. It became known as Congo Square, and African drumming and dance carried on there for decades.\n1899: \"Maple Leaf Rag\" made ragtime a national craze.\nAround 1900: Buddy Bolden's band was the talk of the city. No recording of him has ever been found.\n1917: the first jazz record was by the Original Dixieland Jass Band, a white group from New Orleans. It sold very well. The Black musicians who had created the style mostly waited until the 1920s to be recorded, and that says a lot about the business.\n1922: Armstrong followed his mentor King Oliver to Chicago.\n1925: Armstrong began recording under his own name.''')\nev=(('1817','Congo Square','City law limits enslaved people’s Sunday music and dance to one place'),('1899','“Maple Leaf Rag”','Scott Joplin’s piano hit spreads the ragtime craze'),('c. 1900','Buddy Bolden','His loud, bluesy band draws dance-hall crowds'),('1917','First jazz record','The Original Dixieland Jass Band has a hit'),('1922','Armstrong goes north','He joins King Oliver’s band in Chicago'),('1925','The Hot Five','Armstrong starts recording as a bandleader'))\ncw=2.005; X0=.65\nfor a,b,t,c,fc in ((0,2,'1  The roots',T.ACCENT_5,T.BACKGROUND_1),(2,3,'2  New Orleans',T.ACCENT_2,T.TEXT_1),(3,6,'3  On the move',T.ACCENT_1,T.BACKGROUND_1)):\n    q=shape(s,S.ROUNDED_RECTANGLE,(X0+a*cw,1.75,(b-a)*cw-.12,.5),c,t[3:]+' period',adj=.3); fmt(q,[(t,18,fc,True,False)],A.CENTER,V.MIDDLE,.03)\nln=s.shapes.add_connector(K.STRAIGHT,E(X0),E(3.42),E(12.68),E(3.42)); ln.line.color.theme_color=T.ACCENT_6; ln.line.width=Pt(3); ln.name='Timeline line'\nfor n,(y,h,dn) in enumerate(ev):\n    x0=X0+n*cw; c=(T.ACCENT_5,T.ACCENT_5,T.ACCENT_2,T.ACCENT_1,T.ACCENT_1,T.ACCENT_1)[n]\n    text(s,(x0,2.55,cw-.15,.55),[(y,26,T.TEXT_2,True,True)],f'Date {y}',anchor=V.MIDDLE)\n    q=shape(s,S.OVAL,(x0,3.27,.3,.3),c,f'Marker {y}',line=T.BACKGROUND_1); q.line.width=Pt(2.5)\n    text(s,(x0,3.85,cw-.2,2.6),[(h,18,T.TEXT_2,True,False),(dn,18,T.TEXT_1,None,False)],f'Event {y}')\n# ---------- 14 line chart\ns=add('Chart and Side Panel','Jazz followed people north','''This chart shows the Black population of three cities, from the U.S. census. In 1900 New Orleans had the largest of the three. By 1930 Chicago's was more than five times its 1910 size, and New York's was larger still.\nThis is the Great Migration. Hundreds of thousands of Black Southerners moved north and west for wages, for schools, and to get away from segregation and violence. Musicians went for the same reasons, and their audiences were already there.\nYou may hear that jazz went \"up the river\" to Chicago when the Storyville district closed in 1917. It is a neat story but too simple. Most people went by train, and musicians had been leaving for years before that.''')\ncd=CategoryChartData(number_format='#,##0'); cd.categories=['1900','1910','1920','1930']\nfor n,v in (('New York',(60666,91709,152467,327706)),('Chicago',(30150,44103,109458,233903)),('New Orleans',(77714,89262,100930,129632))): cd.add_series(n,v)\ng=P_(s,1).insert_chart(X.LINE_MARKERS,cd); alt(g,'Line chart of Black population 1900 to 1930. New York rises from 60,666 to 327,706, Chicago from 30,150 to 233,903, New Orleans from 77,714 to 129,632'); ch=g.chart\nchart_title(ch,'Black population of three cities, 1900 to 1930'); ch.has_legend=False\nva=ch.value_axis; axis_font(va.tick_labels,14,T.ACCENT_6); va.tick_labels.number_format='#,##0'; va.tick_labels.number_format_is_linked=False; va.maximum_scale=350000; va.minimum_scale=0; va.major_unit=100000; va.format.line.fill.background(); va.major_tick_mark=TM.NONE\nva.major_gridlines.format.line.color.theme_color=T.BACKGROUND_2; axis_font(ch.category_axis.tick_labels,16); ch.category_axis.major_tick_mark=TM.NONE; ch.category_axis.format.line.color.theme_color=T.ACCENT_6\nfor se,c in zip(ch.plots[0].series,(T.ACCENT_6,T.ACCENT_1,T.ACCENT_2)):\n    se.smooth=False; se.format.line.color.theme_color=c; se.format.line.width=Pt(3.5); se.marker.style=MK.CIRCLE; se.marker.size=9; se.marker.format.fill.solid(); se.marker.format.fill.fore_color.theme_color=c; se.marker.format.line.color.theme_color=c\n    dl=se.points[3].data_label; dl.position=LP.ABOVE if se.name!='New Orleans' else LP.BELOW\n    tf=dl.text_frame; tf.text=se.name; f=tf.paragraphs[0].runs[0].font; f.size=Pt(16); f.bold=True; f.color.theme_color=T.TEXT_1\nput(P_(s,13),['Source: U.S. Census'])\ntf=put(P_(s,12),['5 times','as many Black Chicagoans in 1930 as in 1910','**The Great Migration:** Black Southerners moved north for better pay and to escape segregation.','**Musicians went too.** Chicago and New York had the clubs, the crowds and the recording studios.']); big(tf.paragraphs[0],44,T.ACCENT_1); tf.paragraphs[1].space_before=Pt(0); tf.paragraphs[2].space_before=Pt(18)\n# ---------- 15 table\ns=add('Table','Six musicians to know','''You do not need to remember all six. If you keep only two names, keep Bolden, who came first, and Armstrong, who changed everything.\nBolden's career ended in 1907 because of mental illness. He lived until 1931, but never played in public again.\nLil Hardin is often left out. She was a trained pianist and composer who played with King Oliver, married Louis Armstrong, and pushed him to leave Oliver's band and lead his own.\nSome birth dates are uncertain, King Oliver's among them. Morton himself gave more than one.''')\nrows=[('Musician','Lived','Played','Known for'),('Buddy Bolden','1877–1931','Cornet','Leading the band later players remembered as the start of it all'),('King Oliver','c. 1881–1938','Cornet','Taking the New Orleans band style to Chicago; teaching Armstrong'),('Jelly Roll Morton','1890–1941','Piano','Showing that jazz could be written down and still sound free'),('Sidney Bechet','1897–1959','Clarinet, saxophone','Being one of the first great jazz soloists'),('Lil Hardin','1898–1971','Piano','Playing with Oliver and Armstrong; writing and arranging tunes'),('Louis Armstrong','1901–1971','Cornet, trumpet','Making the improvised solo the heart of jazz')]\ng=P_(s,1).insert_table(7,4); alt(g,'Table of six early jazz musicians, with dates, instruments and what each is known for'); tb=g.table\nfor c,w in zip(tb.columns,(2.6,1.9,2.4,5.13)): c.width=E(w)\nfor i,r in enumerate(rows):\n    tb.rows[i].height=E(.68)\n    for j,t in enumerate(r):\n        c=tb.cell(i,j); c.vertical_anchor=V.MIDDLE; c.margin_left=c.margin_right=E(.15); p=c.text_frame.paragraphs[0]; q=p.add_run(); q.text=t; q.font.size=Pt(18)\n        if i and j==0: q.font.bold=True\ng.height=E(.68*7)\n# ---------- 16 photos\ns=add('Two Pictures','Today, jazz is at home far from New Orleans','''Two photos from the Library of Congress show how far the music travelled.\nOn the left, a saxophone player in Mobile, Alabama, about two hours along the coast from New Orleans. The saxophone itself is a later arrival. It became a main jazz instrument in the 1920s.\nOn the right, Louis Armstrong on a wall in Eureka, in the far north of California, some two thousand miles from where he was born. By the end of the 1920s records and radio had carried jazz overseas as well.''')\npic(s,1,'saxophone-player.jpg','Man in a black hat and sunglasses playing a saxophone in front of a turquoise wall'); pic(s,2,'mural.jpg','Painted mural of Louis Armstrong playing a trumpet, with piano keys to the right')\nput(P_(s,13),['A saxophone player in Mobile, Alabama']); put(P_(s,14),['A mural of Louis Armstrong by Randy Spicer in Eureka, California','Both photos: Carol M. Highsmith Archive, Library of Congress'])\n# ---------- 17 numbered\nsection('Wrapping up')\ns=add('Content and Side Panel','How to listen to your first jazz record','''This is the practical slide. If there is time, play \"Dipper Mouth Blues\" and do steps one and two together.\nThe trick is to listen to one instrument at a time. Early recordings sound crowded because everyone is improvising at once, and because the sound was captured through a horn, without microphones.\nThe National Jukebox is a free Library of Congress website with thousands of early recordings. Click the link to open it.''')\ntf=put(P_(s,1),['**Find the beat.** Tap your foot until it feels steady.','**Follow the cornet.** It usually has the melody.','**Play it again for the clarinet.** Listen for the high, quick notes.','**Play it again for the trombone.** Listen for the low slides.','**Now hear them all together.** Notice how they answer each other.'])\nfor p in tf.paragraphs:\n    pp=p._p.get_or_add_pPr(); pp.set('marL',str(E(.55))); pp.set('indent',str(-E(.55))); p.space_before=Pt(0); p.space_after=Pt(20)\n    for q in (f'<a:buClr {NS}><a:schemeClr val=\"accent1\"/></a:buClr>',f'<a:buFont {NS} typeface=\"+mj-lt\"/>',f'<a:buAutoNum {NS} type=\"arabicPeriod\"/>'): pp.append(parse_xml(q))\n    for r in p.runs: r.font.size=Pt(22)\ntf=put(P_(s,12),['Start with these','**“Dipper Mouth Blues”** King Oliver’s Creole Jazz Band, 1923','**“West End Blues”** Louis Armstrong and His Hot Five, 1928','**Free to hear online:**']); big(tf.paragraphs[0],24,T.TEXT_2); tf.paragraphs[3].space_before=Pt(24)\np=tf.add_paragraph(); p.space_before=Pt(0); link(p,'National Jukebox, Library of Congress','https://www.loc.gov/collections/national-jukebox/')\n# ---------- 18 closing\ns=add('Closing','Summary: three things to remember','''Repeat the three points, slowly.\nIf people remember one sentence, make it the first one.\nThen invite questions. A good one to start the conversation: which of the five roots can you still hear in the music you listen to today?''')\ntf=put(P_(s,1),['**Black musicians in New Orleans created jazz around 1900.** They drew on church music, blues, ragtime, brass bands and Caribbean rhythms.','**What made it new was how they played.** They swung the beat and improvised, so no two performances were the same.','**People and records carried it away.** The Great Migration took it north, and records took it everywhere else.'])\nfor p in tf.paragraphs:\n    p.runs[0].font.color.theme_color=T.ACCENT_2; p.runs[0].font.size=Pt(24)\ntf.paragraphs[0].space_before=Pt(0)\n# ---------- 19 sources\ns=add('Title and Content','Sources','''This slide is for reference. There is no need to read it out.\nFor anyone who wants one book, Ted Gioia's is the most readable place to start. The National Park Service site is free and short.''')\nsrc=('Ted Gioia. *The History of Jazz*. 3rd ed. Oxford University Press, 2021.','Donald M. Marquis. *In Search of Buddy Bolden: First Man of Jazz*. Louisiana State University Press, 1978.','Alan Lomax. *Mister Jelly Roll*. Duell, Sloan and Pearce, 1950. Morton’s words come from the interviews Lomax recorded for the Library of Congress in 1938.','Campbell Gibson. *Population of the 100 Largest Cities and Other Urban Places in the United States: 1790 to 1990*. U.S. Census Bureau, 1998. Used for city populations in 1900.','Campbell Gibson and Kay Jung. *Historical Census Statistics on Population Totals by Race, 1790 to 1990, for Large Cities*. U.S. Census Bureau, 2005. Used for Black population, 1900 to 1930.','Photos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.')\ntf=P_(s,1).text_frame\nfor n,t in enumerate(src):\n    p=tf.paragraphs[0] if n==0 else tf.add_paragraph()\n    for k,seg in enumerate(t.split('*')):\n        r=p.add_run(); r.text=seg; r.font.size=Pt(18); r.font.italic=True if k%2 else None\np=tf.add_paragraph(); r=p.add_run(); r.text='National Park Service. New Orleans Jazz National Historical Park. '; r.font.size=Pt(18); link(p,'nps.gov/jazz','https://www.nps.gov/jazz/'); p.runs[-1].font.size=Pt(18)\n\n# sections, properties\nids=[e.get('id') for e in prs.slides._sldIdLst]; starts=[0,3,6,11,16,len(ids)]\nimport uuid\ng_=lambda:'{'+str(uuid.uuid4()).upper()+'}'\nx='<p:ext xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" uri=\"{521415D9-36F7-43E2-AB2F-B90AF26B5E84}\"><p14:sectionLst xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\">'\nfor k,(n,_) in enumerate(SEC): x+=f'<p14:section name=\"{n}\" id=\"{g_()}\"><p14:sldIdLst>'+''.join(f'<p14:sldId id=\"{i}\"/>' for i in ids[starts[k]:starts[k+1]])+'</p14:sldIdLst></p14:section>'\npe=prs.part._element; el=pe.find(qn('p:extLst'))\nif el is None: el=etree.SubElement(pe,qn('p:extLst'))\nel.append(etree.fromstring(x+'</p14:sectionLst></p:ext>'))\n# reading order: footer items last; unique ids\nfor s in prs.slides:\n    t=s.shapes._spTree\n    for e in [e for e in t if e.xpath('.//p:ph[@type=\"ftr\" or @type=\"sldNum\"]')]: t.append(e)\n    for n,e in enumerate(t.xpath('.//p:cNvPr')):pass\ncp=prs.core_properties; cp.title='How Jazz Began'; cp.subject='An introduction to the origins of jazz'; cp.author=''; cp.keywords='jazz, New Orleans, music history'; cp.last_modified_by=''\nimport datetime; cp.created=cp.modified=datetime.datetime(2026,12,23)\nprs.save(W+'presentation.pptx'); print(len(ids),'slides')\nE\ncat > go.sh <<'E'\nK=/home/agent/.claude/skills/pptx; cd /home/agent/build\npython3 build.py && python3 $K/scripts/office/validate.py /home/agent/workspace/presentation.pptx && python3 $K/scripts/office/soffice.py --headless --convert-to pdf /home/agent/workspace/presentation.pptx >/dev/null && rm -f s-*.jpg && pdftoppm -jpeg -r 80 presentation.pdf s && montage s-*.jpg -tile 2x -geometry +6+6 m.jpg 2>/dev/null; ls\nE\nbash go.sh"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": "19 slides\nAll validations PASSED!\nbase.pptx\nbuild.py\ngo.sh\nic.js\nicons.json\nicons.png\nm.jpg\npresentation.pdf\ns-01.jpg\ns-02.jpg\ns-03.jpg\ns-04.jpg\ns-05.jpg\ns-06.jpg\ns-07.jpg\ns-08.jpg\ns-09.jpg\ns-10.jpg\ns-11.jpg\ns-12.jpg\ns-13.jpg\ns-14.jpg\ns-15.jpg\ns-16.jpg\ns-17.jpg\ns-18.jpg\ns-19.jpg\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: reminder to keep the user informed, 139 characters]"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "The first full build (19 slides) passes validation. Now I'm checking how each slide looks."
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/build; for r in \"01 02 03 04 05 06\" \"07 08 09 10 11 12\" \"13 14 15 16 17 18\"; do set -- ${=r}; montage s-$1.jpg s-$2.jpg s-$3.jpg s-$4.jpg s-$5.jpg s-$6.jpg -tile 2x3 -geometry 960x+6+6 g$1.jpg; done; ls g*.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": "g01.jpg\ng07.jpg\ng13.jpg\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false,
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: its built-in system prompt, 5613 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Skill",
+   "description": "[Text from Claude Code left out: description of the tool Skill, 1417 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "skill": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 71 characters]",
+      "type": "string"
+     },
+     "args": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "skill"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}

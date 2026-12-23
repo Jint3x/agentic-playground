@@ -1,0 +1,19 @@
+{
+ "topic": "jazz",
+ "system_prompt_name": "full",
+ "task_name": "list",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "skills": [
+  "pptx"
+ ],
+ "image": "experiment-skill:1",
+ "task": "Make a PowerPoint presentation about how jazz began. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision.",
+ "system_prompt": "Claude Code's own. Its full text is in builder/first_request.json.",
+ "photos": {
+  "about.txt": "4a7bda5ba6915552f137f76223d0da9311e2377e57716bf899e9c3fc25504a1b",
+  "band.jpg": "17df8b425222de6a7a54817281aa518f7558b712487a0cf5b14c877459fe4713",
+  "mural.jpg": "cc4d9716ac29bffebf7a5a5487fa9318504d0f5121a6006b7753c540dd41da8f",
+  "saxophone-player.jpg": "283e17bc4a84b208d84271bfb8d947bd17274e6bd3e2a129ae66ae5c5ce795e9"
+ }
+}
