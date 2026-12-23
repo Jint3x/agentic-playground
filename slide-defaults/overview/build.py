@@ -239,7 +239,7 @@ finding(1, "The task text changed the slides. The system prompt hardly did.", f"
 
 white = sum(values("backgrounds.colors.#FFFFFF"))
 slides = sum(values("slides.count"))
-finding(2, "The default look: a white slide, a Georgia title, Calibri text", f"""
+finding(2, "The usual look here: a white slide, a Georgia title, Calibri text", f"""
 <div class="anatomy">{mount("volcanoes_basic_plain", 5, 700, "Volcanoes, basic prompt. A typical slide, not a special one.")}
 <svg class="leads" width="1168" height="440">{line(142, 52, 264, 52, INK, 2)}{line(122, 164, 264, 164, INK, 2)}{line(742, 52, 950, 52, INK, 2)}{line(908, 236, 950, 236, INK, 2)}<circle cx="266" cy="52" r="4"/><circle cx="266" cy="164" r="4"/><circle cx="742" cy="52" r="4"/><circle cx="908" cy="236" r="4"/></svg>
 <div class="call c1"><b>Georgia titles</b><span>25 of 30 presentations, at about 30 points</span></div>
@@ -247,7 +247,7 @@ finding(2, "The default look: a white slide, a Georgia title, Calibri text", f""
 <div class="call c3"><b>Calibri text</b><span>30 of 30, at about 19 points</span></div>
 <div class="call c4"><b>White background</b><span>{white:.0f} of {slides:.0f} slides, or {white / slides * 100:.0f}%</span></div>
 </div>
-<p class="under">Four of the other five used Calibri for titles too, and one used Cambria. The pictures in this document show free fonts of the same width, Gelasio and Carlito, because the containers didn’t have Georgia and Calibri.</p>""")
+<p class="under">Of the other five titles, four use Calibri and one Cambria. <b>The fonts may come from our setup.</b> It had free stand-ins for these fonts (shown here), and every builder looked up the installed fonts first.</p>""")
 
 finding(3, "Each topic gets its own colors", f"""
 <div class="split even"><div>{palettes()}
@@ -343,7 +343,8 @@ page("""<h2>How far to trust this</h2>
 <div><h3>What to try next</h3><ul>
 <li><b>Change one thing at a time.</b> Give the short task the audience, the tools and the photos, and leave out only the list.</li>
 <li><b>Build each combination several times.</b> Then chance and real differences can be told apart.</li>
-<li><b>Add style guidance.</b> See whether a few lines move Claude away from white, Georgia and Calibri.</li></ul>
+<li><b>Add style guidance.</b> See whether a few lines move Claude away from plain white slides.</li>
+<li><b>Test the fonts.</b> Use a machine without stand-ins for Georgia and Calibri.</li></ul>
 <h3>If you use Claude for slides</h3>
 <p>Put what you want in the task. In our test, that is what changed the result. Ask for “at least two charts” if two shouldn’t be the limit.</p></div></div>
 <p class="credit">Photos on the slides: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication. Typeface: Archivo.</p>

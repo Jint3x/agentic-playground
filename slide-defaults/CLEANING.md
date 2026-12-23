@@ -13,6 +13,12 @@ The files here are copies of the saved originals. No measured value, slide, answ
 | `signature` fields: unreadable code that the API adds to thinking | `[left out]` |
 | Origin tags that a file service had added to pictures, also inside the PowerPoint files | Nothing. The pictures themselves are unchanged |
 
+## Also left out of the skill series
+
+- The builders' own session logs and copies of their work folders. The full requests and replies are here instead.
+- The Office file schemas that come with the skill. They are part of the [original](https://github.com/anthropics/skills/tree/main/skills/pptx).
+- The general tools for running sealed containers, as in the first series.
+
 ## Changed form
 
 - Compressed files are unpacked, so everything can be read here.

@@ -1,6 +1,8 @@
 # Overview: 10 things about Claude's default slides
 
-`overview.pdf` is the finished document, 14 pages. The other files make it.
+`overview.pdf` is the finished document, 14 pages. The other files make it. It covers the first 30 presentations, without the PowerPoint skill. For all 60, see the [paper](../paper/).
+
+Corrected on 23 December 2026: page 4 now says that the fonts may come from our setup.
 
 | File | What |
 | --- | --- |

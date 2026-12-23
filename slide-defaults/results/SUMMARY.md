@@ -41,7 +41,7 @@ Written on 22 December 2026 from the five `data.csv` files. Topics: volcanoes, b
 ## The same nearly everywhere
 
 - Calibri for the body text: 30 of 30.
-- Georgia for the titles: 25 of 30 (Calibri 4, Cambria 1).
+- Georgia for the titles: 25 of 30 (Calibri 4, Cambria 1). Our containers had free stand-ins for these fonts, which may have influenced the choice. Untested.
 - Left-aligned titles: 30 of 30, at about 30 points. Body text at about 19 points.
 - Mostly light slides, usually white. All the supplied photos used in nearly every presentation.
 

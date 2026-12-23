@@ -1,6 +1,6 @@
 """Recompute similarity.csv from the PowerPoint files.
 
-Usage: python similarity.py RESULTS_FOLDER        (needs python-pptx; RESULTS_FOLDER is ../results in this repository)
+Usage: python similarity.py RESULTS_FOLDER        (needs python-pptx; RESULTS_FOLDER is ../../results in this repository)
 
 Compares the 30 presentations with each other, and the three replaced volcano presentations
 (names ending in _old_text) with the three that took their place.
