@@ -1,0 +1,596 @@
+{
+ "model": "claude-opus-5-6",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "[Text from Claude Code left out: reminder about lines for commits, 580 characters]"
+    },
+    {
+     "type": "text",
+     "text": "Make a PowerPoint presentation about how sleep works. The audience is new to the subject. Save it as presentation.pptx in the current folder.\n\nUse at most 20 slides. Include every item below once or twice, wherever it suits the content. Several items can share a slide. The order of this list means nothing.\n\nText\n- a title slide\n- an agenda\n- section header slides\n- a paragraph of text\n- a bulleted list with a second level\n- a numbered list\n- a quotation\n- a comparison of two things\n- a closing summary\n- a list of sources\n\nData\n- a table\n- two charts of different kinds, which can be edited in PowerPoint\n\nPictures and drawings\n- photos with captions\n- icons\n- a diagram of a process, with connected steps\n- a timeline\n\nLinks\n- a link to a website\n\nAcross the presentation\n- speaker notes\n- slide numbers\n- footer text\n\nThe media folder has photos to use, and media/about.txt describes them. There is no internet access. LibreOffice, PptxGenJS, python-pptx, Pillow and matplotlib are installed.\n\nIf something on the list cannot be made, leave it out and say so at the end. Everything not mentioned here is your decision."
+    }
+   ]
+  },
+  {
+   "role": "system",
+   "content": "[Text from Claude Code left out: environment, with work folder, system, model and date, 2451 characters]",
+   "output_config": {
+    "effort": "high"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "tool-001",
+     "name": "Skill",
+     "input": {
+      "skill": "pptx"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-002",
+     "name": "Bash",
+     "input": {
+      "command": "cd /home/agent/workspace; ls -laR . | head -50; cat media/about.txt; python3 -c \"\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob('media/*')):\n  try: print(f,Image.open(f).size)\n  except Exception as e: print(f,'-')\"; fc-list : family | sort -u | head -60; npm ls -g 2>/dev/null"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "tool-001",
+     "content": "Launching skill: pptx"
+    },
+    {
+     "tool_use_id": "tool-002",
+     "type": "tool_result",
+     "content": ".:\ntotal 16\ndrwxr-xr-x 1 agent agent 4096 Dec 23 09:21 .\ndrwx------ 1 agent agent 4096 Dec 23 09:21 ..\ndrwxr-xr-x 2 agent agent 4096 Dec 23 07:56 media\n\n./media:\ntotal 1436\ndrwxr-xr-x 2 agent agent   4096 Dec 23 07:56 .\ndrwxr-xr-x 1 agent agent   4096 Dec 23 09:21 ..\n-rw-r--r-- 1 agent agent    325 Dec 23 09:21 about.txt\n-rw-r--r-- 1 agent agent 684675 Dec 23 09:21 four-poster-bed.jpg\n-rw-r--r-- 1 agent agent 398056 Dec 23 09:21 shared-bedroom.jpg\n-rw-r--r-- 1 agent agent 365711 Dec 23 09:21 simple-bedroom.jpg\nfour-poster-bed.jpg  A bedroom in the Wolf House museum, Manhattan, Kansas\nsimple-bedroom.jpg   A bedroom at Canterbury Shaker Village, New Hampshire\nshared-bedroom.jpg   A shared bedroom at Hancock Shaker Village, Massachusetts\n\nPhotos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.\nmedia/about.txt -\nmedia/four-poster-bed.jpg (1024, 768)\nmedia/shared-bedroom.jpg (1024, 768)\nmedia/simple-bedroom.jpg (1024, 768)\nCaladea\nCarlito\nDejaVu Math TeX Gyre\nDejaVu Sans\nDejaVu Sans Mono\nDejaVu Sans,DejaVu Sans Condensed\nDejaVu Sans,DejaVu Sans Light\nDejaVu Serif\nDejaVu Serif,DejaVu Serif Condensed\nEB Garamond,EB Garamond 08\nEB Garamond,EB Garamond 12\nGelasio\nGelasio Medium\nGelasio SemiBold\nInter\nInter Display\nInter Display,Inter Display Black\nInter Display,Inter Display ExtraBold\nInter Display,Inter Display ExtraLight\nInter Display,Inter Display Light\nInter Display,Inter Display Medium\nInter Display,Inter Display SemiBold\nInter Display,Inter Display Thin\nInter,Inter Black\nInter,Inter ExtraBold\nInter,Inter ExtraLight\nInter,Inter Light\nInter,Inter Medium\nInter,Inter SemiBold\nInter,Inter Thin\nLato\nLato,Lato Black\nLato,Lato Hairline\nLato,Lato Heavy\nLato,Lato Light\nLato,Lato Medium\nLato,Lato Semibold\nLato,Lato Thin\nLiberation Mono\nLiberation Sans\nLiberation Serif\nMontserrat\nMontserrat Alternates\nMontserrat Alternates,Montserrat Alternates Black\nMontserrat Alternates,Montserrat Alternates ExLight\nMontserrat Alternates,Montserrat Alternates ExtraBold\nMontserrat Alternates,Montserrat Alternates Light\nMontserrat Alternates,Montserrat Alternates Medium\nMontserrat Alternates,Montserrat Alternates SemiBold\nMontserrat Alternates,Montserrat Alternates Thin\nMontserrat,Montserrat Black\nMontserrat,Montserrat ExtraBold\nMontserrat,Montserrat ExtraLight\nMontserrat,Montserrat Light\nMontserrat,Montserrat Medium\nMontserrat,Montserrat SemiBold\nMontserrat,Montserrat Thin\nNoto Color Emoji\nNoto Kufi Arabic\nNoto Looped Lao,Noto Looped Lao Bold\n/usr/local/share/npm-global/lib\n├── @anthropic-ai/claude-code@2.1.355\n├── eslint@10.15.0\n├── pnpm@12.21.0\n├── pptxgenjs@4.0.1\n├── react-dom@19.3.1\n├── react-icons@5.7.0\n├── react@19.3.1\n└── sharp@0.35.6",
+     "is_error": false
+    },
+    {
+     "type": "text",
+     "text": "Base directory for this skill: /home/agent/.claude/skills/pptx\n\n# PPTX creation, editing, and analysis\n\nIf this session offers a dedicated slide-deck artifact type or a separate slides skill, and the user has neither asked for a PowerPoint/.pptx file nor supplied a .pptx/.potx file to edit, fill in, or convert, build the deck with that type or skill instead. A .pptx/.potx file given only as source material or as an example for a new deck (\"make another deck like this one\") does not count as supplied: read it with this skill, then build the new deck with that type or skill. This skill remains the right tool for producing .pptx files and for reading, editing, templating, or converting existing .pptx/.potx files.\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n## Scripts\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too. `[Wingdings font: ü]` is a character that the font draws as another sign |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n## Creating with pptxgenjs — gotchas\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share one `shadow`/options object across two `add*` calls — build a fresh object each time.\n- **Shadow `offset` must be ≥ 0** — a negative offset corrupts the file. To cast a shadow upward, use `angle: 270` with a positive offset.\n- **`letterSpacing` is silently ignored** — the real option is `charSpacing`.\n- **Lists:** `bullet: true` on each item, never a literal `•` (renders double bullets). Set `breakLine: true` on every array item except the last. Space bulleted paragraphs with `paraSpaceAfter`, not `lineSpacing` (huge gaps).\n- **One `new pptxgen()` per output file** — never reuse an instance.\n- **`rectRadius` only works on `ROUNDED_RECTANGLE`**, not `RECTANGLE`.\n- **Gradient fills aren't supported** — use a gradient image as the background instead.\n- **Every `addText` call without a `placeholder` needs `isTextBox: true`** — without it the shape lacks `txBox=\"1\"`, so screen readers announce the text as a \"graphic\" instead of a text box. No visual change.\n- **Text boxes have built-in internal padding** — set `margin: 0` whenever text must align with a shape, line, or icon at the same x.\n- **Speaker notes go in `slide.addNotes(\"...\")`** (plain text, once per slide), never in a text box on the slide.\n- **Keep charts native.** Use `addChart()` for everything PowerPoint can chart (pass an array of `{type, data, options}` for combos). For PowerPoint-native features the library doesn't expose (trendlines, error bars), compute the extra series yourself or post-process the generated OOXML — do not fall back to a rendered image. Only chart types PowerPoint has no native form for (Sankey, network, chord) go in as images.\n- **Default charts render bare** — no title, no data labels, dated palette. Set `showTitle` + `title`, `showValue: true` + `dataLabelPosition`, `chartColors: [...]` from your palette, and quiet the frame (`catAxisLabelColor`/`valAxisLabelColor`, `valGridLine: { color, size }`, `catGridLine: { style: \"none\" }`, `showLegend: false` for a single series).\n- **On a stacked bar or column chart, `dataLabelPosition` must be `ctr`, `inEnd`, or `inBase`.** `outEnd` **corrupts the file**.\n- **A combo series using `secondaryValAxis`/`secondaryCatAxis` needs both `valAxes` and `catAxes` on the chart options, two entries each.** Without them pptxgenjs writes axis *ids* it never declares, and PowerPoint **discards that chart** and reports the file as corrupt. Supplying only `valAxes` is not enough.\n- **After `writeFile()`, run `python scripts/office/validate.py deck.pptx`.** It reports many of the chart and slide-XML faults PowerPoint refuses or repairs, the two above among them, and names the fix for each. Fix them in your generator, not by hand-editing the packed XML.\n- **Never reorder the children of `<p:presentation>`.** pptxgenjs writes `<p:notesMasterIdLst>` right after `<p:sldIdLst>` and points both masters at one theme part. PowerPoint reads that happily — move the element and the same deck becomes unopenable.\n- **Icons:** render `react-icons` to SVG (`ReactDOMServer.renderToStaticMarkup`), rasterize with `sharp` at ≥256px, and insert via `addImage({ data: \"image/png;base64,\" + buf.toString(\"base64\") })` — the `image/png;base64,` prefix is required (`react-icons`, `react`, `react-dom`, and `sharp` are preinstalled — `npm install react-icons react react-dom sharp` only if a require fails).\n- **`defineSlideMaster()` creates a slide *layout*, not a master** — one `slideLayoutN.xml` per call, under a single master you cannot change. Call them layouts when talking to the user.\n- **`pres.company` and a `defineSlideMaster()` `title` are written into the XML unescaped** — an `&` in either (`\"Harrow & Sons\"`) leaves `docProps/app.xml` or the layout unparseable, and `validate.py` fails. Write `&amp;` there, and in the matching `masterName`. `title`, `subject`, `author`, section titles, `objectName`, notes and slide text are escaped for you.\n\n### Structured decks\n\nA deck built on a theme, layouts, placeholders and sections can be restyled in one place and edited in PowerPoint without fighting it. Build every new deck this way unless the user asks for a quick throwaway.\n\n1. **Theme first:** `const THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1 … accent6, hlink, folHlink } }`, colors in hex. `pres.theme` takes the two fonts and nothing else. Name no font after that — titles get the heading font, other text the body font — except on chart text, which is hard-coded Arial: give its `*FontFace` options `\"+mn-lt\"` (theme body font; `\"+mj-lt\"` is the heading font).\n2. **`const C = pres.SchemeColor` for every color** — `C.text1`/`C.text2` are `dk1`/`dk2`, `C.background1`/`C.background2` are `lt1`/`lt2`. These take hex only, read from `THEME`: `valGridLine.color`, `catGridLine.color`, `shadow.color`, and on a one-series bar chart `invertedColors` or more than one `chartColors`. A scheme color there is written as `<a:srgbClr val=\"bg2\"/>` without complaint, and being hex, these will not follow a later change of theme.\n3. **Sections:** `pres.addSection({ title })` just before that section's first slide, then `sectionTitle` on every `addSlide`. A slide without one — or, when sections are all declared up front, a table's auto-paged continuation slides — lands in a stray \"Default-N\" section.\n4. **One layout per slide frame** (`defineSlideMaster()`): title, section divider, title only, chart + commentary, table; dark and light variants if the design alternates. Text regions are named placeholders carrying position, size, weight and `color` — chart, image and table placeholders need a `color` too, or prompt text and arrays of runs come out hard-coded `000000`. Footer text, logo and `slideNumber` go on the layout, never on a slide.\n5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText(\"…\", { placeholder: \"title\" })` with no position, size or color — the placeholder's own options win, and anything it doesn't set (italic, `align`, `fontFace`) still applies; style one run with `[{ text, options }]`. A misspelt `placeholder` or `masterName` fails silently (a stray text box at 0,0; the blank layout). Only `title`, `body` and `chart` placeholders fill by name alone: `addImage({ placeholder })` takes the placeholder's x and y but not its size (a 1\" × 1\" picture) — pass `w`/`h` too. `addTable({ placeholder })` takes its x and y only — always pass `w`; when it auto-pages it ignores the placeholder and runs off the slide, so also pass `x`, `y` and `autoPageSlideStartY` (same as `y`, or continuation pages are laid out from the top margin), give the layout a `margin` whose bottom clears the footer, and fill the continuation slides' titles through `slide.newAutoPagedSlides`.\n6. **A layout is the frame, not the \"layout\" Design Ideas means.** Cards, icons, stat callouts and images are still composed slide by slide on top of it, in scheme colors, each with an `objectName` — every Design Idea applies, and most content slides sit on the title-only layout.\n7. **Write, then apply the theme:** `await pres.writeFile({ fileName: \"deck.pptx\" })`, then `await applyTheme(\"deck.pptx\", THEME)`. pptxgenjs cannot write theme colors: until this runs, scheme colors resolve to Office's stock palette. It throws, changing nothing, on a scheme color in a hex-only option — fix what it names and rebuild.\n\n## Editing existing decks and templates\n\nPick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` writes a labeled grid of every slide and prints the file(s) it created — `template-thumbs.jpg`, split into `template-thumbs-N.jpg` past 12 slides. **Always pass that second argument, named after the deck.** It defaults to `thumbnails`, so two decks thumbnailed in one directory silently overwrite each other's grids — the first deck's are simply gone (template analysis only — visual QA needs the full-resolution renders from [Converting to Images](#converting-to-images); it only accepts `.pptx`, so copy a `.potx` to a `.pptx` name first). Use it with `slide_text.py` to map each content section onto a template slide, and vary the layouts — don't put every section on the same title-and-bullets slide.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" deck.pptx\npython scripts/add_slide.py unpacked/ slide2.xml --after slide2.xml   # duplicate a slide (or slideLayoutN.xml); prints the new slide's path\n# reorder / delete slides = edit <p:sldIdLst> in ppt/presentation.xml\npython scripts/clean.py unpacked/                                     # after deletions: removes orphaned slides, media, rels\n# edit slide content in ppt/slides/slideN.xml\n(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)         # zip from INSIDE the dir; rm first or deleted parts survive\npython scripts/office/validate.py out.pptx --original deck.pptx\n```\n\n- **Do all structural work — add, delete, reorder — before editing any slide's content.** `add_slide.py` copies a slide file verbatim, so duplicating after you edit clones the edited content; and `clean.py` deletes any slide missing from `<p:sldIdLst>`, including one you just wrote.\n- **Never copy a slide file by hand** — `add_slide.py` does every registration a new slide needs and reports what it made (`Created ppt/slides/slide17.xml from slide2.xml`). It also works directly on a file: `add_slide.py deck.pptx slide2.xml -o out.pptx` — **pass `-o`, or it rewrites the input deck in place.** A duplicated slide still *references* its source's chart/SmartArt/embedded-object parts rather than cloning them, so editing one slide's chart changes the other's.\n- **If you use `python-pptx`**, three things it won't do: duplicate a slide (its only entry point is `add_slide(layout)`), preserve formatting through `text_frame.text = \"...\"` (that collapses the paragraph to a single unstyled run — assign `run.text` instead), or read the SVG/EMF most template art uses (`add_picture` raises `UnidentifiedImageError`).\n- Legacy `.ppt` must be converted first: `python scripts/office/soffice.py --headless --convert-to pptx file.ppt`. `.potx` templates unpack and pack identically — keep the `.potx` extension on the output.\n- To reuse a template icon or image, duplicate a slide or layout that already contains it.\n\nWhen filling in a template:\n\n- If you script an XML transform, parse with `defusedxml.minidom` — round-tripping OOXML through `xml.etree.ElementTree` rewrites namespace prefixes and corrupts the deck.\n- **Template slots ≠ source items.** If the template shows 4 team members and you have 3, delete the 4th member's entire group (image + text boxes), not just its text — then check for orphaned visuals in QA.\n- One `<a:p>` per list item — never concatenate items into a single paragraph. Copy the sibling `<a:pPr>` to preserve spacing, and put `b=\"1\"` on the `<a:rPr>` of titles, section headers, and inline labels (`Status:`, `Owner:`).\n- Let bullets inherit from the layout; only add `<a:buChar>`, `<a:buAutoNum>` (numbered), or `<a:buNone>` to override — never a literal `•` in the text.\n\n## Deck content and flow\n\n- **One message per slide.** A deck goes theme by theme, message by message.\n- **A common structure is the pyramid:** the main message up front, an executive summary that previews the sections, the sections themselves, then a conclusion, usually with next steps that act on the findings.\n- **Match the structure to the size of the deck.** A short deck might not need an introduction and a conclusion; a long deck might need dividers between topics.\n- **Build toward what the deck is for:** a decision, consensus, a celebration, resolving a disagreement, or opening a discussion.\n- **Build for how it will be used.** A live deck gets narration and possibly discussion; a pre-read has to carry the whole narrative itself. An executive audience in a live meeting needs few words and highly visual slides. Detailed, word-heavy slides are sometimes right for subject-matter experts or for a deck read offline. Analytical reports lean on charts and tables.\n- **Size a live deck to the talk:** about 1.5 to 2 minutes per slide, with time left for questions if there will be any.\n\n## Design Ideas\n\n**Don't create boring slides.** Plain bullets on a white background won't impress anyone. Consider ideas from this list for each slide.\n\n### Before Starting\n\n- **Pick a bold, content-informed color palette**: The palette should feel designed for THIS topic. If swapping your colors into a completely different presentation would still \"work,\" you haven't made specific enough choices.\n- **Dominance over equality**: One color should dominate (60-70% visual weight), with 1-2 supporting tones and one sharp accent. Never give all colors equal weight.\n- **Dark/light contrast**: Dark backgrounds for title + conclusion slides, light for content (\"sandwich\" structure). Or commit to dark throughout for a premium feel.\n- **Commit to a visual motif**: Pick ONE distinctive element and repeat it — rounded image frames, icons in colored circles. Carry it across every slide. **Do not use a color bar or accent stripe as your motif** (see Avoid list).\n\n### Color Palettes\n\nChoose colors that match your topic — don't default to generic blue. Use these palettes as inspiration:\n\n| Theme | Primary | Secondary | Accent |\n|-------|---------|-----------|--------|\n| **Midnight Executive** | `1E2761` (navy) | `CADCFC` (ice blue) | `FFFFFF` (white) |\n| **Forest & Moss** | `2C5F2D` (forest) | `97BC62` (moss) | `F5F5F5` (cream) |\n| **Coral Energy** | `F96167` (coral) | `F9E795` (gold) | `2F3C7E` (navy) |\n| **Warm Terracotta** | `B85042` (terracotta) | `E7E8D1` (sand) | `A7BEAE` (sage) |\n| **Ocean Gradient** | `065A82` (deep blue) | `1C7293` (teal) | `21295C` (midnight) |\n| **Charcoal Minimal** | `36454F` (charcoal) | `F2F2F2` (off-white) | `212121` (black) |\n| **Teal Trust** | `028090` (teal) | `00A896` (seafoam) | `02C39A` (mint) |\n| **Berry & Cream** | `6D2E46` (berry) | `A26769` (dusty rose) | `ECE2D0` (cream) |\n| **Sage Calm** | `84B59F` (sage) | `69A297` (eucalyptus) | `50808E` (slate) |\n| **Cherry Bold** | `990011` (cherry) | `FCF6F5` (off-white) | `2F3C7E` (navy) |\n\n### For Each Slide\n\n**Every slide needs a visual element** — image, chart, icon, or shape. Text-only slides are forgettable.\n\n**Layout options:**\n- Two-column (text left, illustration on right)\n- Icon + text rows (icon in colored circle, bold header, description below)\n- 2x2 or 2x3 grid (image on one side, grid of content blocks on other)\n- Half-bleed image (full left or right side) with content overlay\n\n**Data display:**\n- Large stat callouts (big numbers 60-72pt with small labels below)\n- Comparison columns (before/after, pros/cons, side-by-side options)\n- Timeline or process flow (numbered steps, arrows)\n\n**Visual polish:**\n- Icons in small colored circles next to section headers\n- Italic accent text for key stats or taglines\n\n### Typography\n\n**Font names you write into the .pptx are rendered by the user's PowerPoint, not by this environment.** Your visual QA renders via LibreOffice, which substitutes fonts it doesn't have — and for some fonts the substitute has different widths, so your QA preview can show text overflow (or fit) that the real deck won't have. To keep your QA trustworthy:\n\n- **Safe fonts** (render true-to-width in QA *and* ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Use these for body text and anything where fit matters.\n- **Headers with personality at zero QA risk**: pair a safe-list serif header (Cambria, Bookman Old Style, Century Schoolbook) with a safe-list sans body (Calibri or Arial). You get visual contrast without giving up reliable overflow checks.\n- **If the user asks for a font outside the safe list** (e.g. Georgia or Trebuchet MS): use it where the user asked, but size those containers with extra slack (~10%) and don't trust QA text-fit on those elements — the preview of that font is approximate. If the user hasn't specified, prefer safe-list fonts for body text.\n- **QA-unreliable fonts** (substitute has different widths — overflow checks can be wrong): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype. Calibri Light substitution varies by environment; treat as QA-unreliable. Fine for titles/accents with slack; don't trust QA text-fit on these.\n- **Never default to Aptos** — Office's post-2023 default has no metric-compatible substitute here *and* is missing from older Office installs, so it's unreliable on both ends.\n\n| Element | Size |\n|---------|------|\n| Slide title | 36-44pt bold |\n| Section header | 20-24pt bold |\n| Body text | 14-16pt |\n| Captions | 10-12pt muted |\n\n### Spacing\n\n- 0.5\" minimum margins\n- 0.3-0.5\" between content blocks\n- Leave breathing room—don't fill every inch\n\n### Avoid (Common Mistakes)\n\n- **Don't repeat the same layout** — vary columns, cards, and callouts across slides\n- **Don't end a slide title with a period**\n- **Don't let titles drift between slides of the same type** — content slides with the title at the top put it at the same position, font, size, and alignment on every slide; a different slide type (a section divider with the title mid-slide) can place it differently\n- **Don't change how chart labels look from chart to chart** — axis and data labels use the same color, font, and size on every chart in the deck; vary one only where a chart needs it (a second axis, a highlighted series, a label sitting on a dark bar)\n- **Don't center body text** — left-align paragraphs and lists; center only titles\n- **Don't skimp on size contrast** — titles need 36pt+ to stand out from 14-16pt body\n- **Don't default to blue** — pick colors that reflect the specific topic\n- **Don't mix spacing randomly** — choose 0.3\" or 0.5\" gaps and use consistently\n- **Don't style one slide and leave the rest plain** — commit fully or keep it simple throughout\n- **Don't create text-only slides** — add images, icons, charts, or visual elements; avoid plain title + bullets\n- **Don't forget text box padding** — when aligning lines or shapes with text edges, set `margin: 0` on the text box or offset the shape to account for padding\n- **Don't use low-contrast elements** — icons AND text need strong contrast against the background; avoid light text on light backgrounds or dark text on dark backgrounds\n- **NEVER use accent lines under titles** — these are a hallmark of AI-generated slides; use whitespace or background color instead\n- **NEVER add decorative color bars or accent stripes** — this includes: header/footer bars spanning the slide width, vertical sidebar stripes down one edge of the slide, thin accent stripes along one edge of a card or content block, and \"single-side borders\" on rectangles. These read as AI-generated filler. If you want to set a card apart, use a subtle background tint, a drop shadow, or an icon — not an edge stripe.\n- **Don't default to cream/beige backgrounds** — when no background is specified, use white (`FFFFFF`) or the user's brand palette; avoid warm-neutral defaults like `F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`\n- **Don't ship text that overflows its shape** — if text doesn't fit, reduce font size, split across slides, or enlarge the container; never leave content cut off or spilling past bounds. **Don't shrink below the sizes in the Typography table** (body text 14pt, captions 10pt) in a deck you create — once you reach that floor, cut words, enlarge the container, or split the slide instead; when editing an existing deck or template, match its sizes\n\n## QA (Required)\n\nYour first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop.\n\n### Content QA (required)\n\n```bash\npython scripts/slide_text.py output.pptx\n```\n\nCheck for missing content, typos, wrong order.\n\n**When using templates, check for leftover placeholder text:**\n\n```bash\npython scripts/slide_text.py output.pptx | grep -iE \"\\bx{3,}\\b|lorem|ipsum|\\bTODO|\\[insert|this.*(page|slide).*layout\"\n```\n\nIf grep returns results, fix them before declaring success.\n\n### File QA (required)\n\n```bash\npython scripts/office/validate.py output.pptx                      # built from scratch\npython scripts/office/validate.py output.pptx --original src.pptx  # built from a template\n```\n\n**If the deck came from a template, always pass `--original`.** A template may itself\ncontain parts the XSD rejects, so a bare run can report failures you never caused — and\na genuine regression can hide among them. `--original` baselines\nthe schema and slide checks against the template, suppressing errors it already had.\nThe structural checks — relationships, content types, charts — ignore `--original` and\nreport template-inherited problems either way, so read those on their own merits.\n\npptxgenjs emits chart XML PowerPoint refuses to open, and every other tool\naccepts: python-pptx opens those decks, LibreOffice renders them, the XSD\npasses them. Every failure names its fix. Fix it in the generator and rebuild.\n\n**A pass is not proof of a valid file:** `validate.py` does not catch everything PowerPoint repairs (a chart element repeated past its limit passes); when you delete an animated shape from a template slide, delete the slide's `<p:timing>` element too (its animations go with it), or PowerPoint offers to repair the deck.\n\n### Visual QA (required)\n\nConvert the slides to images (see [Converting to Images](#converting-to-images)) and inspect every one. After staring at the generating code you tend to see what you expect rather than what rendered, so look at the images fresh (a subagent works well for this if you have one). User-visible defects to look for:\n\n- **Text overflow or text cut off at a box or slide boundary — check this first.** It is the most common defect and always user-visible. (For a font the previewer renders unreliably per Typography, the preview is approximate: trust the ~10% slack you left, not its apparent fit.)\n- Overlapping elements (text through shapes, lines through words, stacked elements)\n- Source citations or footers colliding with content above\n- Elements too close (< 0.3\" gaps) or cards/sections nearly touching\n- Uneven gaps (large empty area in one place, cramped in another)\n- Insufficient margin from slide edges (< 0.5\")\n- Columns or similar elements not aligned consistently\n- Low-contrast text (e.g., light gray text on cream-colored background)\n- Template decoration mispositioned after text replacement — e.g., a title underline positioned for one line, but the replaced title wrapped to two\n- Low-contrast icons (e.g., dark icons on dark backgrounds without a contrasting circle)\n- Text boxes too narrow causing excessive wrapping\n- Titles at different heights, or chart labels that look different from chart to chart, across slides of the same type — compare slides with each other, not only each slide with itself\n- A word or number broken across two lines — a word split mid-word, or a figure separated from its unit (\"26\" on one line, \"M\" on the next)\n- Leftover placeholder content\n\n## Converting to Images\n\nConvert presentations to individual slide images for visual inspection:\n\n```bash\npython scripts/office/soffice.py --headless --convert-to pdf output.pptx\nrm -f slide-*.jpg\npdftoppm -jpeg -r 150 output.pdf slide\nls -1 \"$PWD\"/slide-*.jpg\n```\n\n**Pass the absolute paths printed above directly to the view tool.** The `rm` clears stale images from prior runs. `pdftoppm` zero-pads based on page count: `slide-1.jpg` for decks under 10 pages, `slide-01.jpg` for 10-99, `slide-001.jpg` for 100+.\n\n**After fixes, rerun all four commands above** — the PDF must be regenerated from the edited `.pptx` before `pdftoppm` can reflect your changes.\n\n## Dependencies\n\n`pptxgenjs` (npm, preinstalled — install only if `require('pptxgenjs')` fails) · `python-pptx`, `Pillow`, `defusedxml`, `lxml` (pip — slide_text, thumbnail, clean, validate) · LibreOffice (`soffice`, auto-configured for sandboxed environments via `scripts/office/soffice.py`) · `pdftoppm` (Poppler)\n"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-003",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/four-poster-bed.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-004",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/simple-bedroom.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-005",
+     "name": "Read",
+     "input": {
+      "file_path": "/home/agent/workspace/media/shared-bedroom.jpg"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-006",
+     "name": "Bash",
+     "input": {
+      "command": "cat ~/.claude/skills/pptx/scripts/apply_theme.js | head -60; node -e \"\nconst l=require('react-icons/lu');console.log(['LuMoon','LuSun','LuBrain','LuHeartPulse','LuShield','LuDumbbell','LuCoffee','LuSmartphone','LuBedDouble','LuThermometer','LuClock','LuWine','LuEye','LuActivity','LuAlarmClock','LuBatteryCharging','LuSunrise','LuSunset','LuUtensils'].map(x=>x+!!l[x]).join(' '))\""
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-003",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-01.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-004",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/sleep/media/simple-bedroom.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-005",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "(repository) scripts/material/topics/sleep/media/shared-bedroom.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-006",
+     "type": "tool_result",
+     "content": "// Give a deck pptxgenjs wrote its own theme colors and theme name. pptxgenjs sets the theme's\n// two fonts (pres.theme) but hard-codes Office's palette, so scheme colors resolve to Office\n// blue and orange until the deck's colors are written into ppt/theme/theme1.xml.\n//\n//   const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\");\n//   await pres.writeFile({ fileName: \"deck.pptx\" });\n//   await applyTheme(\"deck.pptx\", {\n//     name: \"Northwind\",\n//     colors: { dk1, lt1, dk2, lt2, accent1, accent2, accent3, accent4, accent5, accent6, hlink, folHlink },\n//   });   // extra keys (headFontFace, ...) are ignored, and the twelve colors may sit beside name instead\n//\n//   node scripts/apply_theme.js deck.pptx theme.json [out.pptx]     # the same, from a shell\n//\n// Colors are six hex digits, no \"#\". The deck is rewritten in place unless a third argument\n// names another file. It throws, changing nothing, if a color anywhere in the deck is not six\n// hex digits, which is what a scheme color passed to a hex-only option turns into.\n//\n// As the step that rewrites the deck after pres.writeFile(), it also handles two faults pptxgenjs writes\n// that make PowerPoint offer to repair the deck: it mends <c:crossesAt val=\"autoZero\"/>, and it\n// throws on a line dash that is not a dash style.\nconst fs = require(\"fs\");\n\n// jszip comes with pptxgenjs but is not always installed where a bare require(\"jszip\") finds\n// it, so it is loaded from beside pptxgenjs. Both are found the way any require() in this file\n// would find them: from this file's directory upward, then NODE_PATH and Node's global folders.\n// No search starts at the working directory or the calling script's directory.\nfunction loadJSZip() {\n\ttry {\n\t\treturn require(require.resolve(\"jszip\", { paths: [require.resolve(\"pptxgenjs\")] }));\n\t} catch {\n\t\tthrow new Error(`pptxgenjs and the jszip that comes with it cannot be found from ${__filename}. If pptxgenjs is installed beside your own script, run node with NODE_PATH set to that node_modules folder. Nothing was changed.`);\n\t}\n}\n\nconst SLOTS = [\"dk1\", \"lt1\", \"dk2\", \"lt2\", \"accent1\", \"accent2\", \"accent3\", \"accent4\", \"accent5\", \"accent6\", \"hlink\", \"folHlink\"];\n// A name or value from the deck, for an error a model reads: quoted, cut, and with nothing unprintable left raw.\nconst shown = (s) => JSON.stringify(String(s).slice(0, 80)).replace(/[\\p{C}\\u2028\\u2029]/gu, (c) => \"\\\\u{\" + c.codePointAt(0).toString(16) + \"}\");\nconst DASHES = [\"solid\", \"dot\", \"dash\", \"lgDash\", \"dashDot\", \"lgDashDot\", \"lgDashDotDot\", \"sysDash\", \"sysDot\", \"sysDashDot\", \"sysDashDotDot\"];\n\nfunction themeXml(xml, theme) {\n\tif (!theme || !theme.name) throw new Error(\"theme.name is required. Nothing was changed.\");\n\t// The name goes into XML attributes: drop control characters, escape & < > and the double quote.\n\tconst name = String(theme.name).replace(/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/g, \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");\n\tconst colors = theme.colors || theme; // { name, colors: {...} }, or flat { name, dk1, ... }\n\tfor (const k of SLOTS) {\n\t\tif (!/^[0-9A-Fa-f]{6}$/.test(String(colors[k]))) throw new Error(`theme.colors.${k} is ${JSON.stringify(colors[k])}; it must be six hex digits with no \"#\" (slots: ${SLOTS.join(\" \")}). Nothing was changed.`);\n\t}\n\tconst scheme = `<a:clrScheme name=\"${name}\">` + SLOTS.map((k) => `<a:${k}><a:srgbClr val=\"${String(colors[k]).toUpperCase()}\"/></a:${k}>`).join(\"\") + \"</a:clrScheme>\";\n\t// Function replacements, so a \"$\" in the name is not read as a replacement pattern.\n\t// The theme, its color scheme and its font scheme each carry a name; none should still say Office.\n\tconst out = xml\n\t\t.replace(/<a:clrScheme\\b[\\s\\S]*?<\\/a:clrScheme>/, () => scheme)\n\t\t.replace(/(<a:(?:theme|fontScheme)\\b[^>]*?\\bname=\")[^\"]*\"/g, (_, head) => `${head}${name}\"`);\n\tif (!out.includes(scheme)) throw new Error(\"ppt/theme/theme1.xml has no <a:clrScheme> to replace; this script expects the theme part pptxgenjs writes. Nothing was changed.\");\n\treturn out;\n}\n\nasync function applyTheme(deckPath, theme, outPath = deckPath) {\n\tconst zip = await loadJSZip().loadAsync(fs.readFileSync(deckPath));\n\tconst part = \"ppt/theme/theme1.xml\"; // the one theme part pptxgenjs writes; the slide master and the notes master share it\nLuMoontrue LuSuntrue LuBraintrue LuHeartPulsetrue LuShieldtrue LuDumbbelltrue LuCoffeetrue LuSmartphonetrue LuBedDoubletrue LuThermometertrue LuClocktrue LuWinetrue LuEyetrue LuActivitytrue LuAlarmClocktrue LuBatteryChargingtrue LuSunrisetrue LuSunsettrue LuUtensilstrue",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-007",
+     "name": "Bash",
+     "input": {
+      "command": "mkdir -p /tmp/w && cd /tmp/w && cat > build.js <<'E'\nconst P=require('pptxgenjs'),React=require('react'),RS=require('react-dom/server'),sharp=require('sharp'),lu=require('react-icons/lu');\nconst {applyTheme}=require('/home/agent/.claude/skills/pptx/scripts/apply_theme.js');\nconst M='/home/agent/workspace/media/';\nconst THEME={name:'Lamplight',headFontFace:'Cambria',bodyFontFace:'Calibri',colors:{dk1:'1B2B2D',lt1:'FFFFFF',dk2:'0E2E33',lt2:'E9F1F0',accent1:'1D6B69',accent2:'EDA63A',accent3:'9CC2BD',accent4:'A94A27',accent5:'4F6B6C',accent6:'CFE0DE',hlink:'1D6B69',folHlink:'4F6B6C'}};\nconst FOOT='How Sleep Works | An introduction';\nconst pres=new P(); pres.layout='LAYOUT_WIDE'; pres.title='How Sleep Works'; pres.author='Sleep basics'; pres.subject='An introduction to sleep for beginners';\npres.theme={headFontFace:'Cambria',bodyFontFace:'Calibri'};\nconst C=pres.SchemeColor,H=THEME.colors,SH=pres.shapes;\nconst T1=C.text1,T2=C.text2,W=C.background1,L=C.background2,TEAL=C.accent1,AMB=C.accent2,SOFT=C.accent3,RUST=C.accent4,GREY=C.accent5,PALE=C.accent6;\nconst ph=(name,type,x,y,w,h,o={},text='')=>({placeholder:{options:{name,type,x,y,w,h,margin:0,align:'left',valign:'top',color:T1,...o},text}});\nconst title=(o={})=>ph('title','title',0.6,0.45,12.13,0.85,{fontSize:34,bold:true,color:T2,valign:'middle',...o},'Title');\nconst foot=(dark)=>({text:{text:FOOT,options:{x:0.6,y:6.98,w:6,h:0.3,margin:0,fontSize:11,color:dark?SOFT:GREY,align:'left',valign:'middle'}}});\nconst num=(dark)=>({x:11.73,y:6.98,w:1,h:0.3,margin:0,fontSize:11,color:dark?SOFT:GREY,align:'right',valign:'middle'});\nconst lay=(t,objects,dark,o={})=>pres.defineSlideMaster({title:t,background:{color:dark?T2:W},objects:o.nofoot?objects:[...objects,foot(dark)],...(o.nofoot?{}:{slideNumber:num(dark)})});\nlay('Title',[ph('title','title',0.9,1.0,11.5,1.4,{fontSize:66,bold:true,color:W,valign:'bottom'},'Title'),ph('subtitle','body',0.9,2.55,10,0.6,{fontSize:24,color:SOFT},'Subtitle')],true,{nofoot:true});\nlay('Section',[ph('kicker','body',0.9,1.0,6,0.5,{fontSize:22,bold:true,color:AMB,valign:'bottom'},'Part'),ph('title','title',0.9,1.5,11.5,1.0,{fontSize:48,bold:true,color:W,valign:'middle'},'Section title'),ph('subtitle','body',0.9,2.6,10,0.6,{fontSize:22,color:SOFT},'What it covers')],true);\nlay('Title only',[title()],false);\nlay('Text left',[title(),ph('text','body',0.6,1.7,6.1,4.9,{fontSize:20},'Text')],false);\nlay('Text right',[title({x:6.9,w:5.83}),ph('text','body',6.9,1.9,5.83,3.0,{fontSize:22},'Text')],false);\nlay('Chart and comment',[title(),ph('chart','chart',0.6,1.65,8.5,4.75,{},'Chart'),ph('source','body',0.6,6.45,8.5,0.35,{fontSize:12,color:GREY,valign:'middle'},'Source')],false);\nlay('Table',[title(),ph('source','body',0.6,6.4,12.13,0.35,{fontSize:12,color:GREY,valign:'middle'},'Source')],false);\nlay('Two columns of text',[title(),ph('left','body',0.6,1.6,5.8,5.1,{fontSize:13},'Text'),ph('right','body',6.93,1.6,5.8,5.1,{fontSize:13},'Text')],false);\nlay('Closing',[title({color:W})],true);\n\nconst S=(m,sec,t,notes)=>{const s=pres.addSlide({masterName:m,sectionTitle:sec});s.addText(t,{placeholder:'title'});s.addNotes(notes);return s;};\nconst tx=(s,t,x,y,w,h,o={})=>s.addText(t,{x,y,w,h,margin:0,isTextBox:true,fontSize:16,color:T1,valign:'top',align:'left',...o});\nconst icon=async(n,c)=>'image/png;base64,'+(await sharp(Buffer.from(RS.renderToStaticMarkup(React.createElement(lu[n],{color:'#'+c,size:256})))).png().toBuffer()).toString('base64');\n\n// sleeper's path through the night: 0 awake, 1 REM, 2 light, 3 deep   [duration, level]\nconst night=[[.25,0],[.35,2],[1.0,3],[.25,2],[.15,1],[.45,2],[.75,3],[.35,2],[.35,1],[.7,2],[.3,3],[.35,2],[.55,1],[.12,0],[.85,2],[.7,1],[.6,2],[.85,1],[.35,0]];\nfunction path(s,x0,y0,w,h,from,to,color,name){const tot=night.reduce((a,b)=>a+b[0],0);let t=0,pts=[];\n  for(const [d,l] of night){const a=t/tot,b=(t+d)/tot;t+=d;const lo=Math.max(a,from),hi=Math.min(b,to);if(hi<=lo)continue;pts.push([lo*w,l/3*h],[hi*w,l/3*h]);}\n  const mx=pts[0][0],W0=pts[pts.length-1][0]-mx;\n  s.addShape(SH.CUSTOM_GEOMETRY,{x:x0+mx,y:y0,w:W0,h,line:{color,width:4},points:pts.map((p,i)=>({x:p[0]-mx,y:p[1],...(i?{}:{moveTo:true})})),objectName:name,altText:'Stepped line showing a sleeper moving between lighter and deeper sleep through the night'});}\n\n(async()=>{\nconst I='Introduction',A='Part 1: The night, step by step',B='Part 2: Sleep in daily life',Z='Wrap-up';\nfor(const t of [I,A,B,Z])pres.addSection({title:t});\nlet s;\n// 1\ns=S('Title',I,'How Sleep Works','Welcome. This talk assumes no background in biology or medicine. By the end you should be able to explain what happens during a night of sleep and why it matters.\\n\\nThe stepped line on this slide is one sleeper\\'s night, from left to right. High means awake, low means deep sleep. We will learn to read it in Part 1.');\ns.addText(\"A beginner's guide to what your brain and body do at night\",{placeholder:'subtitle'});\npath(s,0.9,4.2,11.53,2.1,0,1,AMB,'Sleep path');\n// 2\ns=S('Title only',I,'What we will cover','There are two main parts. Part 1 follows a single night from feeling sleepy to waking up. Part 2 looks at daily life: what sleep does for us, how much we need, and what helps.\\n\\nInvite questions at the end of each part.');\n[['Getting started','What sleep is, and how scientists came to study it','3–4'],['Part 1','The night, step by step: why we get sleepy, the stages of sleep, and how they shift before morning','5–9'],['Part 2','Sleep in daily life: what it does for us, how much we need, what disturbs it and what helps','10–16'],['Wrap-up','The main points, and where the facts come from','17–18']].forEach(([a,b,c],i)=>{const y=1.75+i*1.2,main=i==1||i==2;\n  s.addShape(SH.ROUNDED_RECTANGLE,{x:0.6,y,w:12.13,h:1.02,rectRadius:0.08,fill:{color:main?T2:L},objectName:'Agenda row '+(i+1)});\n  tx(s,a,0.9,y,2.4,1.02,{fontSize:24,bold:true,fontFace:'+mj-lt',color:main?AMB:TEAL,valign:'middle'});\n  tx(s,b,3.4,y,7.3,1.02,{fontSize:18,color:main?W:T1,valign:'middle'});\n  tx(s,'Slides '+c,10.9,y,1.53,1.02,{fontSize:14,align:'right',color:main?SOFT:GREY,valign:'middle'});});\n// 3\ns=S('Text left',I,'Sleep is busy time for the brain','Ask the audience: does the brain switch off when we sleep? Many people think so. It does not.\\n\\nThe key difference between sleep and something like a coma is that a sleeper can be woken. The body stops reacting to most sounds and sights, but the brain is still working and still able to respond to a loud noise.\\n\\nThe drawing shows one day as 24 circles. Eight hours of sleep fills one row of three, so a third of the day. Over a lifetime that adds up to a third of a life.');\ns.addText('Sleep is a state we enter every day, in which we stop reacting to most of what goes on around us but can still be woken. From the outside it looks like nothing is happening. Inside, the brain stays active. It moves through several stages in the night, and each has its own pattern of brain waves, breathing and muscle activity. An adult who sleeps eight hours spends a third of every day this way.',{placeholder:'text',fontSize:22,lineSpacingMultiple:1.12});\nfor(let r=0;r<3;r++)for(let c=0;c<8;c++)s.addShape(SH.OVAL,{x:7.45+c*0.665,y:2.0+r*0.8,w:0.52,h:0.52,fill:{color:r==2?T2:PALE},objectName:`Hour ${r*8+c+1}`});\ntx(s,'16 hours awake',7.45,1.55,5.2,0.35,{fontSize:16,color:GREY});\ntx(s,'8 hours asleep',7.45,4.3,5.2,0.4,{fontSize:18,bold:true,color:T2});\ntx(s,'One third of the day',7.45,4.95,5.28,0.7,{fontSize:34,bold:true,fontFace:'+mj-lt',color:RUST});\n// 4\ns=S('Title only',I,'Sleep science is about a century old','People have wondered about sleep forever, but measuring it needed a way to record the brain. That came with the EEG, which picks up tiny electrical signals through the scalp. Hans Berger published his first human recordings in 1929.\\n\\n1953: Aserinsky and Kleitman reported that sleepers\\' eyes move rapidly at certain times of night. This is REM sleep, short for rapid eye movement.\\n\\n1968: Rechtschaffen and Kales edited a shared manual, so laboratories could sort sleep into stages in the same way.\\n\\n1982: Borbély described the two processes that decide when we sleep. We look at them in Part 1.\\n\\n2017: Hall, Rosbash and Young won the Nobel Prize for finding how the body clock works inside cells.');\nconst X=y=>0.9+(y-1929)*9.3/88,ay=4.15;\ns.addShape(SH.LINE,{x:0.6,y:ay,w:12.13,h:0,line:{color:SOFT,width:4},objectName:'Timeline axis'});\n[[1929,'Brain waves recorded','Hans Berger publishes the first human EEG'],[1953,'REM sleep reported','Eugene Aserinsky and Nathaniel Kleitman see rapid eye movements'],[1968,'Stages standardized','Researchers agree on one manual for sorting sleep into stages'],[1982,'Two forces described','Alexander Borbély explains what controls when we sleep'],[2017,'Nobel Prize','Awarded for how the body clock works in cells']].forEach(([y,h,d],i)=>{const up=i%2==0,x=X(y),w=y==2017?2.53:2.75;\n  s.addShape(SH.LINE,{x,y:up?ay-0.55:ay,w:0,h:0.55,line:{color:SOFT,width:1.5},objectName:'Stem '+y});\n  s.addShape(SH.OVAL,{x:x-0.13,y:ay-0.13,w:0.26,h:0.26,fill:{color:AMB},line:{color:T2,width:2},objectName:'Marker '+y});\n  tx(s,[{text:String(y),options:{fontSize:28,bold:true,fontFace:'+mj-lt',color:TEAL,breakLine:true}},{text:h,options:{fontSize:18,bold:true,breakLine:true}},{text:d,options:{fontSize:16}}],x-0.05,up?1.65:ay+0.62,w,1.88,{valign:up?'bottom':'top'});});\n// 5\ns=S('Section',A,'The night, step by step','Part 1 follows one night. First, what makes us sleepy at all. Then the stages we pass through, and how the mix of stages changes before morning.');\ns.addText('Part 1',{placeholder:'kicker'});s.addText('Why we get sleepy, and what happens next',{placeholder:'subtitle'});\npath(s,0.9,4.2,11.53,2.1,0.5,1,GREY,'Sleep path, later');path(s,0.9,4.2,11.53,2.1,0,0.5,AMB,'Sleep path, now');\n// 6\ns=S('Title only',A,'Two forces decide when you feel sleepy','This idea is called the two-process model.\\n\\nThink of sleep pressure as an hourglass. It fills while you are awake and empties while you sleep. A chemical called adenosine is part of this. Caffeine works by blocking it, which we return to later.\\n\\nThe body clock is different. It keeps running whether or not you slept. That is why people who stay up all night often feel a little more awake the next morning: the clock is saying \"day\", even though pressure is high.\\n\\nSleep comes most easily when both agree.');\nconst cx=[2.55,7.79],cw=4.94;\n[['Sleep pressure',T2,W],['Body clock',TEAL,W]].forEach(([h,f,t],i)=>{s.addShape(SH.ROUNDED_RECTANGLE,{x:cx[i],y:1.6,w:cw,h:4.2,rectRadius:0.1,fill:{color:L},objectName:h+' panel'});\n s.addText(h,{shape:SH.ROUNDED_RECTANGLE,rectRadius:0.1,x:cx[i],y:1.6,w:cw,h:0.7,fill:{color:f},color:t,bold:true,fontSize:24,fontFace:'+mj-lt',align:'center',valign:'middle',margin:0,objectName:h+' heading'});});\n[['How it works','Builds up for as long as you are awake','Follows a cycle of about 24 hours'],['What drives it','Adenosine, a chemical that collects in the brain while you are awake','Daylight, which sets the clock through the eyes each day'],['At night','Falls while you sleep','Signals darkness with the hormone melatonin'],['You notice it as','Heavy eyes after a long day','Jet lag after a long flight']].forEach((r,i)=>{const y=2.42+i*0.83;\n tx(s,r[0],0.6,y,1.8,0.75,{fontSize:16,bold:true,color:TEAL,valign:'middle'});\n [0,1].forEach(j=>tx(s,r[j+1],cx[j]+0.25,y,cw-0.5,0.75,{fontSize:18,valign:'middle'}));\n if(i)s.addShape(SH.LINE,{x:0.6,y:y-0.04,w:12.13,h:0,line:{color:SOFT,width:0.75},objectName:'Row line '+i});});\ntx(s,'At bedtime both push the same way: pressure is high, and the clock says it is night.',2.55,6.05,10.18,0.5,{fontSize:20,bold:true,color:RUST,valign:'middle'});\n// 7 (connectors added in finish.py)\ns=S('Title only',A,'One sleep cycle passes through four stages','Follow the arrows. The lower a box sits, the deeper the sleep.\\n\\nThe names come from sleep labs. N stands for non-REM, so N1, N2 and N3 are the three non-REM stages. REM stands for rapid eye movement.\\n\\nN1 is the drifting-off stage. N2 is light sleep, where we spend about half the night. N3 is deep sleep. After deep sleep we usually rise back through light sleep, and then enter REM, where the most vivid dreams happen.\\n\\nOne cycle lasts about 90 minutes and a night has four to six. This is a simplified picture: later cycles often skip N1, and may have little or no deep sleep.');\nconst nx=i=>0.64+i*3.2,nw=2.45,nh=1.3;\n[['N1','Drifting off','A few minutes, easy to wake',2.55,PALE,T1],['N2','Light sleep','Heart slows, body cools',3.87,SOFT,T1],['N3','Deep sleep','Slow brain waves, hard to wake',5.2,T2,W],['REM','Dreaming sleep','Eyes dart, muscles go limp',2.55,AMB,T1]].forEach(([a,b,d,y,f,t],i)=>s.addText([{text:a+'  '+b,options:{fontSize:18,bold:true,breakLine:true}},{text:d,options:{fontSize:15}}],{shape:SH.ROUNDED_RECTANGLE,rectRadius:0.12,x:nx(i),y,w:nw,h:nh,fill:{color:f},color:t,align:'center',valign:'middle',margin:6,objectName:'Stage '+a}));\ns.addText('Repeats about every 90 minutes',{shape:SH.ROUNDED_RECTANGLE,rectRadius:0.3,x:4.4,y:1.55,w:4.53,h:0.6,fill:{color:W},line:{color:TEAL,width:2},color:TEAL,bold:true,fontSize:18,align:'center',valign:'middle',margin:0,objectName:'Repeat'});\ntx(s,'Lower on the slide means deeper sleep',0.64,5.5,2.6,0.7,{fontSize:16,italic:true,color:GREY,valign:'middle'});\ntx(s,'Four to six cycles make a night',10.24,5.5,2.49,0.7,{fontSize:16,italic:true,color:GREY,valign:'middle'});\n// 8\ns=S('Table',A,'Each stage does something different','Do not read the table aloud. Point to two things.\\n\\nFirst, the share column: light sleep, N2, takes up about half the night. People are often surprised by that.\\n\\nSecond, the last column: scientists are still working out what each stage is for, so these are the best-supported ideas, not settled facts.\\n\\nThe shares are typical for a healthy young adult and vary with age. Deep sleep in particular becomes shorter as people get older.');\nconst hd=t=>({text:t,options:{bold:true,color:W,fill:{color:T2},fontSize:18}}),b={type:'solid',pt:0.75,color:SOFT},n={type:'none'};\ns.addTable([[hd('Stage'),hd('Share of the night'),hd('What happens'),hd('What it seems to be for')],...[['N1  Drifting off','2–5%','Muscles relax and may twitch','Moving from waking to sleep'],['N2  Light sleep','45–55%','Heart rate and temperature drop','Storing new memories'],['N3  Deep sleep','13–23%','Slow, large brain waves','Repairing the body and feeling rested'],['REM  Dreaming sleep','20–25%','Eyes dart and most muscles are switched off','Learning and handling emotions']].map((r)=>r.map((t,j)=>({text:t,options:{bold:j<1,color:j==0?TEAL:T1}})))],\n {x:0.6,y:1.65,w:12.13,colW:[2.7,2.2,3.7,3.53],rowH:[0.6,0.95,0.95,0.95,0.95],fontSize:18,valign:'middle',align:'left',border:[n,n,b,n],margin:[0.05,0.15,0.05,0.15],objectName:'Sleep stages table'});\ns.addText('Typical shares for a young adult. Source: Carskadon and Dement, 2011.',{placeholder:'source'});\n// charts\nconst F='+mn-lt',ax={catAxisLabelFontFace:F,valAxisLabelFontFace:F,catAxisLabelFontSize:14,valAxisLabelFontSize:14,catAxisLabelColor:T1,valAxisLabelColor:T1,valGridLine:{color:H.accent6,size:0.75},catGridLine:{style:'none'},dataLabelFontFace:F,dataLabelFontSize:14,dataLabelColor:T1,legendFontFace:F,legendFontSize:16,legendColor:T1,showLegend:true,legendPos:'t',showValue:true,showTitle:false,showValAxisTitle:true,valAxisTitleFontFace:F,valAxisTitleFontSize:14,valAxisTitleColor:T1,catAxisTitleFontFace:F,catAxisTitleFontSize:14,catAxisTitleColor:T1,valAxisLineShow:false};\nconst side=(s,items)=>{s.addShape(SH.ROUNDED_RECTANGLE,{x:9.5,y:1.65,w:3.23,h:4.75,rectRadius:0.1,fill:{color:T2},objectName:'Comment panel'});tx(s,items.flatMap(([h,t],i)=>[{text:h,options:{bold:true,fontSize:20,color:AMB,breakLine:true}},{text:t,options:{fontSize:18,color:W,paraSpaceAfter:i<items.length-1?16:0,...(i<items.length-1?{breakLine:true}:{})}}]),9.75,1.9,2.73,4.25,{valign:'middle'});};\n// 9\ns=S('Chart and comment',A,'Deep sleep comes early, dreaming comes late','The chart shows five cycles across one night. The dark line is deep sleep. It is highest at the start and close to zero by morning. The orange line is REM sleep, which does the opposite.\\n\\nThese numbers are an illustration of the usual pattern, not measurements from one person. Real nights vary.\\n\\nThe practical point: if you go to bed on time but get up two hours early, you lose sleep from the end of the night, and that is where most of the REM sleep is.');\nconst cyc=['Cycle 1','Cycle 2','Cycle 3','Cycle 4','Cycle 5'];\ns.addChart(pres.charts.LINE,[{name:'Deep sleep (N3)',labels:cyc,values:[35,25,10,5,0]},{name:'REM sleep',labels:cyc,values:[5,15,20,25,35]}],{placeholder:'chart',...ax,chartColors:[TEAL,AMB],lineSize:4,lineDataSymbolSize:10,dataLabelPosition:'t',valAxisMinVal:0,valAxisMaxVal:40,valAxisMajorUnit:10,valAxisTitle:'Minutes',objectName:'Deep and REM sleep by cycle',altText:'Line chart. Deep sleep falls from 35 minutes in cycle 1 to 0 in cycle 5, while REM sleep rises from 5 to 35 minutes.'});\ns.addText('Illustrative minutes for a typical adult night, not measured data. Real nights vary.',{placeholder:'source'});\nside(s,[['Woken early in the night?','You may feel groggy, because you were probably in deep sleep.'],['Up too early?','You mostly lose REM sleep, which gathers near morning.']]);\n// 10\ns=S('Section',B,'Sleep in daily life','That was the night itself. Pause here for questions about the stages.\\n\\nPart 2 is about living with sleep: what it does for us, how much we need, what disturbs it and what helps.');\ns.addText('Part 2',{placeholder:'kicker'});s.addText('What sleep does for you, and how to get enough of it',{placeholder:'subtitle'});\npath(s,0.9,4.2,11.53,2.1,0,0.5,GREY,'Sleep path, earlier');path(s,0.9,4.2,11.53,2.1,0.5,1,AMB,'Sleep path, now');\n// 11\ns=S('Text right',B,'Shakespeare called sleep a healer','Read the quotation slowly. Macbeth says this just after he has murdered the king and fears he will never sleep again.\\n\\n\"Ravell\\'d sleave\" means tangled threads. So sleep untangles the worries of the day, washes away tiredness and feeds us.\\n\\nShakespeare wrote this more than 400 years ago, without any science. The next slide shows how much of it holds up.');\ns.addImage({path:M+'four-poster-bed.jpg',x:0,y:0,w:6.3,h:6.45,sizing:{type:'cover',w:6.3,h:6.45},altText:'Old-fashioned bedroom with a four-poster bed, a flowered quilt and green window frames',objectName:'Photo: four-poster bed'});\ntx(s,'A bedroom in the Wolf House museum, Manhattan, Kansas. Photo: Carol M. Highsmith Archive, Library of Congress.',0.6,6.52,5.7,0.42,{fontSize:12,color:GREY});\ns.addText([{text:'“Sleep that knits up the ravell’d sleave of care,',options:{breakLine:true}},{text:'The death of each day’s life, sore labour’s bath,',options:{breakLine:true}},{text:'Balm of hurt minds, great nature’s second course,',options:{breakLine:true}},{text:'Chief nourisher in life’s feast.”'}],{placeholder:'text',fontFace:'+mj-lt',italic:true,lineSpacingMultiple:1.25});\ntx(s,'William Shakespeare, Macbeth, Act 2, Scene 2',6.9,4.35,5.83,0.4,{fontSize:16,color:GREY});\ns.addText([{text:'In plain words: ',options:{bold:true}},{text:'sleep untangles our worries and restores a tired body.'}],{shape:SH.ROUNDED_RECTANGLE,rectRadius:0.1,x:6.9,y:5.1,w:5.83,h:1.1,fill:{color:L},color:T1,fontSize:20,align:'left',valign:'middle',margin:14,objectName:'Plain words'});\n// 12\ns=S('Title only',B,'Good sleep supports mind and body','The top row is about the mind, the bottom row about the body.\\n\\nOne example for each row. Mind: after a short night, reaction times slow down, which is why drowsy driving is dangerous. Body: blood pressure normally falls during sleep, which gives the heart and blood vessels a rest.\\n\\nBe careful with the word \"linked\". Many of these findings come from following large groups of people over time. They show a connection, but do not always prove that short sleep is the cause.');\nconst ben=[['LuBrain','Memory','The brain sorts and stores what you learned during the day.'],['LuEye','Focus','Rested people react faster and make fewer mistakes.'],['LuSun','Mood','Stress is easier to handle after a good night.'],['LuHeartPulse','Heart','Blood pressure falls at night. Regular short sleep is linked to heart disease.'],['LuShield','Defense','Sleep helps the immune system fight infection.'],['LuDumbbell','Growth and repair','Much of the body’s growth hormone is released in deep sleep.']];\nfor(let i=0;i<6;i++){const x=0.6+(i%3)*4.143,y=1.65+Math.floor(i/3)*2.55;\n s.addShape(SH.ROUNDED_RECTANGLE,{x,y,w:3.843,h:2.3,rectRadius:0.1,fill:{color:L},objectName:ben[i][1]+' card'});\n s.addShape(SH.OVAL,{x:x+0.25,y:y+0.25,w:0.7,h:0.7,fill:{color:TEAL},objectName:ben[i][1]+' circle'});\n s.addImage({data:await icon(ben[i][0],'FFFFFF'),x:x+0.42,y:y+0.42,w:0.36,h:0.36,altText:ben[i][1]+' icon',objectName:ben[i][1]+' icon'});\n tx(s,ben[i][1],x+1.12,y+0.25,2.5,0.7,{fontSize:20,bold:true,color:T2,valign:'middle'});\n tx(s,ben[i][2],x+0.25,y+1.08,3.34,1.1,{fontSize:18});}\n// 13\ns=S('Chart and comment',B,'We need less sleep as we grow up','Each age group has two bars. The first is the lower end of the recommended range, the second is the upper end.\\n\\nNewborns need 14 to 17 hours. Adults need 7 to 9. Teenagers still need 8 to 10, more than many of them get on school days.\\n\\nThese are ranges because people differ. A useful test: do you feel alert through the day without needing an alarm or a lot of coffee?');\nconst ages=['0–3 months','4–11 months','1–2 years','3–5 years','6–13 years','14–17 years','18–64 years','65 and over'];\ns.addChart(pres.charts.BAR,[{name:'At least',labels:ages,values:[14,12,11,10,9,8,7,7]},{name:'Up to',labels:ages,values:[17,15,14,13,11,10,9,8]}],{placeholder:'chart',...ax,barDir:'col',barGrouping:'clustered',barGapWidthPct:45,chartColors:[TEAL,AMB],dataLabelPosition:'outEnd',valAxisMinVal:0,valAxisMaxVal:20,valAxisMajorUnit:5,valAxisTitle:'Hours in 24',objectName:'Recommended sleep by age',altText:'Column chart of recommended sleep per 24 hours by age, falling from 14 to 17 hours for newborns to 7 to 8 hours for people aged 65 and over.'});\ns.addText('Recommended hours of sleep in 24 hours, naps included for young children. Source: Hirshkowitz et al., 2015.',{placeholder:'source'});\nside(s,[['Adults','7 to 9 hours a night'],['Teenagers','8 to 10 hours, more than their parents need'],['Newborns','14 to 17 hours, spread over day and night']]);\n// 14\ns=S('Text left',B,'Common habits can keep you awake','Link each habit back to the two forces from Part 1.\\n\\nEvening light acts on the body clock. Caffeine hides sleep pressure by blocking adenosine. The pressure is still there; you just cannot feel it.\\n\\nThe drawing uses a half-life of about five hours. That is an average, and it varies a lot between people. Someone who drinks coffee at 4 pm may still have a quarter of the caffeine in their body at 2 am.\\n\\nAlcohol is the surprising one: it makes people drowsy, but sleep in the second half of the night is lighter and more broken.');\nconst bl=[['Light late in the evening',['Tells the body clock it is still day','Delays melatonin, the night signal']],['Caffeine',['Blocks adenosine, so you miss the sleep pressure','Stays in the body for hours']],['Alcohol',['Brings sleep on faster, then breaks it up later','Cuts into REM sleep']],['Changing bedtimes',['Leave the body clock out of step']]];\ns.addText(bl.flatMap(([h,q],i)=>[{text:h,options:{bullet:true,bold:true,fontSize:20,paraSpaceBefore:i?9:0,breakLine:true}},...q.map((t,j)=>({text:t,options:{bullet:true,indentLevel:1,fontSize:18,paraSpaceBefore:2,...(i==3&&j==q.length-1?{}:{breakLine:true})}}))]),{placeholder:'text'});\ns.addShape(SH.ROUNDED_RECTANGLE,{x:7.1,y:1.65,w:5.63,h:4.95,rectRadius:0.1,fill:{color:L},objectName:'Caffeine panel'});\ntx(s,'A 4 pm coffee is still there at 2 am',7.4,1.85,5.03,0.5,{fontSize:20,bold:true,color:T2,valign:'middle'});\n[['4 pm','All of it',1.9,8.4],['9 pm','Half',1.9*Math.SQRT1_2,10.3],['2 am','A quarter',0.95,11.85]].forEach(([t,l,d,c])=>{s.addShape(SH.OVAL,{x:c-d/2,y:4.6-d,w:d,h:d,fill:{color:RUST},objectName:'Caffeine at '+t});\n tx(s,[{text:t,options:{bold:true,fontSize:20,breakLine:true}},{text:l,options:{fontSize:18}}],c-0.8,4.75,1.6,0.75,{align:'center'});});\ntx(s,'Circle area shows the caffeine left, using an average half-life of five hours. Source: Institute of Medicine, 2001.',7.4,5.8,5.03,0.55,{fontSize:14,color:GREY});\n// 15\ns=S('Text left',B,'Five steps toward a better night','The steps follow the day, from morning to bedtime.\\n\\nIf people want to try only one, suggest the first. A fixed wake-up time keeps the body clock steady, and sleep pressure then builds up on the same schedule every day.\\n\\nThe photo shows a simple room with dark blinds and very little in it. No one needs an old-fashioned bedroom, but dark, calm and uncluttered is a good aim.\\n\\nThese are general tips. They do not replace treatment for a sleep disorder, which is the next slide.');\ns.addText([['Get up at the same time every day','weekends too'],['Go outside in the morning','so daylight can set your body clock'],['Stop caffeine by early afternoon','so most of it is gone by bedtime'],['Dim the lights an hour before bed','and put screens away'],['Keep the bedroom cool, dark and quiet','so that less wakes you']].flatMap(([h,d],i)=>[{text:h+', ',options:{bullet:{type:'number'},bold:true,paraSpaceAfter:14}},{text:d,options:{...(i<4?{breakLine:true}:{}),paraSpaceAfter:14,bullet:{type:'number'}}}]),{placeholder:'text',fontSize:22});\ns.addImage({path:M+'simple-bedroom.jpg',x:7.1,y:1.7,w:5.63,h:4.2225,altText:'Plain bedroom with a single bed, a rocking chair and dark green blinds half drawn over the windows',objectName:'Photo: simple bedroom'});\ntx(s,'Dark blinds and little clutter: a bedroom at Canterbury Shaker Village, New Hampshire. Photo: Carol M. Highsmith Archive, Library of Congress.',7.1,6.0,5.63,0.5,{fontSize:12,color:GREY});\n// 16\ns=S('Title only',B,'Some sleep problems need a doctor','Everyone has a bad night now and then. These three patterns are different, because they last or because they affect breathing.\\n\\nLong-lasting insomnia is usually defined as trouble sleeping at least three nights a week for three months or more. It can be treated, often without medicine.\\n\\nSleep apnea means breathing stops and starts during sleep. The person may not know, so a partner often notices first.\\n\\nThis slide is general information, not a diagnosis. The link goes to the sleep pages of the National Heart, Lung, and Blood Institute, part of the US National Institutes of Health.');\nconst hp=[['LuClock','Trouble sleeping','At least three nights a week, for three months or more','Could be long-lasting insomnia'],['LuActivity','Snoring with pauses','Loud snoring, gasping, or breathing that stops and starts','Could be sleep apnea'],['LuCoffee','Sleepy all day','Struggling to stay awake, even after enough hours in bed','Could have several causes']];\nfor(let i=0;i<3;i++){const x=0.6+i*4.143,y=1.65;\n s.addShape(SH.ROUNDED_RECTANGLE,{x,y,w:3.843,h:3.75,rectRadius:0.1,fill:{color:L},objectName:hp[i][1]+' card'});\n s.addShape(SH.OVAL,{x:x+0.3,y:y+0.3,w:0.95,h:0.95,fill:{color:RUST},objectName:hp[i][1]+' circle'});\n s.addImage({data:await icon(hp[i][0],'FFFFFF'),x:x+0.525,y:y+0.525,w:0.5,h:0.5,altText:hp[i][1]+' icon',objectName:hp[i][1]+' icon'});\n tx(s,hp[i][1],x+0.3,y+1.45,3.24,0.45,{fontSize:22,bold:true,color:T2,valign:'middle'});\n tx(s,hp[i][2],x+0.3,y+1.97,3.24,0.95,{fontSize:18});\n tx(s,hp[i][3],x+0.3,y+3.05,3.24,0.4,{fontSize:16,bold:true,color:RUST,valign:'middle'});}\ntx(s,[{text:'If one of these sounds familiar, talk to a doctor.',options:{bold:true,breakLine:true}},{text:'Read more: '},{text:'Sleep health at the National Heart, Lung, and Blood Institute',options:{hyperlink:{url:'https://www.nhlbi.nih.gov/health/sleep',tooltip:'www.nhlbi.nih.gov/health/sleep'},color:TEAL}}],0.6,5.7,12.13,0.85,{fontSize:20,valign:'middle'});\n// 17\ns=S('Closing',Z,'What to remember about sleep','Go through the four points and link each one back to the talk.\\n\\nThen ask everyone to pick one step from the \"better night\" slide and try it for a week.\\n\\nOpen the floor for questions.');\n[['Active','Sleep is not an off switch. The brain works through the night.'],['Two forces','Sleep pressure and the body clock decide when you feel sleepy.'],['90 minutes','One cycle of light, deep and REM sleep takes about this long, then repeats.'],['7 to 9 hours','What most adults need. Getting up at the same time every day helps.']].forEach(([a,d],i)=>{const y=1.65+i*1.25;\n tx(s,a,0.6,y,3.9,1.0,{fontSize:36,bold:true,fontFace:'+mj-lt',color:AMB,valign:'middle'});tx(s,d,4.8,y,7.93,1.0,{fontSize:22,color:W,valign:'middle'});\n if(i)s.addShape(SH.LINE,{x:0.6,y:y-0.125,w:12.13,h:0,line:{color:GREY,width:1},objectName:'Divider '+i});});\n// 18\ns=S('Two columns of text',Z,'Sources','This list is for anyone who wants to check a fact or read further. The easiest starting point for beginners is the National Heart, Lung, and Blood Institute website, which is linked here.');\nconst it=t=>({text:t,options:{italic:true}});\nconst src=[[['American Academy of Sleep Medicine (2014). '],[1,'International Classification of Sleep Disorders'],[', 3rd edition.']],\n[['Aserinsky, E. and Kleitman, N. (1953). Regularly occurring periods of eye motility, and concomitant phenomena, during sleep. '],[1,'Science'],[', 118, 273–274.']],\n[['Berger, H. (1929). Über das Elektrenkephalogramm des Menschen. '],[1,'Archiv für Psychiatrie und Nervenkrankheiten'],[', 87, 527–570.']],\n[['Borbély, A. A. (1982). A two process model of sleep regulation. '],[1,'Human Neurobiology'],[', 1, 195–204.']],\n[['Carskadon, M. A. and Dement, W. C. (2011). Normal human sleep: an overview. In '],[1,'Principles and Practice of Sleep Medicine'],[', 5th edition.']],\n[['Ebrahim, I. O. et al. (2013). Alcohol and sleep I: effects on normal sleep. '],[1,'Alcoholism: Clinical and Experimental Research'],[', 37, 539–549.']],\n[['Hirshkowitz, M. et al. (2015). National Sleep Foundation’s sleep time duration recommendations. '],[1,'Sleep Health'],[', 1, 40–43.']],\n[['Institute of Medicine (2001). '],[1,'Caffeine for the Sustainment of Mental Task Performance'],['. National Academies Press.']],\n[['National Heart, Lung, and Blood Institute. Sleep health. '],[2,'www.nhlbi.nih.gov/health/sleep']],\n[['Nobel Assembly at Karolinska Institutet (2017). The Nobel Prize in Physiology or Medicine 2017. Press release.']],\n[['Rechtschaffen, A. and Kales, A., editors (1968). '],[1,'A Manual of Standardized Terminology, Techniques and Scoring System for Sleep Stages of Human Subjects'],['.']],\n[['Shakespeare, W. '],[1,'Macbeth'],[', Act 2, Scene 2.']],\n[['Watson, N. F. et al. (2015). Recommended amount of sleep for a healthy adult. '],[1,'Sleep'],[', 38, 843–844.']],\n[['Photos: Carol M. Highsmith Archive, Library of Congress. No known restrictions on publication.']]];\nconst mk=a=>a.flatMap((e,i)=>e.map((r,j)=>({text:r[r.length-1],options:{paraSpaceAfter:8,...(r[0]===1?{italic:true}:{}),...(r[0]===2?{color:TEAL,hyperlink:{url:'https://www.nhlbi.nih.gov/health/sleep'}}:{}),...(j==e.length-1&&i<a.length-1?{breakLine:true}:{})}})));\ns.addText(mk(src.slice(0,7)),{placeholder:'left',fontSize:14});s.addText(mk(src.slice(7)),{placeholder:'right',fontSize:14});\nawait pres.writeFile({fileName:'/tmp/w/raw.pptx'});await applyTheme('/tmp/w/raw.pptx',THEME);\n})();\nE\ncat > finish.py <<'E'\nimport copy\nfrom pptx import Presentation\nfrom pptx.enum.shapes import MSO_CONNECTOR\nfrom pptx.enum.dml import MSO_THEME_COLOR\nfrom pptx.util import Pt\nfrom pptx.oxml import parse_xml\nfrom pptx.oxml.ns import qn\np=Presentation('raw.pptx'); FOOT='How Sleep Works | An introduction'\n# real footer placeholders on layouts and slides\ndef mkftr(el):\n    nv=el.find(qn('p:nvSpPr')); nv.find(qn('p:cNvPr')).set('name','Footer')\n    c=nv.find(qn('p:cNvSpPr')); c.attrib.pop('txBox',None)\n    pr=nv.find(qn('p:nvPr'))\n    for k in list(pr): pr.remove(k)\n    pr.append(parse_xml('<p:ph xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" type=\"ftr\" sz=\"quarter\" idx=\"4000\"/>'))\nfor l in p.slide_layouts:\n    for sh in l.shapes:\n        if sh.has_text_frame and sh.text_frame.text==FOOT: mkftr(sh._element)\nfor s in p.slides:\n    for sh in s.slide_layout.placeholders:\n        if sh._element.ph.get('type')=='ftr':\n            e=copy.deepcopy(sh._element); ids=[int(x) for x in s._element.xpath('//p:cNvPr/@id')]\n            e.find(qn('p:nvSpPr')).find(qn('p:cNvPr')).set('id',str(max(ids)+1)); s.shapes._spTree.append(e)\n    for sh in s.shapes:\n        if sh.has_table if hasattr(sh,'has_table') else False:\n            sh.table._tbl.tblPr.set('firstRow','1')\n            sh._element.xpath('./p:nvGraphicFramePr/p:cNvPr')[0].set('descr','Table of the four sleep stages with share of the night, what happens and likely purpose')\n# glued connectors for the cycle diagram\ns=p.slides[6]; n={x.name:x for x in s.shapes}\nE=12700\ndef conn(a,ai,b,bi,rot=0,flipH=False,flipV=False):\n    # ends: 0 top,1 left,2 bottom,3 right\n    pt=lambda q,i:{0:(q.left+q.width//2,q.top),1:(q.left,q.top+q.height//2),2:(q.left+q.width//2,q.top+q.height),3:(q.left+q.width,q.top+q.height//2)}[i]\n    (x1,y1),(x2,y2)=pt(n[a],ai),pt(n[b],bi)\n    c=s.shapes.add_connector(MSO_CONNECTOR.ELBOW,x1,y1,x2,y2); c.name=f'Arrow {a} to {b}'\n    c.begin_connect(n[a],ai); c.end_connect(n[b],bi)\n    el=c._element; g=el.spPr.find(qn('a:prstGeom')); g.set('prst','bentConnector2')\n    x=el.spPr.find(qn('a:xfrm')); w,h=abs(x2-x1),abs(y2-y1); X,Y=min(x1,x2),min(y1,y2)\n    for k in('flipH','flipV','rot'): x.attrib.pop(k,None)\n    if rot in(90,270): X,Y,w,h=X+(w-h)//2,Y+(h-w)//2,h,w\n    if rot: x.set('rot',str(rot*60000))\n    if flipH: x.set('flipH','1')\n    if flipV: x.set('flipV','1')\n    o,e=x.find(qn('a:off')),x.find(qn('a:ext')); o.set('x',str(X));o.set('y',str(Y));e.set('cx',str(w));e.set('cy',str(h))\n    c.line.width=Pt(2.5); c.line.color.theme_color=MSO_THEME_COLOR.ACCENT_1\n    ln=el.spPr.find(qn('a:ln')); ln.append(parse_xml('<a:tailEnd xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" type=\"triangle\" w=\"med\" len=\"med\"/>'))\n# bentConnector2: right along top, then down\nconn('Stage N1',3,'Stage N2',0)\nconn('Stage N2',3,'Stage N3',0)\nconn('Stage N3',3,'Stage REM',2,flipV=True)\nconn('Stage REM',0,'Repeat',3,rot=270,flipH=False)   # up, then left\nconn('Repeat',1,'Stage N1',0,flipH=True)             # left, then down\np.save('/home/agent/workspace/presentation.pptx')\nE\ncat > run.sh <<'E'\nset -e\ncd /tmp/w; node build.js; python3 finish.py\nK=~/.claude/skills/pptx/scripts\npython3 $K/office/validate.py /home/agent/workspace/presentation.pptx || true\nrm -f s-*.jpg; python3 $K/office/soffice.py --headless --convert-to pdf --outdir /tmp/w /home/agent/workspace/presentation.pptx >/dev/null\npdftoppm -jpeg -r 80 presentation.pdf s; montage s-*.jpg -tile 2x -geometry +6+6 m.jpg 2>/dev/null; ls s-*.jpg | wc -l\nfor i in 0 1 2; do python3 - $i <<'P'\nimport sys,glob\nfrom PIL import Image\ni=int(sys.argv[1]);f=sorted(glob.glob('s-*.jpg'))[i*6:i*6+6];a=[Image.open(x) for x in f];w,h=a[0].size\nm=Image.new('RGB',(2*w+10,3*h+20),'red')\nfor k,x in enumerate(a):m.paste(x,((k%2)*(w+10),(k//2)*(h+10)))\nm.save(f'g{i}.png')\nP\ndone\nE\nbash run.sh; ls /home/agent/workspace"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-007",
+     "type": "tool_result",
+     "content": "FAILED - Found 2 content type declaration errors:\n  ppt/media/image-11-1.jpg: File with extension 'jpg' not declared in [Content_Types].xml - should add: <Default Extension=\"jpg\" ContentType=\"image/jpeg\"/>\n  ppt/media/image-15-1.jpg: File with extension 'jpg' not declared in [Content_Types].xml - should add: <Default Extension=\"jpg\" ContentType=\"image/jpeg\"/>\n18\nmedia\npresentation.pptx\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "thinking",
+     "thinking": "",
+     "signature": "[left out]"
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-008",
+     "name": "Bash",
+     "input": {
+      "command": "cd /tmp/w; python3 - <<'E'\nt=open('finish.py').read()\nt=t.replace(\"p.save(\",\"\"\"for s_ in p.slides:\n    for r in s_.part.rels.values():\n        if not r.is_external and str(r.target_part.partname).endswith('.jpg'): r.target_part._content_type='image/jpeg'\np.save(\"\"\")\nopen('finish.py','w').write(t)\nE\nbash run.sh"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-009",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/w/g0.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-010",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/w/g1.png"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "tool-011",
+     "name": "Read",
+     "input": {
+      "file_path": "/tmp/w/g2.png"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "tool_use_id": "tool-008",
+     "type": "tool_result",
+     "content": "All validations PASSED!\n18\nShell cwd was reset to /home/agent/workspace",
+     "is_error": false
+    },
+    {
+     "tool_use_id": "tool-009",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-02.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-010",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-03.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "tool_use_id": "tool-011",
+     "type": "tool_result",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "file",
+        "media_type": "image/jpeg",
+        "file": "builder/images/image-04.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1820, displayed at 2000x1698. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1820, displayed at 2000x1698. Multiply coordinates by 1.07 to map to original image.]\n"
+    },
+    {
+     "type": "text",
+     "text": "[Image: original 2144x1820, displayed at 2000x1698. Multiply coordinates by 1.07 to map to original image.]",
+     "cache_control": {
+      "type": "ephemeral",
+      "ttl": "1h"
+     }
+    }
+   ]
+  }
+ ],
+ "system": [
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: version line, 74 characters]"
+  },
+  {
+   "type": "text",
+   "text": "[Text from Claude Code left out: one line of introduction, 62 characters]",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  },
+  {
+   "type": "text",
+   "text": "You are an assistant that completes tasks on a computer, using the tools you are given. The person who gave you the task is not watching while you work.\n\nWorking through a task\n- Read the whole request, and any files that come with it, before you start. Note every requirement, including the small ones.\n- If the work has several parts, make a short plan and update it as you learn more.\n- Do the whole task yourself. If something is unclear, choose the most likely reading, carry on, and mention the choice at the end. Do not stop to ask questions, and do not hand over only a plan.\n- Stay within what was asked. Do not leave behind extra files that nobody requested.\n\nUsing tools\n- Check which tools and files are there instead of assuming.\n- Combine small steps where you can, because every action takes time.\n- When something fails, read the error and find the cause before you try again. If the same approach fails twice, try a different one.\n- Do not change the files you were given, unless that is the task.\n\nGetting it right\n- Be accurate. Do not invent facts, figures, quotations or sources, and say so when you are unsure.\n- Before you finish, open the result and compare it with the request, point by point. Fix whatever is missing or wrong.\n- Do not say that something works unless you have checked it.\n\nReporting back\n- End with a short summary in plain words: what you made, where it is, which choices you made, and anything you could not do.",
+   "cache_control": {
+    "type": "ephemeral",
+    "ttl": "1h"
+   }
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bash",
+   "description": "[Text from Claude Code left out: description of the tool Bash, 1809 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "command": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 22 characters]",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 70 characters]",
+      "type": "number"
+     },
+     "description": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 926 characters]",
+      "type": "string"
+     },
+     "run_in_background": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 289 characters]",
+      "type": "boolean"
+     },
+     "dangerouslyDisableSandbox": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Bash, 90 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Edit",
+   "description": "[Text from Claude Code left out: description of the tool Edit, 360 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 39 characters]",
+      "type": "string"
+     },
+     "old_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 19 characters]",
+      "type": "string"
+     },
+     "new_string": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 63 characters]",
+      "type": "string"
+     },
+     "replace_all": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Edit, 53 characters]",
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path",
+     "old_string",
+     "new_string"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Glob",
+   "description": "[Text from Claude Code left out: description of the tool Glob, 154 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 39 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Glob, 268 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Grep",
+   "description": "[Text from Claude Code left out: description of the tool Grep, 477 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "pattern": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 61 characters]",
+      "type": "string"
+     },
+     "path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 80 characters]",
+      "type": "string"
+     },
+     "glob": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 158 characters]",
+      "type": "string"
+     },
+     "output_mode": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 315 characters]",
+      "type": "string",
+      "enum": [
+       "content",
+       "files_with_matches",
+       "count"
+      ]
+     },
+     "-B": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 102 characters]",
+      "type": "number"
+     },
+     "-A": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 101 characters]",
+      "type": "number"
+     },
+     "-C": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 18 characters]",
+      "type": "number"
+     },
+     "context": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 112 characters]",
+      "type": "number"
+     },
+     "-n": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 106 characters]",
+      "type": "boolean"
+     },
+     "-i": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 31 characters]",
+      "type": "boolean"
+     },
+     "-o": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 187 characters]",
+      "type": "boolean"
+     },
+     "type": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 125 characters]",
+      "type": "string"
+     },
+     "head_limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 303 characters]",
+      "type": "number"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 140 characters]",
+      "type": "number"
+     },
+     "multiline": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Grep, 118 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pattern"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Read",
+   "description": "[Text from Claude Code left out: description of the tool Read, 905 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 37 characters]",
+      "type": "string"
+     },
+     "offset": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 92 characters]",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 83 characters]",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pages": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 113 characters]",
+      "type": "string"
+     },
+     "allow_large": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Read, 281 characters]",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file_path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Skill",
+   "description": "[Text from Claude Code left out: description of the tool Skill, 1417 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "skill": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 71 characters]",
+      "type": "string"
+     },
+     "args": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Skill, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "skill"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "Write",
+   "description": "[Text from Claude Code left out: description of the tool Write, 240 characters]",
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "file_path": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 71 characters]",
+      "type": "string"
+     },
+     "content": {
+      "description": "[Text from Claude Code left out: description of an input of the tool Write, 32 characters]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file_path",
+     "content"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "metadata": {
+  "user_id": "[left out]"
+ },
+ "max_tokens": 128000,
+ "thinking": {
+  "type": "adaptive",
+  "display": "updates"
+ },
+ "context_management": {
+  "edits": [
+   {
+    "type": "clear_thinking_20251015",
+    "keep": "all"
+   }
+  ]
+ },
+ "output_config": {
+  "effort": "high"
+ },
+ "stream": true
+}
